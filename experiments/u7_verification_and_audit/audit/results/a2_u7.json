@@ -1,0 +1,158 @@
+{
+ "audit": "a2",
+ "target": "u7",
+ "checks": 17,
+ "passed": 17,
+ "findings": [],
+ "check_list": [
+  {
+   "key": "1-code-agrees",
+   "ok": true,
+   "title": "the walk of Lean (obProc / walkUnits) and of the Python reference share one stop rule: ordered walk (mu != all, or ordered, or first-applicable) and first-carrier vertices (mu = fc, rule-combining DO/PO/DUP/PUD, gamma(d) absorbing)"
+  },
+  {
+   "key": "1-alg1-stop",
+   "ok": true,
+   "title": "Algorithm 1 stops after a witness only when the walk is ordered at the vertex (mu != all, or the vertex is ordered or first-applicable) and gamma(d) is absorbing, or at a first-carrier vertex; never at an unordered vertex under all"
+  },
+  {
+   "key": "1-alg1-mixed",
+   "ok": true,
+   "title": "Algorithm 1 says when a unit that cannot contribute ends the walk: only on an ordered walk that is not first-carrier (stop when every state of the unit is absorbing, fail when only some are)"
+  },
+  {
+   "key": "2-bundle-order-code",
+   "ok": true,
+   "title": "the three verifiers check a bundle in the same order"
+  },
+  {
+   "key": "2-alg2-position-in-code",
+   "ok": true,
+   "title": "every check that Algorithm 2 names exists in the verifiers: the box checks the manifest \"at leaf e - e0\""
+  },
+  {
+   "key": "2-alg2-quorum",
+   "ok": true,
+   "title": "Algorithm 2 checks the quorum condition |trusted| + f < 2t of Theorem 6 on the trust anchors, and the verifiers do"
+  },
+  {
+   "key": "2-alg2-anchors",
+   "ok": true,
+   "title": "the Require line of Algorithm 2 lists the anchor fields the checks use (epoch0 and f)"
+  },
+  {
+   "key": "2-alg2-order-text",
+   "ok": true,
+   "title": "the Profile T checks of Algorithm 2 come in the order of the code"
+  },
+  {
+   "key": "2-cert-order",
+   "ok": true,
+   "title": "the certificate checks of Algorithm 2 (lines 4-6) follow the code order (request, certificate, semantics, page order, page decoding, links, kinds, keys)"
+  },
+  {
+   "key": "3-codes-languages",
+   "ok": true,
+   "title": "the three verifiers number the reason codes alike"
+  },
+  {
+   "key": "3-codes-table",
+   "ok": true,
+   "title": "the reason-code table of the ESM lists exactly the codes of the verifiers"
+  },
+  {
+   "key": "4-domain-bytes",
+   "ok": true,
+   "title": "the four hash domain bytes of the paper are those of the code"
+  },
+  {
+   "key": "4-rules-21",
+   "ok": true,
+   "title": "rules 2.1-a and 2.1-b are in the three verifiers"
+  },
+  {
+   "key": "4-s4-v22",
+   "ok": true,
+   "title": "ESM S4 describes the wire format the verifiers implement: WIRE v2.2 with the anchor fields epoch0 and max_faulty and rules 2.2-a / 2.2-b"
+  },
+  {
+   "key": "5-verifier-lines",
+   "ok": true,
+   "title": "the line counts of the verifiers are those of the version the sentence names"
+  },
+  {
+   "key": "5-campaign-version",
+   "ok": true,
+   "title": "the agreement campaign (honest frames, adversarial mutants, Ed25519 and RFC 9162 cases) is attributed to the version it measured (v2.0, U3)"
+  },
+  {
+   "key": "5-tcb",
+   "ok": true,
+   "title": "the trusted base stays below the bound the paper states"
+  }
+ ],
+ "bundle_order_code": {
+  "python": [
+   "R_TRUST",
+   "R_QUORUM",
+   "R_BUNDLE_PARSE",
+   "R_SIG",
+   "R_MANIFEST",
+   "R_TRANSPARENCY_MISSING",
+   "R_CHECKPOINT",
+   "R_WITNESS",
+   "R_POSITION",
+   "R_INCLUSION",
+   "R_CONSISTENCY"
+  ],
+  "java": [
+   "R_TRUST",
+   "R_QUORUM",
+   "R_BUNDLE_PARSE",
+   "R_SIG",
+   "R_MANIFEST",
+   "R_TRANSPARENCY_MISSING",
+   "R_CHECKPOINT",
+   "R_WITNESS",
+   "R_POSITION",
+   "R_INCLUSION",
+   "R_CONSISTENCY"
+  ],
+  "rust": [
+   "R_TRUST",
+   "R_QUORUM",
+   "R_BUNDLE_PARSE",
+   "R_SIG",
+   "R_MANIFEST",
+   "R_TRANSPARENCY_MISSING",
+   "R_CHECKPOINT",
+   "R_WITNESS",
+   "R_POSITION",
+   "R_INCLUSION",
+   "R_CONSISTENCY"
+  ]
+ },
+ "cert_order_code": [
+  "R_NO_EPOCH",
+  "R_REQUEST",
+  "R_PARSE",
+  "R_OBMODE",
+  "R_PAGE_ORDER",
+  "R_PAGE_PARSE",
+  "R_UNLINKED",
+  "R_KIND",
+  "R_KEY",
+  "R_KEYPROOF",
+  "R_BAG",
+  "R_UNSUPPORTED",
+  "R_VALUE",
+  "R_OB_CLAIM",
+  "R_ILLTYPED",
+  "R_OB_OPEN",
+  "R_OB_DIFF"
+ ],
+ "verifier_lines": [
+  1941,
+  2998
+ ]
+}

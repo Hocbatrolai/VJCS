@@ -1,0 +1,13 @@
+name = "certhier"
+version = "0.5.0"
+defaultTargets = ["CertHier", "u5_golden_check"]
+
+[[lean_lib]]
+name = "CertHier"
+
+[[lean_lib]]
+name = "U5Check"
+
+[[lean_exe]]
+name = "u5_golden_check"
+root = "Main"

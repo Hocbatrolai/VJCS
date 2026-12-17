@@ -1,0 +1,93 @@
+\section{Evaluation}\label{sec:eval}
+
+The experiments ask whether certificates carry the decisions and obligations of real engines (E1), and what they cost in pages and how far the provers are from the optimum (E2, E3, E10). They measure what bitemporal stores cost and buy on real histories (E7, E8), what sets the latency on a real wide-area link (E4, E5), how readers scale during live publication (E6), and what padding and private retrieval cost (A1, E9).
+
+\subsection{Setup}\label{sec:setup}
+
+{\it Policies.} We use ⟦n_xacml⟧ XACML sets, ⟦n_xacml_public⟧ public ones (K-Market, Fedora, Conference and its first-applicable variant, Pluto, HL7, iTrust and its copies five and ten times as large, Continue-A in XACML 2.0, GPMS with two legacy algorithms). The other two are Conference with its root switched to DUP and to PUD. iTrust copies with up to ⟦itrust40_rules⟧ rules serve for scale. The other stores are the ⟦iam_policies⟧ AWS managed policies (⟦iam_statements⟧ statements) of the IAMTrail archive,\cite{iamtrail} as single policies, as ⟦iam_ident_groups⟧ identities of ⟦iam_ident_mean⟧ policies on average and as bundles. We also use the ⟦cedar_sets_w⟧ official Cedar example sets (⟦cedar_policies⟧ policies); and the ⟦n_facpl⟧ FACPL e-health sets in normal form, the only public sets whose every Permit and Deny carries an obligation.
+
+{\it Histories.} The UCI history of Amazon access grants\cite{montanez11} has ⟦uci_events⟧ add and remove events of ⟦uci_users⟧ users on ⟦uci_targets⟧ resources with a request time and a recorded time. The IAMTrail Git archive of AWS managed policies has ⟦iamtrail_commits⟧ commits recording ⟦iamtrail_versions⟧ policy versions of ⟦iamtrail_policies⟧ policies.
+
+{\it Requests.} W1 draws attribute values independently with Zipf frequencies; W2 maps the joint tuples of the real Amazon roles onto each policy's attribute domains by rank; W3 issues role-consistent GPMS requests; W4 draws IAM actions from the policies and resources from ARN templates; W5 replays the UCI history at real recorded times, with synthetic query instants, since the data set has no access log.
+
+{\it Machines and engines.} A Windows~11 laptop (⟦laptop_cpu⟧, ⟦laptop_lcpus⟧ logical CPUs, Java ⟦laptop_java⟧) and an Azure ⟦vm_size⟧ virtual machine in Hong Kong with Ubuntu~24.04, whose two vCPUs are the two hardware threads of one physical core. The laptop reaches the virtual machine over Wi-Fi, a VPN tunnel and the Internet, with a median round trip of ⟦wan_rtt⟧~ms (95\% confidence interval ⟦wan_rtt_ci⟧~ms). The reference engines are WSO2 Balana~1.2.29, OW2 AuthzForce Core~21.0.1 and the Cedar command-line tool ⟦cedar_cli_version⟧.
+
+\subsection{Decisions and obligations against three engines}\label{sec:parity}
+
+Differential fuzzing with typed oracles isolated ⟦n_engine_behaviors⟧ behaviors of the two XACML engines that differ from the standard, each confirmed with a minimal policy (ESM, Section~S3). AuthzForce returns the obligations of the first carrier at rule-combining vertices and widens a typed Indeterminate returned by a Policy to Indeterminate\{DP\}. Balana loses the obligations of a later Deny under deny-overrides after an Indeterminate target, keeps the decision when an obligation assignment fails, and deviates under deny-overrides only. The loss of later obligations is a suppression channel: a requester who withholds an attribute tested in an earlier sibling's target removes, for example, an audit obligation attached to the Deny. With these behaviors as engine profiles, Table~\ref{tab:parity} shows no remaining difference.
+
+⟦tab_parity()⟧
+
+For Cedar the command-line tool agrees with our compiler and oracle on all ⟦cedar_requests⟧ requests of the official sets and on ⟦cedar_leaf_pairs⟧ (leaf, request) pairs. Cedar skips a policy whose evaluation errors, even a \texttt{forbid}; without a schema, ⟦cedar_forbid_skipped⟧ requests have such a skipped \texttt{forbid} and ⟦cedar_allow_skipped⟧ of them are still allowed, a behavior our certificates expose by showing the leaf that failed. With the shipped schema the engine refuses all ⟦cedar_allow_skipped⟧ at request validation, so the finding concerns schema-less deployments. For AWS IAM we compare with an interpreter of the documented evaluation logic, not with AWS itself; certificates agree with it on all ⟦iam_evals⟧ evaluations and on ⟦cedar_evals⟧ Cedar evaluations, and the verifier accepts every one.
+
+\subsection{The lifting trap on real stores}\label{sec:trap}
+
+Figure~\ref{fig:trap}(a) counts the wrong certificates that the naive header rule issues. Switching one vertex to DUP or PUD in ⟦trap_sets_w⟧ XACML sets yields wrong NotApplicable certificates on up to ⟦trap_max_pct⟧ of the requests. On AWS IAM, where the outer vertex is DUP by Corollary~\ref{cor:iam}, the naive rule certifies NotApplicable instead of the implicit Deny for ⟦iam_single_pct⟧ of single-policy requests and ⟦iam_ident_pct⟧ of identity requests. With a permissions boundary it certifies a false Permit for ⟦boundary_pct⟧ of the requests and a false NotApplicable for ⟦boundary_na_pct⟧ more. Repairs (i) and (ii) certify no wrong decision on any of these stores. Repair (ii) also yields the cheapest Deny: a request that no Allow statement matches is certified by the lifted mask in the manifest, without any page, for ⟦iam_zero_pages⟧ of the ⟦iam_implicit⟧ implicit Denies of the identities. Of the explicitly denied requests, ⟦iam_refut_pct⟧ are certified by refuting every Allow (⟦iam_refut_pages⟧ pages on average) rather than by opening the Deny statement (⟦iam_witness_pages⟧ pages).
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig2_trap_fanout.pdf}}
+\caption{(a) Certificates with a wrong decision under the naive header rule; XACML sets with one vertex switched (original algorithm in brackets) and AWS IAM, where a permissions boundary turns the trap into false Permits. (b) Mean pages per certificate at fan-out 2 and 16, prover S1H on XACML and S1 on IAM and Cedar; the dashed line marks half the pages.}
+\label{fig:trap}
+\end{figure}
+
+\subsection{Pages, fan-out and the distance to the optimum}\label{sec:pages}
+
+Figure~\ref{fig:trap}(b) compares fan-out 2 and 16: the wide index needs fewer pages on every store, but the padded bytes of a certificate grow on some stores (K-Market: ⟦pad_km_2⟧ to ⟦pad_km_16⟧) and shrink on others (GPMS: ⟦pad_gpms_2⟧ to ⟦pad_gpms_16⟧). A publisher that pads should therefore choose $k$ by bytes, not by pages. Figure~\ref{fig:opt} compares the provers with the optimum OPT of Theorem~\ref{thm:complexity}(c), minimized over all key subsets, and with the bound LB of Proposition~\ref{prop:lb}. S1 is within ⟦s1_gap_med⟧ of OPT on half of the sets but ⟦s1_gap_it⟧ above it on iTrust, where opening the root first (S1D) leaves ⟦s1d_gap_it⟧. The manifest bit S1H, calibrated on the first half of the W1 requests, picks the better rule on the second half in ⟦s1h_w1⟧ configurations, and on W2 and W3 in ⟦s1h_w2⟧ and ⟦s1h_w3⟧. CERT$^*$ attains OPT in ⟦certopt_hits⟧ of ⟦certopt_cfgs⟧ configurations and is within ⟦certopt_worst⟧ elsewhere; OPT exceeds LB by at most ⟦opt_lb_max⟧ pages, at most ⟦opt_lb_idx⟧ of them in the index part, and greedy deletion with the exact test found no certificate below OPT, so the remaining gap is the looseness of the bound. Of the ⟦exact_cuts⟧ cuts of the S1 traces, ⟦exact_bf⟧ (⟦exact_bf_pct⟧) are bag-free and so provably exact, against ⟦exact_ro⟧ (⟦exact_ro_pct⟧) with one occurrence per unread key.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig3_opt_exact.pdf}}
+\caption{(a) Mean pages of the provers S1, S1D and CERT$^*$ and of the lower bound LB, relative to the optimum OPT, at fan-out 16. (b) Share of the cuts of the S1 traces that have one occurrence per unread key and that are bag-free, hence exact by Theorem~\ref{thm:exact}.}
+\label{fig:opt}
+\end{figure}
+
+On the gadgets of Theorem~\ref{thm:complexity} (ESM, Figure~S1) the optimum equals the index pages plus the vertex cover number on every graph. A generic exact search exhausts its budget of ⟦e3_budget⟧~s from ⟦e3_timeout_edges⟧ edges on, while S1 with greedy deletion stays within ⟦e3_s1_ratio⟧ of the optimum in at most ⟦e3_s1_time⟧~s. The exact stopping test takes ⟦e3_exact_max⟧~s for the ⟦e3_completions⟧ completions of ⟦e3_vars⟧ variables, and the abstract test less than a millisecond.
+
+\subsection{Obligations}\label{sec:oblcost}
+
+With the two obligation bits, the pages that an obligation-complete certificate adds to a decision certificate under the semantics first, at fan-out 16, are ⟦ob_km_bits⟧ on K-Market (⟦ob_km_nobits⟧ without the bits) and ⟦ob_facpl_bits⟧ on the FACPL sets (⟦ob_facpl_nobits⟧ without), one witness page. Under role-consistent requests GPMS is the costly case: ⟦gpms_extra⟧ extra pages, ⟦gpms_u1_pct⟧ above the decision certificate, of which ⟦gpms_quote_share⟧ are reads of attributes that the obligations only quote; the request-view convention of Section~\ref{sec:obligations} removes them and leaves ⟦gpms_rulea_pct⟧. Rule L passes ⟦rulel_checks⟧ soundness checks and saves no page on any real set, because no real policy ever needed a non-carrying unit resolved.
+
+\subsection{Bitemporal stores on real histories}\label{sec:bitemporal}
+
+We replayed the ⟦uci_events⟧ UCI events with epochs of an hour, a day and a week, rebuilding and hashing every page: the three replays end at the same root hash, equal to that of a full rebuild of the ⟦uci_pages⟧ pages, as Proposition~\ref{prop:epoch} predicts. Figure~\ref{fig:bitemporal}(a) shows the dirty region per epoch: with daily epochs the median epoch rehashes ⟦uci_dirty_p50⟧ of the store (99th percentile ⟦uci_dirty_p99⟧), ⟦uci_saving⟧ times fewer pages than republishing; on IAMTrail the factor is ⟦iam_saving⟧. Only ⟦uci_changed_pct⟧ of the UCI events change a validity interval; the rest grant an access again.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig4_bitemporal.pdf}}
+\caption{(a) Share of the pages rehashed per epoch on the UCI history (epochs of one hour, day and week) and on IAMTrail; p50, p90 and p99 over epochs. (b) Decisions of ⟦e8_queries⟧ as-of queries on UCI that differ from the final truth: answered online by either store, by a one-axis store asked later about the same valid time, and by the bitemporal store re-queried at the last recorded time.}
+\label{fig:bitemporal}
+\end{figure}
+
+A bitemporal store does not make online decisions more correct (Figure~\ref{fig:bitemporal}(b)). Answered online, ⟦e8_online⟧ of the as-of decisions differ from the final truth, and a store with the recorded-time axis alone errs on exactly the same queries, because neither knows events not yet recorded. The difference appears afterwards. Asked later about valid time $v$, the one-axis store still has only its snapshot at $v$ and stays wrong on ⟦e8_one_axis⟧ of the queries even with instantaneous publication, whereas the bitemporal store answers every query at the last recorded time with a certificate. All ⟦e8_certs⟧ as-of certificates issued online still verify against the manifests they were issued under, although ⟦e8_changed⟧ (⟦e8_changed_pct⟧) of their decisions changed later. Retroactive corrections thus cost no wrong certificate; they cost a new epoch.
+
+\subsection{Latency over a wide-area link}\label{sec:wan}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig5_wan.pdf}}
+\caption{Real wide-area link from Vietnam to Hong Kong, TLS~1.3, keep-alive connections. (a) Latency of the requests of four strategies on iTrust-40, quartiles marked; local decisions take microseconds. (b) Mean latency against mean round trips over all ⟦wan_ka_cells⟧ keep-alive configurations; the dashed line is the median round-trip time.}
+\label{fig:wan}
+\end{figure}
+
+We measured ⟦wan_configs⟧ configurations over ⟦wan_stores_w⟧ stores in ⟦wan_rounds_w⟧ rounds, ⟦wan_requests⟧ requests over TLS~1.3, with ⟦wan_wrong⟧ wrong decisions and ⟦wan_failed⟧ failed requests. Mean latency grows linearly with the mean number of round trips: a least-squares fit over the ⟦wan_ka_cells⟧ keep-alive configurations gives ⟦wan_fit_slope⟧~ms per round trip, close to the round-trip time, with $R^2=⟦wan_fit_r2⟧$ (Figure~\ref{fig:wan}(b)). Round trips follow the depth of the index walked, not the pages read. A lazy walk at fan-out 16 is therefore no slower than exhaustive evaluation batched by level on only ⟦wan_s2_notslower⟧ stores. Removing round trips is what helps: with the root page inlined in the manifest the lazy walk is no slower on ⟦wan_ri_notslower⟧ stores, each further cached level saves a median ⟦tier_saving⟧~ms per request, and the tier law held exactly in ⟦tier_checks⟧ per-request checks. Opening the connection only when the held levels do not decide cuts the mean latency of a cold request on iTrust-10 by ⟦lazy_it10_pct⟧. HYB is the fastest configuration on ⟦hyb_best_ka⟧ stores with keep-alive connections; on iTrust-10 it answers in ⟦hyb_it10⟧~ms against ⟦oneshot_it10⟧~ms for one-shot, deciding ⟦hyb_it10_local⟧ of the requests locally. A fresh TLS 1.3 connection costs ⟦tls_cold⟧~ms, about ⟦tls_cold_rtt⟧ round trips, part of which may be the VPN tunnel (Section~\ref{sec:discussion}).
+
+Pulling the compressed policy once per epoch costs about as much as fetching an epoch bundle over a fresh connection (⟦e5_pull_gz_span⟧~ms against ⟦e5_bundle_span⟧~ms), so the break-even number of requests per epoch is below one on ⟦e5_lt1⟧ stores. Over a wide-area link a certificate therefore pays for verifiability and for keeping the policy in the store, not for speed. With the prover next to the enforcement point, a one-shot certificate costs less than a Balana decision on all ⟦e5_rtt0_wins⟧ XACML sets of this experiment, for any number of requests per epoch.
+
+\subsection{Concurrent readers and live epochs}\label{sec:conc}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig6_concurrency.pdf}}
+\caption{Reader threads on iTrust-40 (⟦conc_rules⟧ rules) while an epoch is published every second. (a) Throughput of Cert-Hier and of Balana with atomic swap of the policy, on the laptop and on the two-vCPU virtual machine. (b) Median and 99th percentile latency of Cert-Hier on the virtual machine. (c) Share of thread time spent waiting for a CPU, measured per thread on the virtual machine.}
+\label{fig:conc}
+\end{figure}
+
+Readers verify certificates while a publisher flips one rule per epoch (⟦conc_dirty_w⟧ dirty pages of ⟦conc_pages⟧). On the laptop Cert-Hier peaks at ⟦conc_peak_win⟧ requests per second, with no rejected certificate among ⟦conc_requests_win⟧ million requests, and publishes an epoch in ⟦conc_pub_win1⟧~ms with one reader and ⟦conc_pub_win32⟧~ms with ⟦conc_rmax⟧ (medians). On the virtual machine it peaks at ⟦conc_peak_vm⟧ requests per second from ⟦conc_sat_vm_w⟧ readers on, ⟦conc_ratio_span⟧ times Balana, and publishes every epoch on time; Balana with atomic swap re-parses ⟦conc_policy_mb⟧~MB of XML per epoch and publishes only ⟦conc_swap16⟧ and ⟦conc_swap32⟧ of ⟦conc_due⟧ epochs at ⟦conc_swap_r1⟧ and ⟦conc_swap_r2⟧ readers. Lock-free reading does not give a flat tail: from two to ⟦conc_rmax⟧ readers the median stays at ⟦conc_p50_span⟧~$\mu$s while the 99th percentile grows to ⟦conc_p99_32⟧~ms. Per-thread scheduler statistics show why: the share of thread time spent waiting for a CPU rises from ⟦conc_wait_4⟧ at ⟦conc_wait_r1_w⟧ readers to ⟦conc_wait_32⟧ at ⟦conc_rmax⟧, while the longest garbage-collection pause at ⟦conc_rmax⟧ readers is ⟦conc_gc_max⟧~ms and steal time is ⟦conc_steal⟧. For a reload behind a read-write lock, a simulation of periodic interruptions matches the measured mean waits within a factor of ⟦mg1_interrupt_span⟧, whereas the formula of a server that takes vacations whenever it idles overestimates them ⟦mg1_vacation_span⟧ times.
+
+\subsection{Leakage and private retrieval}\label{sec:privacy}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig7_leakage_pir.pdf}}
+\caption{(a) Information about the decision carried by the size of the response, plain and padded (Theorem~\ref{thm:pad}), with the bound $\log_2 m$ of the padded profile; ⟦a1_requests⟧ requests per store. (b) SimplePIR hint per epoch against the largest page, for every store at fan-out 2 and 16.}
+\label{fig:leak}
+\end{figure}
+
+Padding the page count to a power of two and every page to $B_{\max}$ cuts the number of distinct response sizes from ⟦a1_uci_plain⟧ to ⟦a1_uci_padded_w⟧ on the UCI store and from ⟦a1_it40_plain⟧ to ⟦a1_it40_padded_w⟧ on iTrust-40 (Figure~\ref{fig:leak}(a)). The measured information never exceeds $\log_2 m$, but the bound is only an upper bound: it is ⟦a1_uci_bits⟧ bits on UCI, while on iTrust-40 the ⟦a1_it40_padded_w⟧ padded sizes still carry ⟦a1_it40_bits⟧ bit, because NotApplicable needs fewer pages than Permit there. Requests must be padded too: unpadded, the request size of GPMS carries ⟦a1_gpms_req_bits⟧ bits about the decision, and the decimal diagnostic headers of our first measurement multiplied the distinct padded sizes, the case that Theorem~\ref{thm:pad} excludes. The header token cap of Lemma~\ref{lem:closure} also trades pages for padded bytes: on the IAM bundle a cap of ⟦cap_lo⟧ tokens gives ⟦cap_lo_bytes⟧ padded bytes against ⟦cap_hi_bytes⟧ for a cap of ⟦cap_hi⟧, ⟦cap_ratio⟧ times fewer, for ⟦cap_lo_pages⟧ instead of ⟦cap_hi_pages⟧ pages.
+
+For Profile P we ran SimplePIR\cite{henzinger23} with its C kernel on the virtual machine over the pages of every store at fan-out 2 and 16: all ⟦pir_shapes⟧ configurations recovered every page byte for byte. The C kernel answers ⟦pir_c_go⟧ times faster than the pure Go port on the same processor, but the hint that a client downloads once per epoch is ⟦pir_hint_span⟧~MiB and grows with $B_{\max}$ (Figure~\ref{fig:leak}(b)), because a long page fills a column of the database matrix. Profile P is affordable for stores with small pages; a wider index lowers the number of queries but raises the hint.

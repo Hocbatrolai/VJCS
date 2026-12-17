@@ -1,0 +1,688 @@
+%% main.tex of the VJCS manuscript. build_latex.py writes this file from source_main/*.tex and fills every
+%% number from the result files of U1 to U5c; edit the sources and rebuild instead of this file.
+%% The file is plain ASCII and compiles with pdfLaTeX (Overleaf) and with Tectonic (XeTeX).
+\documentclass{ws-vjcs}
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11in}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{algpseudocode}
+\usepackage[super,sort,compress]{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Certifying Access Decisions from Partial Evidence in Hierarchical and Bitemporal Policy Stores},
+  pdfauthor={Duc-Hieu Nguyen}, pdfcreator={Duc-Hieu Nguyen}, pdfproducer={Duc-Hieu Nguyen},
+  pdfsubject={Vietnam Journal of Computer Science},
+  pdfkeywords={access control, XACML, authorization certificates, bitemporal policy stores, computational complexity, mechanized proofs}}
+
+% Results of one kind are numbered through the paper (Theorem 1, Theorem 2, ...).
+\counterwithout{theorem}{section}
+\counterwithout{lemma}{section}
+\counterwithout{proposition}{section}
+\counterwithout{corollary}{section}
+\counterwithout{definition}{section}
+\counterwithout{remark}{section}
+
+% Ruled algorithm boxes; the class keeps the name "algorithm" for a theorem-like environment.
+\floatstyle{ruled}
+\newfloat{algobox}{tbp}{loa}
+\floatname{algobox}{Algorithm}
+\algrenewcommand\algorithmiccomment[1]{\hfill{\footnotesize\itshape #1}}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1:}
+
+\makeatletter
+\def\ccode#1{\par\vspace*{8pt}{\authorfont{\leftskip18pt\rightskip\leftskip\noindent #1\par}}\par}
+\makeatother
+\hfuzz=0.5pt
+
+% Notation
+\newcommand{\NA}{\mathsf{NA}}
+\newcommand{\Pm}{\mathsf{P}}
+\newcommand{\Dn}{\mathsf{D}}
+\newcommand{\IP}{\mathsf{IP}}
+\newcommand{\ID}{\mathsf{ID}}
+\newcommand{\IDP}{\mathsf{IDP}}
+\newcommand{\Tv}{\mathsf{T}}
+\newcommand{\Fv}{\mathsf{F}}
+\newcommand{\Uv}{\mathsf{U}}
+\newcommand{\Vsix}{V_6}
+\newcommand{\VC}{V(C)}
+\newcommand{\EC}{E(C)}
+\newcommand{\Con}{\mathrm{Con}}
+\newcommand{\own}{\mathit{own}}
+\newcommand{\lift}{\mathit{lift}}
+\newcommand{\lm}{\mathit{lm}}
+\newcommand{\fin}{\varphi}
+\newcommand{\comb}{\mathrm{comb}}
+\newcommand{\Tsev}{\mathrm{T7}}
+\newcommand{\Ffive}{\mathrm{F5}}
+\newcommand{\Ob}{\mathrm{Ob}}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\Leanus}{\textunderscore\allowbreak}
+\newcommand{\Lean}[1]{{\let\_\Leanus\texttt{#1}}}
+
+\begin{document}
+
+\markboth{D.-H. Nguyen {\it et al.}}{Certified Access Decisions from Partial Evidence}
+
+\catchline{0}{0}{0000}{}{}
+
+\title{Certifying Access Decisions from Partial Evidence\\in Hierarchical and Bitemporal Policy Stores}
+
+\author{Duc-Hieu Nguyen$^{*}$, Ba-Sang Nguyen, Quoc-Trung Bui,\\Van-Thanh Do, Anh-Vu Nguyen, and Nhu-Dat Do}
+
+\address{Academy of Cryptography Techniques, Hanoi 12510, Vietnam\\
+ndhieu@actvn.edu.vn, CT090338@actvn.edu.vn, CT080257@actvn.edu.vn,\\
+CT080251@actvn.edu.vn, CT090350@actvn.edu.vn, CT090111@actvn.edu.vn\\
+$^{*}$Corresponding author}
+
+\maketitle
+
+\pub{Received (Day Month Year)}{Revised (Day Month Year)}
+
+\begin{abstract}
+A decision point reading a large policy store page by page may stop once nothing unread can change its answer. We certify such stops for XACML 3.0 (six decision values, ten combining algorithms, obligations) and for AWS IAM and Cedar, over bitemporal stores published as signed epochs. Sealed headers bound what each unread subtree can contribute; a verifier accepts once one value remains. Exact stopping is coNP-complete and minimum certificates are NP-complete, yet the linear-time test is exact on bag-free cuts, 99.6\% of all cuts in our traces. Lean 4 proofs cover all 24 main results (hardness of the source problems cited) and refuted five earlier statements. With AWS IAM permissions boundaries, an earlier header rule certified false Permits for 54.1\% of requests. Over a real Vietnam to Hong Kong link, latency tracks round trips, so caching upper index levels helps more than reading fewer pages.
+
+\keywords{Access control; XACML; authorization certificates; bitemporal policy stores; computational complexity; mechanized proofs.}
+
+\ccode{AMS Subject Classification: 68P27, 68Q17, 68V15, 03B50}
+\end{abstract}
+
+
+\section{Introduction}\label{sec:intro}
+
+An attribute-based access control decision combines the results of many rules, and XACML 3.0 fixes how:\cite{oasis13} Permit, Deny, NotApplicable, and Indeterminate split into three typed variants, combined by deny-overrides, permit-overrides, first-applicable and seven other algorithms. Cloud systems such as AWS IAM, Cedar\cite{cutler24} and Zanzibar\cite{pang19} decide against a repository of policies and facts that changes while it is read; we call it a store. A store that records corrections needs two times, as bitemporal databases do:\cite{jensen94} the valid time at which a fact holds and the recorded time at which the store learned it.
+
+A decision point that fetches such a store page by page from an untrusted server would like to stop as soon as the unread pages cannot change the decision, but XACML decisions are not monotone in the evidence. A second value of an attribute turns a true condition into an Indeterminate one, an unread Permit rule can decide a first-applicable list ahead of an opened Deny, and under deny-unless-permit an unread subtree that does not apply still changes the result. Earlier work evaluates a request over the completions of its missing attributes with the whole policy at hand,\cite{crampton15,morisset19} or shows that supplied credentials entail a decision,\cite{appel99,jim01} but not that rules the evaluator never read could not override it.
+
+The unread part of a store is unknown but constrained. We publish the store as an authenticated index in which every subtree carries a sealed header: the contributions it can still make to its parent, constant constraints that make it inapplicable once a known attribute rules it out, and two bits that say whether it holds obligations. From the pages read so far, a cut, and the headers of the sealed subtrees, a checker computes bottom-up the decisions still possible on every consistent store, and stops when one value remains. The cut and its authentication paths form a certificate that anyone holding the request and the signed epoch manifest checks in linear time, without the rest of the store.
+
+Three results shape the paper. First, the header rule of earlier versions of this design, which seals a subtree to NotApplicable when a constraint of all its children is violated, is unsound for the two algorithms whose empty combination is not NotApplicable. AWS IAM and Cedar decide by exactly such an algorithm, and with permissions boundaries the old rule certified a false Permit for 54.1\% of our requests (Section~\ref{sec:trap}). Second, stopping at the earliest possible moment is coNP-complete and finding the smallest certificate is NP-complete, while the linear-time test that a verifier runs is exact on a syntactic class of cuts that covers 99.6\% of the cuts we observed (Sections~\ref{sec:exact} and~\ref{sec:complexity}). Third, on a real wide-area link the latency of a lazy certificate grows linearly with its number of round trips, at about one round-trip time each, so the useful optimizations remove round trips, not pages (Section~\ref{sec:wan}).
+
+The paper makes six contributions.
+\begin{romanlist}[(iii)]
+\item A semantics of XACML 3.0 policy trees with six values, in which the ten combining families of the standard are monoid folds (Lemma~\ref{lem:folds}). A repaired header rule with lifted masks is sound for all ten and never weaker than dropping the constraints (Proposition~\ref{prop:refine}); a collapse identity and closure bags carry it to AWS IAM and Cedar (Section~\ref{sec:model}).
+\item Cut certificates whose soundness needs no monotonicity (Theorem~\ref{thm:sound}) and a bag-free condition under which the abstract test is exact (Theorem~\ref{thm:exact}).
+\item A complexity map of stopping and certificate size (Theorem~\ref{thm:complexity}): coNP, NP without an approximation scheme, $\Sigma_2^P$, and a linear tree program for a fixed set of read keys; the polynomial offline prover attains the optimum in 47 of 52 configurations.
+\item Obligation-complete certificates under a pinned witness semantics (Theorem~\ref{thm:obl}), with a patch of the wire format that the proof checker found necessary; 52,180 forged obligation claims are rejected.
+\item A deployment with three trust profiles: verifiable, store-private through private information retrieval, and transparent through an RFC~9162 log whose leaf position is bound to the epoch (Theorem~\ref{thm:binding}), a rule that WIRE v2.2 adds to all three verifiers. Padding bounds the size channel by $\log_2 m$ bits (Theorem~\ref{thm:pad}), and a closed form gives what caching index levels saves (Proposition~\ref{prop:tier}).
+\item A mechanization of all 24 main results in Lean~4 (875 theorems, none left unproved; the hardness of the source problems is cited) and three independent verifiers (Section~\ref{sec:impl}). The evaluation covers 13 XACML policy sets, 1,729 AWS managed policies, 11 Cedar policy sets, two real permission histories and a real Vietnam to Hong Kong link (Section~\ref{sec:eval}).
+\end{romanlist}
+
+Two findings limit the claims. Certificates do not make decisions faster than a trusted engine that holds the policy in memory, and over the wide-area link a decision point that pulls the whole compressed policy once per epoch pays about what it pays for one epoch bundle (Section~\ref{sec:wan}). What a certificate buys is a decision that a verifier of fewer than 3,000 lines can check without trusting the store, the prover, or the network, and a store that never ships its full policy to the decision point.
+
+The electronic supplementary material (ESM) holds the full proof of Theorem~\ref{thm:complexity}, the catalogue of mechanized theorems, the engine deviations, the wire format and the complete result tables.
+
+\section{Related Work}\label{sec:related}
+
+{\it Policy semantics.} XACML 3.0 splits Indeterminate into three typed values,\cite{oasis13} whereas XACML 2.0 has one.\cite{oasis05} Ramli {\it et al.}\cite{ramli14} formalize the logic of XACML 3.0, PBel orders policy values by truth and by information,\cite{bruns11} PTaCL separates a missing attribute from a mismatching one,\cite{crampton12} and FACPL gives a formal semantics with analysis through SMT solvers.\cite{margheri19} Tschantz and Krishnamurthi\cite{tschantz06} ask that withholding information should not make a decision more permissive; Theorem~\ref{thm:sound} makes a certified decision equal to the decision on the full store, whichever pages stay unread.
+
+{\it Partial evaluation and decision engines.} Crampton {\it et al.}\cite{crampton15} and Morisset {\it et al.}\cite{morisset19} evaluate requests with missing attributes against a policy held in full and trusted; our completions also range over unread policy pages, and every stop comes with a certificate. Authorization recycling\cite{wei11} answers from cached allow and block bits, which cannot tell a conflict from a prohibition. Margrave\cite{fisler05} and Zelkova\cite{backes18} analyze policies offline, XPA\cite{xu18} generates tests for XACML rules and decisions, and XEngine\cite{liu08} compiles policies into numeric decision trees for speed. Cedar has a formal model in Lean with proofs of its validator and authorizer\cite{cutler24,disselkoen24}; we mechanize the certificate checker of a store, not a language. Madkaikar {\it et al.}\cite{madkaikar25} analyze dynamic ABAC systems with queueing theory; for live epoch publication we compare two queueing models with measurements (Section~\ref{sec:conc}). Brunello {\it et al.}\cite{brunello25} let trust in users choose between cryptographic access control and a reference monitor, whereas a certificate lets the caller check a decision without trusting the monitor.
+
+{\it Authenticated and transparent data.} Merkle trees\cite{merkle88} give authenticity and completeness for published data\cite{devanbu03} and for authenticated data structures;\cite{tamassia03} vChain\cite{xu19} excludes a non-matching subtree with one accumulator proof, V-ADS\cite{nosrati26} verifies linear analytic queries, and ChamVerDB\cite{zhang26} keeps an outsourced database verifiable under updates. These structures authenticate answers to queries over data, while our headers bound what an unread subtree can contribute to a six-valued, non-monotone decision. Certificate Transparency\cite{rfc6962,rfc9162} and its derivatives\cite{hu21} make a publisher that signs two histories detectable, and witness cosigning\cite{syta16} lets clients require several independent signatures on a log head. We show that a log alone does not prevent two decision points from accepting two manifests of one epoch, and give the position binding and the quorum condition that do (Theorem~\ref{thm:binding}). Ed25519\cite{rfc8032} admits several validation rules in deployed libraries;\cite{chalkias20} our three verifiers implement one.
+
+{\it Time.} TRBAC\cite{bertino01} enables roles periodically on one time axis, Zanzibar evaluates a check at a snapshot no staler than a client token,\cite{pang19} and temporal knowledge graphs usually keep one axis,\cite{cai23} while Chekol and Stuckenschmidt\cite{chekol18} and BiTemporal RDF\cite{tansel25} attach both. Our epochs are cuts of the recorded-time axis, and valid time is a request attribute, so an old certificate stays checkable after a retroactive correction.
+
+{\it Explanations, complexity and privacy.} A smallest certificate is a shortest piece of evidence that fixes a decision, the analogue of a minimal abductive explanation of a classifier\cite{ignatiev19} and of a shortest implicant, which is $\Sigma_2^P$-complete to find for a DNF formula.\cite{umans01} Our hardness proofs reduce from satisfiability with at most three occurrences per variable,\cite{tovey84} from vertex cover on cubic graphs,\cite{alimonti00} and from $\exists\forall$ formulas.\cite{stockmeyer76,wrathall76} K\"{o}pf and Basin\cite{kopf07} bound what an adaptive attacker learns by the logarithm of the number of outcomes it can tell apart, the counting argument behind our padding bound, and Askarov {\it et al.}\cite{askarov10} delay outputs to a schedule, the idea behind our paced answers. SimplePIR\cite{henzinger23} is the single-server private information retrieval scheme of our store-private profile.
+
+\section{Policy Model and Authenticated Index}\label{sec:model}
+
+\subsection{Values, requests and policy trees}
+
+The decision values are $\Vsix=\{\NA,\Pm,\Dn,\IP,\ID,\IDP\}$: NotApplicable, Permit, Deny and the extended Indeterminate values I\{P\}, I\{D\} and I\{DP\} of XACML 3.0. The map $\psi$ sends $\Pm$ to $\IP$ and $\Dn$ to $\ID$ and fixes the other values; the swap $\sigma$ exchanges $\Pm$ with $\Dn$ and $\IP$ with $\ID$. A request $r$ assigns a bag, a finite multiset of typed values, possibly empty, to every attribute key. The keys of a set $\xi$ travel with the request; the bags of the others sit in the store and are disclosed one key at a time through authenticated support pages.
+
+An atom reads one or two keys and returns $\Tv$, $\Fv$ or $\Uv$ (Indeterminate). The compiler produces six kinds: \texttt{match}, \texttt{is\_in} and \texttt{member}, true when some element of the bag passes a test; \texttt{any\_of\_any} over two bags; and \texttt{cmp1} and \texttt{bool1}, which test the single element of a bag and are $\Uv$ when the bag does not have exactly one element. An atom over a designator marked MustBePresent is $\Uv$ on the empty bag. Formulas combine atoms with the connectives of strong Kleene logic.
+
+A policy tree has rules at the leaves and Policies and PolicySets above them. Every vertex $v$ has a target $\tau_v$, a rule an effect $e\in\{\Pm,\Dn\}$ and an optional condition, an inner vertex a combining algorithm $a_v$ and a flag \emph{ordered}, and any vertex may carry obligation and advice expressions, each tied to one effect. Following the standard, a rule is $\NA$ if its target is $\Fv$, $\psi(e)$ if the target is $\Uv$, and otherwise $e$, $\NA$ or $\psi(e)$ as its condition is $\Tv$, $\Fv$ or $\Uv$. An inner vertex whose children combine to $c_0$ has the value
+\begin{equation}\label{eq:vertex}
+\sem{v}(r)=\Tsev\bigl(\tau_v(r),\ \Ffive_v(c_0,r)\bigr),
+\end{equation}
+where $\Tsev(\Fv,c)=\NA$, $\Tsev(\Tv,c)=c$ and $\Tsev(\Uv,c)=\psi(c)$.
+The step $\Ffive$ is Section~7.18 of the standard: if $c_0\in\{\Pm,\Dn\}$ and an expression of $v$ with effect $c_0$ has an attribute assignment that evaluates to Indeterminate on $r$, then $\Ffive_v(c_0,r)=\psi(c_0)$, and otherwise $\Ffive_v(c_0,r)=c_0$. The standard says only that the vertex is Indeterminate; the typed reading $\psi(c_0)$ is the one AuthzForce implements (Section~\ref{sec:parity}).
+
+\subsection{Ten combining families as folds}
+
+\begin{definition}[Combining family]\label{def:fold}
+A combining family is a tuple $a=(S_a,1_a,\oplus_a,\gamma_a,\fin_a)$ in which $(S_a,\oplus_a,1_a)$ is a finite monoid, $\gamma_a$ maps the pair (target value, value) of a child to its contribution in $S_a$, and $\fin_a:S_a\to\Vsix$ is the finalization. Children $c_1,\dots,c_m$ combine to $\comb_a=\fin_a(\gamma_a(t_1,v_1)\oplus_a\cdots\oplus_a\gamma_a(t_m,v_m))$. We require (F1) associativity with unit $1_a$, (F2) $\gamma_a(\Fv,\NA)=1_a$, and (F3) that $\gamma_a$ depend on a child only through $(t,v)$. A state $s$ is absorbing when $s\oplus_a x=s$ for every $x$, and $a$ is NA-strict when $\fin_a(1_a)=\NA$.
+\end{definition}
+
+\begin{table}[t]
+\tbl{The ten combining families of XACML 3.0 as folds: deny-overrides (DO), permit-overrides (PO), first-applicable (FA), only-one-applicable (OOA), deny-unless-permit (DUP), permit-unless-deny (PUD) and the legacy deny- and permit-overrides over rules and policies (LDO-R, LPO-R, LDO-P, LPO-P). The deny-overrides order is $\NA<\IP<\Pm<\IDP<\Dn$ and $\NA<\ID<\IDP$; PO uses its image under $\sigma$. OOA has the states $N$, $E$ and $1{:}v$, with $N$ the unit and any product of two other states equal to $E$; a child contributes $N$, $E$ or $1{:}v$ when its target is $\Fv$, $\Uv$ or $\Tv$. Ordered variants share the fold of their family and set the flag \emph{ordered}.\label{tab:folds}}
+{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllll@{}}\toprule
+Family & States & Product & Contribution & Finalization & Absorbing\\\colrule
+DO & $\Vsix$ & join & identity & identity & $\Dn$\\
+PO & $\Vsix$ & join after $\sigma$ & identity & identity & $\Pm$\\
+FA & $\Vsix$ & first non-$\NA$ & identity & identity & all but $\NA$\\
+OOA & $\{N,E\}\cup\{1{:}v\}$ & see caption & by target & $N{\mapsto}\NA$, $E{\mapsto}\IDP$ & $E$\\
+DUP & $\Vsix$ & as PO & identity & $\Pm{\mapsto}\Pm$, else $\Dn$ & $\Pm$\\
+PUD & $\Vsix$ & as DO & identity & $\Dn{\mapsto}\Dn$, else $\Pm$ & $\Dn$\\
+LDO-R & $\NA<\IP<\Pm<\IDP<\Dn$ & maximum & $\ID{\mapsto}\IDP$ & identity & $\Dn$\\
+LPO-R & $\NA<\ID<\Dn<\IDP<\Pm$ & maximum & $\IP{\mapsto}\IDP$ & identity & $\Pm$\\
+LDO-P & $\NA<\Pm<\Dn$ & maximum & $\IP,\ID,\IDP{\mapsto}\Dn$ & identity & $\Dn$\\
+LPO-P & $\NA<\IDP<\Dn<\Pm$ & maximum & $\IP,\ID{\mapsto}\IDP$ & identity & $\Pm$\\\botrule
+\end{tabular*}}
+\end{table}
+
+\begin{lemma}[Monoid fold equivalence]\label{lem:folds}
+Each row of Table~\ref{tab:folds} satisfies (F1)--(F3). For the six families of XACML 3.0, $\comb_a$ equals the result of the pseudo-code of Appendix~C of the standard value for value in $\Vsix$, on every list of children of any length; for the four legacy families it equals the reported decision ($\NA$, $\Pm$, $\Dn$ or Indeterminate). Eight families are NA-strict; DUP and PUD are not, since $\fin_{\mathrm{DUP}}(\NA)=\Dn$ and $\fin_{\mathrm{PUD}}(\NA)=\Pm$.
+\end{lemma}
+
+\begin{proof}
+Joins of a semilattice and maxima of a chain are associative, commutative and idempotent with the bottom as unit; the first-applicable product keeps the leftmost element other than $\NA$, which is associative; and under OOA any product with two factors other than $N$ is $E$ on both bracketings. (F2) holds because each contribution map fixes $\NA$ and $N$ is the OOA contribution of a child with target $\Fv$. The pseudo-code of Appendix~C reads the children only through a few Boolean flags, each a monotone function of the set of values seen, so agreement on all lists reduces to agreement on the reachable flag states; the legacy pseudo-code has a single Indeterminate and is compared on the reported decision.
+\end{proof}
+
+By (F1) a vertex with many children may be split into a balanced tree of partial folds without changing its value; the index below uses nothing else about a combining algorithm.
+
+\subsection{Pages, slots and sealed headers}\label{sec:index}
+
+Fix a fan-out $k\ge 2$. Every vertex of the tree has one page. A vertex with at most $k$ children has one slot per child; with more children its page has $k$ slots, each pointing to a split page that covers a run of consecutive children, recursively. A split page has no target, and its state is the partial fold of its run.
+
+\begin{definition}[Headers]\label{def:header}
+A slot that points to an index vertex $x$ under the fold $p$ of the vertex that $x$ contributes to carries a header $H=(h,\mathit{kind},m,\own,\lift,\lm,\mathit{ob})$: $h$ is the SHA-256 hash of the page of $x$; the static mask $m\subseteq S_p$ is the set of contributions of $x$ when no key is known; $\own$ and $\lift$ are sets of constraints $(x,S)$ of a key and a finite value set, violated by a request whose bag for $x$ is non-empty and disjoint from $S$; $\lm\subseteq S_p$ is the lifted mask; and $\mathit{ob}=(\mathit{ob}_\Pm,\mathit{ob}_\Dn)$ has $\mathit{ob}_d=1$ exactly when the subtree of $x$ carries an obligation or advice expression of effect $d$.
+\end{definition}
+
+The own constraints $\Con_{\own}(v)$ of a rule or policy come from conjuncts of its target that are disjunctions of equality matches on one key: the key with the set of matched constants. A child $c$ is forced to the unit of $p$ by $cc(p,c)=\Con_{\own}(c)$, together with $\Con_{\lift}(c)$ when $c$ is inner, $a_c$ is NA-strict and $p$ is not OOA. The lifted constraints $\Con_{\lift}(v)$ merge $cc(a_v,c)$ over the children $c$ of $v$, keeping the keys constrained in every child and taking the union of the value sets. Three header modes differ in $\lift$ and $\lm$. The \emph{naive} rule of the earlier versions of this design lifts every inner child and sets $\lm=\{1_p\}$. Repair (i) drops the lifted constraints of vertices that are not NA-strict. Repair (ii), the default, keeps them and attaches the lifted mask
+\begin{equation}\label{eq:lm}
+\mathrm{LM}_p(v)=\gamma_p\bigl\{\Tsev(t,c): t\in\hat\tau_v,\ c\in\widehat{\Ffive}_v(\fin_{a_v}(1_{a_v}))\bigr\},
+\end{equation}
+where $\hat\tau_v$ is the static value set of the target and $\widehat{\Ffive}_v(c)$ is $\{c,\psi(c)\}$ when $c\in\{\Pm,\Dn\}$ and $v$ has an expression of effect $c$ whose assignment can fail, and $\{c\}$ otherwise.
+
+\begin{lemma}[Own constraints]\label{lem:own}
+If $r$ violates a constraint of $\Con_{\own}(v)$, then $\tau_v(r)=\Fv$; hence $\sem{v}(r)=\NA$ and $v$ contributes the unit to its parent.
+\end{lemma}
+
+\begin{lemma}[Header invariants]\label{lem:inv}
+In modes (i) and (ii): (a) the static mask of a slot contains the contribution of its vertex on every request; (b) if $\own\neq\emptyset$ then $1_p\in m$; (c) if $\lift\neq\emptyset$ then $\lm\subseteq m$.
+\end{lemma}
+
+\begin{lemma}[NA-strictness]\label{lem:nastrict}
+Let $v$ be an inner vertex with family $a$ and let $r$ violate a constraint of $\Con_{\lift}(v)$, built in mode (i) or (ii). Then every child of $v$ contributes $1_a$ and $c_0=\fin_a(1_a)$; if $a$ is NA-strict, $\sem{v}(r)=\NA$ whatever the target; if $a$ is DUP (PUD), then $c_0=\Dn$ ($\Pm$) and $\sem{v}(r)$ is $c_0$ or $\psi(c_0)$ when the target is $\Tv$, $\psi(c_0)$ when it is $\Uv$, and $\NA$ only when it is $\Fv$. In all cases the contribution of $v$ to its parent lies in $\mathrm{LM}_p(v)$.
+\end{lemma}
+
+\begin{proof}
+By induction on height. Every child $c$ has a constraint in $cc(a,c)$ with a value set inside the violated one, so it is violated too: by Lemma~\ref{lem:own} if it is own, and by the induction hypothesis if it is lifted, since then $c$ is NA-strict. Either way the child is $\NA$ with contribution $1_a$, and $v$ combines to $\fin_a(1_a)$. For NA-strict $a$, $\Tsev(t,\NA)=\NA$ for every $t$ and $\Ffive$ leaves $\NA$ alone. For DUP and PUD the same computation starts from $\Dn$ or $\Pm$. The target value lies in $\hat\tau_v$ and the outcome of $\Ffive$ in $\widehat{\Ffive}_v$, which gives the last claim.
+\end{proof}
+
+\begin{corollary}[The lifting trap]\label{cor:trap}
+The naive rule is unsound for DUP and PUD: there are a DUP (PUD) vertex with non-empty lifted constraints, a request and a cut on which the naive checker accepts NotApplicable while the standard value is Deny (Permit); on the same cut repair (ii) certifies the standard value.
+\end{corollary}
+
+\begin{proof}
+Take a DUP PolicySet with target \emph{true} over rules with targets \texttt{role = a} and \texttt{role = b}, and a request with role $c$. The lifted constraint is violated, both rules are $\NA$, and the standard value is $\fin_{\mathrm{DUP}}(\NA)=\Dn$; the naive root header is $\{\NA\}$, so a checker accepts NotApplicable with no page opened, whereas the lifted mask of repair (ii) is $\{\Dn\}$. PUD is the mirror case.
+\end{proof}
+
+One vertex of K-Market switched to DUP makes the naive checker accept a wrong decision on 112 of 1,000 requests, while both reference engines return the standard decision. An AWS IAM identity with a permissions boundary is $\mathrm{DO}[\mathrm{DUP}[\mathrm{DO}[\textit{identity}]],\mathrm{DUP}[\mathrm{DO}[\textit{boundary}]]]$: when the boundary does not mention the requested action, the naive rule seals the boundary layer to $\NA$, the outer deny-overrides skips it, and the Permit of the identity layer goes through. The standard decision is the implicit Deny (Section~\ref{sec:trap}).
+
+\begin{proposition}[Repair (ii) refines repair (i)]\label{prop:refine}
+For every page tree, split layout and cut $C$, the abstract value under (ii) is contained in the one under (i). Every certificate of (i) is a certificate of (ii), and the smallest certificate under (ii) is never larger.
+\end{proposition}
+
+\begin{proof}
+The two modes give the same slots, masks, own constraints and obligation bits; a slot of (ii) may carry a pair $(\lift,\lm)$ where (i) has none, and Lemma~\ref{lem:inv}(c) gives $\lm\subseteq m$. Folds, $\fin$, $\Tsev$ and $\gamma$ act element by element, so every set above such a slot can only shrink.
+\end{proof}
+
+\subsection{Deny-by-default stores: AWS IAM and Cedar}\label{sec:collapse}
+
+\begin{proposition}[Collapse]\label{prop:collapse}
+For every list of child values, $\comb_{\mathrm{DUP}}=\kappa_\Pm\circ\comb_{\mathrm{PO}}$ and $\comb_{\mathrm{PUD}}=\kappa_\Dn\circ\comb_{\mathrm{DO}}$, where $\kappa_\Pm$ fixes $\Pm$ and sends every other value to $\Dn$, and $\kappa_\Dn$ is its mirror. Consequently: (1) the abstract combined values under DUP are the $\kappa_\Pm$-image of those under PO, and a cut that fixes the PO combination fixes the DUP one, but not conversely; (2) a cut that fixes the target value and the PO state of a vertex fixes the DUP vertex up to its own $\Ffive$ keys, whereas a cut that certifies the PO vertex without fixing its target need not certify the DUP vertex; (3) a DUP or PUD vertex with target \emph{true} and no fallible expression takes the values $\Pm$ and $\Dn$ only, and such a root with a singleton static mask is certified by the manifest alone.
+\end{proposition}
+
+\begin{proof}
+The PO state is $\Pm$ exactly when some child is $\Pm$, since $\Pm$ is the top of its order, and deny-unless-permit returns Permit in that case and Deny otherwise. DUP and PO share states, product and contributions, which gives (1). The value of the DUP vertex is $\Tsev(t,\Ffive(\kappa_\Pm(s)))$, a function of the target value $t$, the PO state $s$ and the vertex's own assignments, which gives the first half of (2). For the second half take a target that tests a MustBePresent key that is unread and a single child of value $\NA$: under PO the value set is $\{\NA\}$, since $\Tsev(t,\NA)=\NA$ for every $t$, whereas under DUP the combination is $\Dn$ and the value set is $\{\Dn,\ID,\NA\}$. Item (3) follows from $\Tsev(\Tv,c)=c$ and the image of $\kappa$.
+\end{proof}
+
+\begin{corollary}[AWS IAM and Cedar]\label{cor:iam}
+The documented decision procedure of AWS IAM for one account (an explicit Deny wins, otherwise an Allow permits, otherwise the request is denied) and that of Cedar (a satisfied \texttt{forbid} wins, otherwise a satisfied \texttt{permit} allows, otherwise deny, and a policy that errors is skipped) are both $\mathrm{DUP}[\mathrm{DO}[s_1,\dots,s_n]]$ on statements valued in $\{\NA,\Pm,\Dn\}$, an erroring Cedar policy contributing $\NA$.
+\end{corollary}
+
+The outer vertex is not NA-strict, so an index of such policies needs repair (i) or (ii). A Deny has two kinds of evidence, a statement that denies or the absence of any permitting statement, and Proposition~\ref{prop:collapse}(1) says that the second kind is a permit-overrides refutation. IAM wildcards and the Cedar operator \texttt{in} are tests on derived bags.
+
+\begin{lemma}[Closure bags]\label{lem:closure}
+Let $\le$ be a transitive relation on values with finite down-sets, and let the closure bag of $x$ be $B(x)=\{c: c\le x\}$. (a) For every finite pattern set $S$, some $c\in S$ has $c\le x$ if and only if $B(x)\cap S\neq\emptyset$. (b) If every pattern of $S$ lies above some pattern of $S'$, then a request that violates the constraint $(x,S')$ on closure bags violates $(x,S)$; replacing $S$ by $S'$ in a header keeps it sound.
+\end{lemma}
+
+\begin{proof}
+(a) is the definition of $B$. For (b), if $c\in B(x)\cap S$ and $s'\le c$ with $s'\in S'$, then $s'\le x$ by transitivity, so $B(x)$ meets $S'$; by contraposition, a bag disjoint from $S'$ is disjoint from $S$.
+\end{proof}
+
+With $\le$ the prefix order, the IAM pattern \texttt{s3:Get*} matches an action exactly when the token of the prefix \texttt{s3:get} lies in the prefix bag of the action. With $\le$ the ancestor relation of a Cedar entity hierarchy, \texttt{principal in Group::"g"} holds exactly when \texttt{g} lies in the ancestor bag of the principal. The header constraints of Definition~\ref{def:header} then work unchanged, and part (b) lets a publisher cap the number of tokens per header: a coarser pattern set weakens the constraint and costs pages, not soundness. Antisymmetry is never used: part (b) needs transitivity, and reading an equality test as a closure-bag test needs reflexivity, so a preorder suffices.
+
+\section{Cut Certificates}\label{sec:cert}
+
+A certificate shows that every store consistent with the read pages decides alike.
+
+\subsection{Cuts and two values of a cut}
+
+\begin{definition}[Cuts and the abstract value]\label{def:cut}
+A cut for a request $r$ is a pair $C=(O,Q)$ of a set $O$ of opened pages, closed under parents, and a set $Q$ of read keys; the known keys are $\xi\cup Q$. A slot is sealed when its page is not in $O$. Atoms whose keys are all known take their value; every other atom takes its static set, $\{\Tv,\Fv\}$, or $\{\Tv,\Fv,\Uv\}$ when it can be Indeterminate, and formulas are evaluated on sets. The header set of a slot under the fold $p$ is
+(H1) $\{1_p\}$ if a constraint of $\own$ is violated by the known bags;
+(H2) otherwise $\lm$, if the slot is sealed and a constraint of $\lift$ is violated;
+(H3) otherwise $m$, if the slot is sealed;
+(H4) otherwise the set computed from the opened page: all products of the header sets of its slots, then $\fin$, then $\Ffive$ (which adds $\psi(d)$ to a possible $d\in\{\Pm,\Dn\}$ while a key of a fallible assignment is unread, and replaces $d$ when the assignment is known to fail), then $\Tsev$ over the possible target values, then $\gamma_p$.
+The abstract value $\VC$ is the header set of the root slot, and the checker accepts $d$ when $\VC=\{d\}$.
+\end{definition}
+
+\begin{definition}[Worlds and the exact value]\label{def:exact}
+A world of $C$ is a pair $(\rho,\varsigma)$: $\rho$ gives a bag to every key and agrees with $r$ on the known keys, and $\varsigma$ picks for every sealed slot reachable through opened pages an element of its header set under $\rho$, that is, by (H1)--(H3) with every key known. The value of a world evaluates the opened pages on $\rho$ with the sealed slots contributing $\varsigma$. The exact value $\EC$ is the set of the values of all worlds; equivalently, $\EC=\bigcup_\rho V(C[\rho])$, where $C[\rho]$ reads every key as in $\rho$, since every sealed slot occurs once and every step of the evaluation acts element by element.
+\end{definition}
+
+$\EC$ is what a checker that reasons perfectly about the disclosed pages can conclude: it sees the opened pages and the known bags, and of a sealed subtree only its header.
+
+\begin{theorem}[Two-step cut soundness]\label{thm:sound}
+Let the index be built in mode (i) or (ii) from families that satisfy (F1)--(F3); it suffices that every slot satisfies the four header invariants these modes establish, Lemma~\ref{lem:inv}(a) and (c), Lemma~\ref{lem:own} and the last claim of Lemma~\ref{lem:nastrict}. For every request $r$ and every cut $C$ for $r$, $\sem{\mathrm{root}}(r)\in\EC\subseteq\VC$. In particular a certificate accepted by the checker carries the decision of the standard.
+\end{theorem}
+
+\begin{proof}
+\emph{The true evaluation is a world.} Take $\rho=r$ and let $\varsigma$ pick the true contribution of each sealed slot. It lies in the header set of the slot under $r$: in case (H1) by Lemma~\ref{lem:own} for a rule or policy, and for a split slot because each member then has a violated constraint and contributes the unit by Lemmas~\ref{lem:own} and~\ref{lem:nastrict}; in case (H2) by Lemma~\ref{lem:nastrict}; in case (H3) by Lemma~\ref{lem:inv}(a). Evaluating the opened pages on $r$ with these contributions is the standard semantics, split pages included by (F1).
+
+\emph{$\EC\subseteq\VC$.} It suffices that reading keys only shrinks header sets, $V(C[\rho])\subseteq\VC$. An atom that becomes known takes one value of its static set. A slot that enters (H1) contributes $\{1_p\}$; before, it was in (H3) with $1_p\in m$ by Lemma~\ref{lem:inv}(b), or in (H4), where its target held the false match of Lemma~\ref{lem:own} and so already admitted $\NA$ and the unit. A slot that enters (H2) moves from $m$ to $\lm\subseteq m$. The $\Ffive$ step replaces $\{d,\psi(d)\}$ by one of the two, and every other step is an element-wise image of smaller sets.
+\end{proof}
+
+The proof compares no two decisions, which is why it needs no monotonicity: a bracket between a lower and an upper bound would need an order in which the combined value is a join, and first-applicable and only-one-applicable have none.
+
+\begin{proposition}[Monotonicity and greedy minimality]\label{prop:mono}
+If $C\subseteq C'$ (more pages opened, more keys read), then $V(C')\subseteq\VC$. Hence one pass of greedy deletion over a certificate, from the deepest pages upward, returns an inclusion-minimal certificate.
+\end{proposition}
+
+\begin{proof}
+Reading a key shrinks $\VC$ as in Theorem~\ref{thm:sound}. Opening a sealed slot replaces $m$, or $\lm$, by the set computed from the page with its slots at their header sets, which is contained in $m$ because $m$ is the same computation with larger inputs, and in $\lm$ when (H2) applied, because a violated lifted constraint puts every slot of the page in (H1) or (H2) with the unit as its only element. For the second claim, an element that a pass cannot delete from $C_1$ stays undeletable from every later $C_2\subseteq C_1$, since $V(C_2-x)\supseteq V(C_1-x)\neq\{d\}$.
+\end{proof}
+
+\subsection{When the cheap test is exact}\label{sec:exact}
+
+The abstract test treats the occurrences of an unread key as independent. The next condition says when this costs nothing.
+
+\begin{definition}[Occurrences, rich atoms, bag-free cuts]\label{def:bagfree}
+Let $C$ be a cut and $k$ an unread key. The occurrences of $k$ are (a) every occurrence of an atom that reads $k$ in a target or condition of an opened page, repetitions counted; (b) every assignment of an opened page that can fail on $k$; and (c) every constraint on $k$ in the $\own$ or $\lift$ set of a sealed slot. A one-key atom is \emph{rich} when every value of its static set is its value on some bag, and a two-key atom when every such value is attained on some pair of bags. The cut is \emph{bag-free} when every two-key atom with an unread key satisfies (B1), and every unread key $k$ with a one-key occurrence of kind (a) or (b) satisfies (B2) or (B3):
+(B1) \emph{Pair}: the two keys of the atom differ, both are unread, and neither has another occurrence;
+(B2) \emph{Single}: $k$ has one occurrence of kind (a) or (b), a one-key atom or an assignment, and if it also has occurrences of kind (c), that occurrence is an existential atom (\texttt{match}, \texttt{is\_in} or \texttt{member} without MustBePresent) and every constraint set of kind (c) is non-empty;
+(B3) \emph{Free}: the occurrences of kind (a) are distinct existential one-key atoms $\alpha_1,\dots,\alpha_n$, $n\ge 2$, there is none of kind (b), every $\alpha_i$ has a private witness (a value that passes $\alpha_i$ and no other $\alpha_j$), and every constraint set of kind (c) contains, for every $i$, a value that passes no test other than possibly $\alpha_i$.
+\end{definition}
+
+\begin{theorem}[Bag-free exactness]\label{thm:exact}
+On an index built in mode (i) or (ii), if $C$ is bag-free and every atom occurrence on an unread key is rich, then $\EC=\VC$. In particular the linear-time test is exact on $C$: $\VC=\{d\}$ if and only if $\EC=\{d\}$.
+\end{theorem}
+
+\begin{proof}
+$\EC\subseteq\VC$ is Theorem~\ref{thm:sound}. Set evaluation chooses independently a value in the static set of every atom occurrence on an unread key, whether every fallible assignment fails, and an element of $m$ for every sealed slot not in (H1) or (H2), and evaluates. We show that every joint choice is the value of a world, key by key, which is enough because the bags of different keys are chosen independently and every occurrence belongs to one key or to the two keys of one pair. A key with occurrences of kind (c) only gets the empty bag, which violates no constraint. Under (B1) richness gives a pair of bags for each wanted value of the atom. Under (B2) richness gives a bag with the wanted value; when the occurrence is an existential atom wanted true and $k$ also has sealed constraints $S_1,\dots,S_q$, the bag holds a witness of the atom and one element of each $S_j$, and when it is wanted false the empty bag violates nothing. Under (B3), for wanted values $b_1,\dots,b_n$, not all false, fix $i_0$ with $b_{i_0}=\Tv$; the bag holds the private witness of every $\alpha_i$ with $b_i=\Tv$ and, for every sealed set $S$, a value of $S$ that passes no test other than possibly $\alpha_{i_0}$. No sealed constraint is then violated, so every sealed slot stays in (H3) and may take any element of its mask.
+\end{proof}
+
+The syntax of an atom decides richness: an equality match, every comparison of an integer with a constant, \texttt{is\_in}, a Boolean one-and-only test, membership in a non-empty constant set and every two-key atom are rich. The test \texttt{string-less-than}$(x,s)$ is rich exactly when $s$ is not the empty string, the least string. Richness, and the condition that both keys of a pair be unread, surfaced while mechanizing our first statement (Section~\ref{sec:lean}). For \texttt{string-less-than}$(\textit{one-and-only}(k),\texttt{""})$ the reference checker computes $\VC=\{\Dn,\IP,\Pm\}$ on a key-read-once cut whose exact value is $\{\Dn,\IP\}$. On the vectors built for pairs, 90 of 324 cuts have a single occurrence per unread key through a half-read pair, and 36 of them have $\EC\neq\VC$; such a cut is sound but may stop late.
+
+Outside the bag-free class the gap is unbounded: with a Permit rule whose condition is $\bigwedge_{i\le n}(g_i\vee\neg g_i)$ over $n$ distinct unread keys, followed by a Deny rule under first-applicable, $\EC=\{\Pm\}$ after two pages while $\VC$ needs $n+2$. On the traces of our provers this does not occur: 4,109 of 4,125 cuts are bag-free against 3,085 that have a single occurrence per unread key. Enumeration of the completions, which finished on all but 10 cuts, found no request on which an exact checker would have stopped earlier (Section~\ref{sec:pages}).
+
+\section{The Complexity of Stopping and of Small Certificates}\label{sec:complexity}
+
+An instance contains the pages of the index, the manifest and a request; sizes are in bits. EXACT-STOP asks, for a cut $C$ and a value $d$, whether $\EC=\{d\}$. MIN-CERT asks, for $d=\sem{\mathrm{root}}(r)$ and a bound $K$, whether some cut with at most $K$ pages (opened index pages and read support pages) has $\VC=\{d\}$; the index is fixed by the policy and the fan-out, so the prover does not choose the layout. SEMANTIC-MIN-CERT asks the same with $\EC=\{d\}$.
+
+\begin{lemma}[Small worlds]\label{lem:small}
+On an index built in mode (i) or (ii), if a cut has a world of value $v$, it has a world of value $v$ in which the bag of every unread key $k$ has at most $2n_k+2$ elements, $n_k$ being the number of occurrences of $k$, and every element is a constant of the cut or one of polynomially many values of polynomial bit size.
+\end{lemma}
+
+\begin{proof}
+\emph{Size.} In the bag of each key keep a witness of every true existential atom, a matching pair for every true two-key atom, an element of $S$ for every constraint $(k,S)$ that is not violated, and two further elements if the bag had at least two (one if it had exactly one), so that every one-and-only test keeps its status. A false atom stays false on a sub-bag, a violated constraint stays violated on a non-empty sub-bag, and emptiness is preserved. A two-key atom whose two keys are both $k$ needs two elements of the same bag, hence the factor 2. \emph{Values.} Every compiled test compares values with each other or with constants through equality and the order of one data type, so the value of a world depends only on the order type of its finitely many values relative to the constants of the cut. Keep each value that equals a constant, and replace the $j$th value inside a gap between consecutive constants (or beyond the extreme ones) by the $j$th value of its data type in that gap, counted from the lower end; the original world shows that the gap holds enough values. The new values preserve every equality and order relation, hence every test, and each has bit size polynomial in the cut.
+\end{proof}
+
+\begin{theorem}[Complexity of stopping and of certificates]\label{thm:complexity}
+(a) EXACT-STOP is coNP-complete. It is coNP-hard already for one first-applicable policy with two rules, and for condition-free trees of depth three in which every clause is non-empty and every key occurs at most three times.
+(b) MIN-CERT is NP-complete for every fixed fan-out $k\ge 2$, already for one deny-overrides policy, and it has no polynomial-time approximation scheme unless $\mathrm{P}=\mathrm{NP}$.
+(b$^*$) SEMANTIC-MIN-CERT is $\Sigma_2^P$-complete, already for one first-applicable policy with two rules.
+(c) For a fixed set $Q$ of read keys, a smallest set $O$ of index pages with $V(O,Q)=\{d\}$ is found in time linear in the number of pages; hence MIN-CERT is solvable in time $2^f\cdot\mathrm{poly}$, $f$ being the number of support keys outside $\xi$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(a) $\EC$ is never empty, so $\EC\neq\{d\}$ exactly when some world has another value, and by Lemma~\ref{lem:small} such a world is a polynomial witness. For hardness, read $x_i$ as the atom $t\in\mathit{bag}(k_i)$ and take $\mathrm{FA}[\textit{Permit if }\varphi;\ \textit{Deny}]$ with all three pages open and no key read: $\EC=\{\Dn\}$ if and only if the CNF formula $\varphi$ is unsatisfiable. In the tree form a literal is a first-applicable policy of two rules, a clause the permit-overrides set of its literals and $\varphi$ the deny-overrides set of its clauses. An empty clause would be an empty permit-overrides set, of value $\NA$, which deny-overrides skips, so a formula with one is first replaced by $x_1\wedge\neg x_1$. Satisfiability stays NP-complete with at most three occurrences per variable,\cite{tovey84} and the occurrences of $k_i$ are those of $x_i$.
+
+(b) Membership is immediate. For hardness, give each vertex of a graph a key and take $\mathrm{DO}[\rho_1,\dots,\rho_m,\pi]$, where $\rho_j$ denies when $c$ lies in the bags of both ends of the edge $e_j$ and $\pi$ permits, on a request whose bags avoid $c$. Then $\VC=\{\Pm\}$ exactly when every $\rho_j$ is open and the read keys cover the graph, so the optimum is a layout constant $N(m,k)\le 2m+1$ plus the vertex cover number $\tau$, and $\tau\ge m/3$ on cubic graphs. A certificate within a factor $1+\varepsilon$ of the optimum then reads at most $(1+7\varepsilon)\tau+\varepsilon$ keys, and vertex cover on cubic graphs is APX-hard.\cite{alimonti00}
+
+(b$^*$) Membership follows from Lemma~\ref{lem:small}: guess a cut, then check with a coNP oracle that every world has value $d$. Hardness reduces from $\exists x\,\forall y\,\psi$ with $\psi$ in 3-DNF:\cite{stockmeyer76,wrathall76} keys $p_i,n_i$ encode $x_i$ and $\neg x_i$, keys $q_j$ encode $y_j$, and a guard on $c\in\mathit{bag}(p_i)\wedge c\in\mathit{bag}(n_i)$ forces a cut of $n+2$ pages to read one key of every pair. That choice is an assignment of $x$, and the cut is exactly decided if and only if $\psi$ holds for every $y$ (ESM, Section~S1).
+
+(c) Each slot offers a set of pairs (header set, opened pages) below it; a sealed slot offers its header set at no cost. A page combines the offers of its slots from left to right by element-wise products and adds one page. An offer is dropped when another has a subset of its set at no larger cost, which is safe because every later step is monotone in the set. A state space has at most eight states, so at most $2^8$ sets survive per slot and the work per page is linear in its slots. The optimum is the cheapest offer $\{d\}$ at the root.
+\end{proof}
+
+\begin{table}[t]
+\tbl{The complexity map of Theorem~\ref{thm:complexity}. The last column names what the Lean development proves; the hardness of the source problems is cited, not mechanized.\label{tab:complexity}}
+{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}L{2.5cm}L{2.6cm}L{2.6cm}L{4.2cm}@{}}\toprule
+Problem & Class & Hard already for & Proved in Lean\\\colrule
+EXACT-STOP & coNP-complete & FA with two rules & both reductions, both directions\\
+MIN-CERT & NP-complete, no PTAS & one DO policy & reduction (flat layout), the APX step\\
+SEMANTIC-MIN-CERT & $\Sigma_2^P$-complete & FA with two rules & reduction, both directions\\
+fixed key set $Q$ & linear time & none & optimality of the tree program\\\botrule
+\end{tabular*}}
+\end{table}
+
+\begin{proposition}[A lower bound in two parts]\label{prop:lb}
+Let $\mathrm{lb}_{\mathrm{idx}}$ be the optimum of Theorem~\ref{thm:complexity}(c) with every key read, and $\mathrm{lb}_{\mathrm{sup}}$ the size of a smallest key set whose bags fix the decision over all completions of the other keys. Every certificate $(O,Q)$ has $|O|\ge\mathrm{lb}_{\mathrm{idx}}$ and $|Q|\ge\mathrm{lb}_{\mathrm{sup}}$.
+\end{proposition}
+
+\begin{proof}
+$V(O,\textit{all keys})\subseteq V(O,Q)=\{d\}$ by Proposition~\ref{prop:mono}, which gives the first bound. $E(O,Q)\subseteq V(O,Q)=\{d\}$ by Theorem~\ref{thm:sound}, so the decision is the same on every completion of the keys outside $Q$, which gives the second.
+\end{proof}
+
+Checking a certificate is linear, stopping as early as possible is coNP-hard, and choosing the smallest such evidence is one level higher. The abstract test gives up exact stopping, which costs nothing on bag-free cuts (Theorem~\ref{thm:exact}), and in exchange the optimization falls to NP and becomes linear once the key set is fixed. Our provers are therefore greedy: S1 reads a key that a sealed header constrains before opening the slot, S1D opens the root page first, a manifest bit (S1H) chooses between them per store, and the offline prover CERT$^*$ keeps the smaller greedy deletion of the two (Proposition~\ref{prop:mono}).
+
+\section{Obligation-Complete Certificates}\label{sec:obligations}
+
+For a decision $d\in\{\Pm,\Dn\}$, Section~7.18 of the standard returns the obligations and advice of the rules, Policies and PolicySets ``whose effect equals the PDP's decision'' among those evaluated. An unordered algorithm may stop at any child that settles its result, so the standard admits several answers, and a certificate that carries only the decision lets a prover drop a duty without changing the decision. An instance of an expression is the triple (kind, identifier, sorted attribute assignments).
+
+\begin{definition}[Witness semantics]\label{def:witness}
+For a vertex $v$ with $\sem{v}(r)=d$, the multiset $W_\mu(v)$ holds the instances of the own expressions of $v$ with effect $d$ and $W_\mu(c)$ for every witness child $c$ of $v$. Under $\mu=$ \emph{first}, the children are walked in document order, every child of value $d$ is a witness, and the walk stops after the first child whose contribution is absorbing. Under \emph{all}, an ordered vertex is walked as under first and an unordered vertex takes every child of value $d$. Under \emph{fc} (first carrier), a vertex that combines rules by DO, PO, DUP or PUD and returns its overriding effect $d$ has as its only witness the first rule of value $d$ that carries an expression of effect $d$; other vertices are walked as under first.
+\end{definition}
+
+The three semantics come from deployed engines: Balana~1.2.29 computes first and AuthzForce~21.0.1 computes fc, up to the deviations of Section~\ref{sec:parity}; with rules $[R_1$: Permit, no obligation; $R_2$: Permit, obligation $B]$ under permit-overrides, AuthzForce returns $\{B\}$ and Balana nothing. The signed manifest pins $\mu$, and the verifier refuses a certificate under any other semantics.
+
+\begin{algobox}[t]
+\caption{$\Ob_\mu(s,d)$: the obligations of a slot whose vertex has value $d$ in every world.}\label{alg:ob}
+\begin{algorithmic}[1]
+\State \textbf{if} $\mathit{ob}_d(s)=0$ \textbf{then return} the empty multiset\label{ln:obzero}
+\State \textbf{if} $s$ is sealed \textbf{then fail} (open $s$)
+\State $L\gets$ instances of the own expressions of the page for $d$; \textbf{fail} if a key they read is unread
+\State \textbf{if} the page is a rule \textbf{then return} $L$
+\State $\mathit{first}\gets$ $\mu\neq$ all, or the vertex is ordered or first-applicable; $\mathit{fc}\gets$ $\mu=$ fc, the vertex combines rules by DO, PO, DUP or PUD, and $\gamma(d)$ is absorbing
+\For{each unit $u$ of the page in document order (an opened split page is replaced by its units)}
+\State $\mathit{maybe}\gets$ $u$ may have value $d$ and $\mathit{ob}_d(u)=1$; $\mathit{sure}\gets$ $u$ has value $d$ in every world
+\If{not $\mathit{maybe}$}
+\State \textbf{if} $\mathit{first}$, not $\mathit{fc}$, and some state of $u$ is absorbing \textbf{then} stop if all are, else \textbf{fail} (refine $u$)
+\ElsIf{not $\mathit{sure}$ or $u$ is a sealed split slot} \textbf{fail} (refine $u$)\label{ln:refine}
+\Else\ $L\gets L+\Ob_\mu(u,d)$; stop if $\mathit{fc}$, or if $\mathit{first}$ and every state of $u$ is absorbing
+\EndIf
+\EndFor
+\State \textbf{return} $L$
+\end{algorithmic}
+\end{algobox}
+
+The verifier accepts a certificate $(d,\text{pages},\text{support pages},\mu,L)$ when $\VC=\{d\}$ and Algorithm~\ref{alg:ob} returns $L$ at the root. The walk of a first-applicable vertex needs care. Its fold is not commutative, so the header of a sealed split page gives the state of its first applicable member and hides a later member of another value. In the first version of our wire format (WIRE v2.0) the walk had a stop under the semantics all only when the page carried the flag \emph{ordered}, which the compiler always sets on a first-applicable page but the format did not enforce. The \emph{Cert-Hier Wire Format}, WIRE v2.1, adds two rules: a first-applicable page without the flag does not decode (rule 2.1-a), and the walk treats every first-applicable vertex as ordered (rule 2.1-b).
+
+\begin{theorem}[Obligation-complete certificates]\label{thm:obl}
+Under WIRE v2.1 and later, let the signed store have exact obligation bits, and let every vertex flagged as rule-combining have only rules as children. For every cut $C$ with $\VC=\{d\}$, $d\in\{\Pm,\Dn\}$, and every $\mu\in\{\text{first},\text{all},\text{fc}\}$: (1) if Algorithm~\ref{alg:ob} returns $L$, then $W_\mu(\mathrm{root})=L$ on every request that agrees with $r$ on the known keys; (2) every request with decision $d$ has an extension of the cut on which the algorithm returns, and each failure names the page or key to add; (3) a subtree with $\mathit{ob}_d=0$ is never opened for obligations; (4) every own expression met by the algorithm succeeds in every world, and an assignment that can fail on an unread key keeps $\psi(d)$ in $\VC$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By induction on the recursion, with the invariant that the vertex of the current slot has value $d$ in every world; it holds at the root because $\VC=\{d\}$ and at a recursive call because the unit is sure. Line~\ref{ln:obzero} is correct because $\mathit{ob}_d=0$ says the subtree holds no expression of effect $d$. The walk visits the children in document order, since a split page is not a vertex and its units are children of the same vertex. By Theorem~\ref{thm:sound} the true contribution of every unit lies in its header set in every world. A unit that is not maybe adds nothing, and whether Definition~\ref{def:witness} stops at it is the same in every world when all its states are absorbing or none is; the algorithm fails in the mixed case. A unit that is maybe and sure is a witness in every world. Under fc the walk skips rules without an expression for $d$ and ends at the first sure carrier. Rule 2.1-b supplies the stop at a first-applicable vertex whatever the flag says; document order is used for first-applicable and nowhere else. For (2), each failure asks for a page or key outside the cut, and on the full cut every set is a singleton. Item (3) is line~\ref{ln:obzero}, and (4) holds because a vertex met by the algorithm is sure, so neither $\Ffive$ effect can occur.
+\end{proof}
+
+Our compiler meets both conditions. WIRE v2.0 needed a third, that every first-applicable page carry the flag, and the mechanized proof (Section~\ref{sec:lean}) would not close without it. On a five-rule first-applicable store without the flag, under the semantics all, the v2.0 verifiers in Python, Java and Rust, including the binaries shipped before the patch, accept the list $(\textit{ob-R1},\textit{ob-R3})$, which is neither the list of the policy, $(\textit{ob-R1})$, nor that of the page as written. Each rule of v2.1 alone restores the theorem, and no compiled store changes. The patch adds five lines and removes one in the Java verifier, and adds seven and removes one in the Rust one.
+
+Two refinements reduce the cost. A suffix look-ahead (rule L) settles a unit that cannot contribute for $d$ by scanning the later units: if none can contribute, or one surely ends the walk, the outcome is fixed without refinement.
+
+\begin{proposition}[Suffix look-ahead]\label{prop:rulel}
+Algorithm~\ref{alg:ob} with rule L is sound for the three semantics, and it accepts every cut that the algorithm without it accepts, with the same list.
+\end{proposition}
+
+Rule L saves no page on our real policy sets (Section~\ref{sec:oblcost}), so the manifest keeps it behind a flag. The second refinement is a convention: an attribute of the request that an obligation only quotes is not part of the cut, because the verifier holds the raw request and derives every bag itself. On GPMS with role-consistent requests the obligation-complete certificate then costs 10.6\% more pages than the decision-only one, instead of 47.6\%.
+
+{\it Obligation suppression.} A prover can try to drop a duty in three ways, each closed by one part of the construction. A decision-only certificate authenticates no duty: 9,006 such certificates were accepted under an unpinned manifest, 6,777 of them with duties that nothing authenticated, and pinning $\mu$ refuses all of them, as it refuses a claim of another witness semantics. A witness page kept sealed under a claim of the empty list fails at line~\ref{ln:refine}. Over all forgeries, 52,180 of 52,180 false claims are rejected and 18,012 honest certificates accepted.
+
+\section{Deployment: Profiles, Wire Format, Epochs}\label{sec:deploy}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}}
+\caption{Architecture. A publisher compiles policies and bitemporal facts into a $k$-ary index with sealed headers, signs one manifest per epoch and appends it to a transparency log whose leaf position is bound to the epoch. Three profiles reach the same verifier: a prover builds the cut (V), the enforcement point walks the index through private information retrieval (P), or it checks the log and witnesses once per epoch (T).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Threat model and three profiles}
+
+The publisher, which owns the policy, is trusted to sign what it means; the store that serves pages, the prover that assembles certificates and the network are not (Figure~\ref{fig:arch}). Table~\ref{tab:threats} lists five threats and the defense against each. Profile V (verifiable) is the default: an untrusted prover builds the cut, either in one round trip (one-shot) or by letting the enforcement point fetch pages lazily, and the enforcement point checks it. Profile P (store-private) lets the enforcement point walk the index itself and fetch every page through single-server private information retrieval, a fixed number $c$ of queries per decision, each page padded to the largest page $B_{\max}$ of the epoch, so that the store learns nothing about the request. Profile T (transparent) adds an RFC~9162 log of manifests with witness cosignatures, checked once per epoch.\cite{rfc9162,syta16} The profiles differ in what they reveal: a one-shot request sends the raw request to the prover, whereas a lazy walk reveals only which page hashes are fetched.
+
+\begin{table}[t]
+\tbl{Threats and defenses. The bound of A1 is per query and counts what the size of a response can carry; the transfer time of a size class is not hidden by pacing.\label{tab:threats}}
+{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}L{2.3cm}L{2.3cm}L{4.5cm}L{2.9cm}@{}}\toprule
+Threat & Adversary & Defense & Guarantee\\\colrule
+A1 size and time & observer of the transport & page count padded to a power of $b$, pages to $B_{\max}$, fixed-width headers, paced answers & $\le\log_2 m$ bits per query (Theorem~\ref{thm:pad})\\
+A2 forged evidence & prover, store, network & hash chain to the signed root; bags derived from the raw request & standard decision (Theorem~\ref{thm:sound})\\
+A3 stale epoch & replaying server & epoch and watermark in the manifest, pinned checkpoint & append-only view of the log\\
+A4 split view & equivocating publisher & log position bound to the epoch; witness quorum $|\mathit{trusted}|+f<2t$ & one manifest per epoch (Theorem~\ref{thm:binding})\\
+A5 obligation suppression & prover & witness semantics pinned in the manifest & exact duties (Theorem~\ref{thm:obl})\\\botrule
+\end{tabular*}}
+\end{table}
+
+\subsection{The Cert-Hier Wire Format}\label{sec:wire}
+
+WIRE v2.2 fixes the bytes. Every SHA-256 input starts with a domain byte, \texttt{0x00} for a log leaf, \texttt{0x01} for an interior node of an RFC~9162 tree, \texttt{0x02} for a policy page and \texttt{0x03} for a key-table leaf, so no object can pass for another. The manifest binds the store, the epoch, the recorded-time watermark, the fan-out, the header mode, the pinned witness semantics and the root header, optionally with the root page itself (\texttt{root\_inline}) and the root of an append-only key table. A verifier receives the raw request and derives every bag itself, prefix and ancestor bags included (Lemma~\ref{lem:closure}); a bag supplied by a prover is compared, never trusted. Cedar leaf expressions are raw inputs that the enforcement point evaluates with its own Cedar evaluator. Padded transport messages have fixed-width headers (Theorem~\ref{thm:pad}). Algorithm~\ref{alg:verify} fixes the order of checks, and every refusal has a reason code.
+
+\begin{algobox}[t]
+\caption{Verify: an epoch bundle once per epoch, then a certificate per request.}\label{alg:verify}
+\begin{algorithmic}[1]
+\Require trust anchors (publisher key; log key, witness keys, threshold $t$, first epoch $e_0$, tolerated faults $f$), pinned checkpoint, bundle, raw request, certificate
+\State refuse the anchors if one witness key has two names or $|\mathit{trusted}|+f\ge 2t$ (rule 2.2-a)
+\State decode the bundle; check the Ed25519 signature on the manifest\cite{rfc8032} under one rule: canonical point encodings, $S<L$, and $[S]B=R+[k]A$ without cofactor
+\State with \texttt{root\_inline}, check that the hash of the inlined root page is the root hash
+\State Profile T: check the log signature of the checkpoint and at least $t$ valid cosignatures of trusted witnesses; check that the manifest of epoch $e$ is the leaf $e-e_0$ (rule 2.2-b), its inclusion, and consistency from the pinned checkpoint
+\State decode the request and the certificate; refuse a witness semantics other than the pinned one
+\State check that page hashes ascend, that every page decodes, that a first-applicable page is ordered, and that every page links to the signed root through disclosed pages
+\State check key-table proofs; derive the bags of $\xi$ and of the support keys from the raw request
+\State \textbf{if} $\VC\neq\{d\}$ \textbf{or} Algorithm~\ref{alg:ob} does not return the claimed list \textbf{then} refuse \textbf{else} accept $d$ and the list
+\end{algorithmic}
+\end{algobox}
+
+\subsection{Padding and pacing}\label{sec:padding}
+
+A certificate of $s$ pages is sent as $B_b(s)$ pages, the least power of $b$ not below $s$, each page padded to $B_{\max}$ bytes.
+
+\begin{theorem}[Padding]\label{thm:pad}
+Let $b\ge 2$. For certificates of at most $b^K$ pages, $B_b$ takes exactly $K+1$ values; the capped count $\min(N,B_b(s))$ of a cap of $N$ pages takes at most $\lceil\log_b N\rceil+1$; a padded frame with fixed-width headers has one of $K+1$ lengths, equal for equal padded counts; and over $q$ queries the sequence of lengths is one of $(K+1)^q$ words. Hence the length of a response carries at most $\log_2 m$ bits about the hidden state of the store, where $m$ is the number of lengths.
+\end{theorem}
+
+\begin{proof}
+$B_b(s)=b^{\lceil\log_b s\rceil}$ for $s\ge 1$ and $B_b(0)=1$, so its values are $b^0,\dots,b^K$, and the frame length is a function of $B_b(s)$ when every header has a fixed width. A random variable with $m$ outcomes has entropy at most $\log_2 m$, which bounds the mutual information with any hidden state.
+\end{proof}
+
+The fixed width is necessary: with $b=2$, certificates of nine and ten pages share the padded count $2^4$, yet a decimal page-count field gives their frames different lengths, so the frame takes more than $K+1$ lengths.
+
+\begin{corollary}[Paced answers]\label{cor:paced}
+If an answer leaves a fixed time $\Delta$ after its request whenever the computation takes at most $\Delta$, its release time is a function of the padded count, and the timing channel adds nothing to the bound of Theorem~\ref{thm:pad}.
+\end{corollary}
+
+\begin{corollary}[Cost of padding]\label{cor:overhead}
+For $b\ge 2$ and $s\ge 1$, $s\le B_b(s)\le b(s-1)+1<bs$: padding to a power of two at most doubles the pages.
+\end{corollary}
+
+\subsection{Cached index levels and the hybrid strategy}\label{sec:tiers}
+
+On a network a lazy walk pays one round trip per batch of pages it fetches, and its batches follow the index depth. An enforcement point can keep the upper levels of the index: the root page arrives with the manifest, and the next levels can be fetched once per epoch and checked against the hashes in their parent slots.
+
+\begin{proposition}[Tier law]\label{prop:tier}
+Fix a deterministic batch strategy and a collision-free hash check. With the first $L\ge 1$ index levels held locally, the round trips of a request are exactly its batches, in the run without cache, whose deepest page lies at level $L$ or below; with $L=0$ they are all its non-empty batches. Hence, for $L\ge 1$, and for $L=0$ when every batch is non-empty, $\mathrm{rt}(L)-\mathrm{rt}(L+1)=\mathrm{profile}(L)$, the mean number of batches whose deepest page is at level $L$; $\mathrm{rt}$ is non-increasing in $L$ and vanishes when every level is held.
+\end{proposition}
+
+\begin{proof}
+A cached page passes the same hash check and feeds the same selection logic as a fetched one, so the sequence of batches does not depend on $L$; a batch needs the network exactly when one of its pages is not held, that is, when its deepest page lies at level $L$ or below. The boundary case $L=0$ counts every batch, empty ones included, which is why the closed form needs $L\ge 1$ or non-empty batches.
+\end{proof}
+
+Caching level $l$ pays when $N\cdot\mathrm{RTT}\cdot\mathrm{profile}(l)>\mathrm{RTT}+\mathrm{bytes}(l)/\mathrm{bandwidth}$ for $N$ requests per epoch. The hybrid strategy HYB decides locally from the held levels when they certify the decision and sends a one-shot request otherwise.
+
+\begin{proposition}[HYB]\label{prop:hyb}
+HYB returns the standard decision, agrees with the one-shot strategy, needs at most one round trip, needs none exactly when the held levels certify the decision, and a local decision is stable under every larger cut.
+\end{proposition}
+
+\begin{proof}
+The local test is Theorem~\ref{thm:sound} on a cut of held pages, and stability is Proposition~\ref{prop:mono}; otherwise HYB is the one-shot strategy.
+\end{proof}
+
+\subsection{Epochs, logs and split views}\label{sec:epochs}
+
+A bitemporal store publishes one manifest per epoch, an interval of recorded time; valid time is the request attribute \texttt{vtime}, so a query \emph{as of} $(v,t)$ uses the last manifest published by $t$ with $\mathit{vtime}=v$. The facts are kept in a canonical 16-ary radix trie whose leaves are content-addressed, so the store is a function of its set of facts.
+
+\begin{proposition}[Epoch maintenance]\label{prop:epoch}
+On a canonical $k$-ary trie of depth $D$, updating the pages of a batch of $\Delta$ changed keys gives at every node the hash of a full rebuild; maintained epoch after epoch it ends at the full rebuild of the final store, whatever the grouping of the events into epochs; and the rehashed nodes are among the $\Delta D+1$ on the changed paths, exactly that many when the changed keys start with different digits.
+\end{proposition}
+
+\begin{theorem}[End-to-end binding]\label{thm:binding}
+Assume a collision-free hash with the four domain bytes, injective encodings of pages and manifests, and unforgeable signatures. Then (a) RFC~9162 inclusion and consistency proofs are sound and complete, and an enforcement point that pins checkpoints sees an append-only log; (b) if the leaf index of every manifest of epoch $e$ is $e-e_0$ and the witness threshold $t$ satisfies $|\mathit{trusted}|+f<2t$, counting distinct trusted witnesses of which at most $f$ are corrupt, then two enforcement points with the same anchors never accept different manifests of one epoch; (c) every certificate accepted under such a manifest carries the decision, obligations and advice of the store that the publisher signed (Theorems~\ref{thm:sound} and~\ref{thm:obl}).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(a) follows from the recursive definitions of the RFC by induction on tree size, with collision freedom making the hash of a tree injective. For (b), two accepted checkpoints carry $t$ valid cosignatures each among $|\mathit{trusted}|$ witnesses, so they share more than $f$ witnesses when $|\mathit{trusted}|+f<2t$, hence an honest one, who cosigns only consistent heads; consistency puts both manifests in one log, and the position rule puts both at leaf $e-e_0$. (c) composes the hash chain of Algorithm~\ref{alg:verify} with the two theorems.
+\end{proof}
+
+Without the position rule the theorem is false for any hash function. A log that holds two manifests of epoch seven at leaves seven and eight under one checkpoint cosigned by three of three witnesses (threshold two) lets two enforcement points accept different manifests. All ten verifier configurations of WIRE v2.0 and v2.1 that we ran (Python, Java and Rust, the binaries first shipped, and two pinned runs) accept both. WIRE v2.2 puts both conditions into the three verifiers. The anchors carry $e_0$ and $f$; rule 2.2-a refuses anchors that break the quorum condition or give one key two names, so three witnesses with threshold two tolerate $f=0$ only, and rule 2.2-b refuses a manifest of epoch $e$ that is not the leaf $e-e_0$. On the log above all three accept leaf seven and refuse leaf eight. A second manifest of an epoch logged one to three leaves after the first is refused in 2,952 of 2,952 bundles that v2.1 accepts, and of each of 3,936 pairs of manifests of one epoch exactly one is accepted; elsewhere v2.2 agrees with v2.1 (ESM, Section~S4).
+
+\section{Implementation and Mechanization}\label{sec:impl}
+
+{\it Code.} A Python compiler turns XACML 3.0 and 2.0 documents, AWS IAM policies, Cedar policy sets and the normal forms of the FACPL e-health policies into page trees for any fan-out. A Python reference implements the folds, the headers in the three modes and the checker. Provers in Python and Java implement the exhaustive baseline batched by level (B0-batch), the selection rules S0, S1, S1D, S1H and S2 (which opens every ambiguous slot of a level in one batch), the offline prover CERT$^*$, the one-shot prover and HYB. Three verifiers decode WIRE v2.2 independently: the Python reference behind binary decoders; a Java verifier of 1,941 lines that imports the JDK alone and is compiled for Java~21; and a Rust verifier of 2,998 lines that uses the standard library alone, with its own SHA-256, SHA-512 and Ed25519.
+
+{\it Agreement of the verifiers.} In version v2.0 the three verifiers print the same verdict line, reason code included, on 28,210 honest frames and 719,609 adversarial mutants. Of the mutants, 56,791 are still valid certificates of the same decision (a superfluous page dropped, a key added, a witness signature spoiled while the threshold still holds), and all three accept exactly those with the honest result. On 2,297 Ed25519 test vectors (canonical and non-canonical encodings, small-order and mixed-order points) and 4,094 inclusion and consistency cases they agree on every input. The Java and Rust verifiers on Windows~11 and on Ubuntu~24.04, with different JDKs, compilers and processors, print 29,213 verdict lines with the same SHA-256 digest. The patches of v2.1 and v2.2 were checked again on the certificates of the four-way comparison below and, for v2.2, on 13,312 epoch bundles.
+
+\subsection{Mechanization in Lean 4}\label{sec:lean}
+
+All 24 main results of the paper are mechanized in Lean~4.36.0 without Mathlib: 875 theorems and 525 definitions in 18 modules of 13,871 lines that import nothing beyond the core library.\cite{demoura21} A text scan finds no \texttt{sorry}, \texttt{admit}, declared axiom or \texttt{native\_decide} in these modules, and the kernel audit, one \texttt{\#print axioms} per theorem, places every theorem within the three standard axioms \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}; 39 theorems use none. Table~\ref{tab:lean} maps the results of the paper to the theorems and states the scope of each; the ESM gives the full catalogue with modules and lines, and the axiom audit.
+
+\begin{table}[t]
+\tbl{Mechanized results and their main Lean theorems. ``Two-way'' means that a reduction is proved correct in both directions on the index that the compiler builds; ``on paper'' and ``cited'' mark what stays outside the proof checker.\label{tab:lean}}
+{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}L{2.6cm}L{4.9cm}L{4.6cm}@{}}\toprule
+Result & Main Lean theorems & Scope\\\colrule
+Lemma~\ref{lem:folds} & \Lean{lemma1\_monoid}, \Lean{lemma1\_appendixC} & every list length; legacy families at decision level\\
+Lemmas~\ref{lem:own}--\ref{lem:nastrict}, Corollary~\ref{cor:trap} & \Lean{conOwn\_sound}, \Lean{lemma3}, \Lean{lemma5}, \Lean{corollary5\_1} & complete, with the IAM boundary instance\\
+Propositions~\ref{prop:refine}, \ref{prop:collapse}, Corollary~\ref{cor:iam} & \Lean{proposition5\_2}, \Lean{collapse\_DUP}, \Lean{corollary6\_1\_iam} & Corollary~\ref{cor:iam} models the documented procedures\\
+Lemma~\ref{lem:closure} & \Lean{closure\_bag\_encoding}, \Lean{coarsening\_sound} & complete; the encoding uses no axiom\\
+Theorem~\ref{thm:sound}, Proposition~\ref{prop:mono} & \Lean{theorem1}, \Lean{Index.V\_mono} & complete\\
+Theorem~\ref{thm:exact} & \Lean{theorem4}, \Lean{rich1\_int\_cmp}, \Lean{rich2\_any\_of\_any} & (B1), (B2), (B3) with rich atoms\\
+Lemma~\ref{lem:small} & \Lean{lemma4\_small\_worlds} & bag sizes; re-choice of values on paper\\
+Theorem~\ref{thm:complexity}, Proposition~\ref{prop:lb} & \Lean{theorem3a}, \Lean{theorem3b}, \Lean{theorem3bStar}, \Lean{theorem3c}, \Lean{proposition9} & two-way; (b) flat layout; source hardness cited\\
+Theorem~\ref{thm:obl}, Proposition~\ref{prop:rulel} & \Lean{theorem7\_v21}, \Lean{v21\_no\_regression}, \Lean{theorem7'} & complete under the two store conditions\\
+Theorem~\ref{thm:pad}, Corollaries~\ref{cor:paced}, \ref{cor:overhead} & \Lean{theorem2\_support}, \Lean{cor3\_paced}, \Lean{cor4\_overhead} & count of lengths; entropy step cited\\
+Propositions~\ref{prop:tier}, \ref{prop:hyb} & \Lean{tier\_law}, \Lean{hyb\_sound} & deterministic batch strategies\\
+Proposition~\ref{prop:epoch}, Theorem~\ref{thm:binding} & \Lean{incHash\_correct}, \Lean{no\_split\_view}, \Lean{pep\_agreement} & full trie; symbolic hash and signature\\\botrule
+\end{tabular*}}
+\end{table}
+
+{\it What the kernel found.} Mechanizing the paper's own statements refuted five of them, each by a theorem that builds the counterexample (ESM, Section~S2.3). They are the domain assumption of Theorem~\ref{thm:exact}, the remark that one occurrence per unread key implies bag-freeness, Theorem~\ref{thm:obl} under WIRE v2.0, the tree form of Theorem~\ref{thm:complexity}(a) with an empty clause, and Theorem~\ref{thm:binding} without the position rule. Each was confirmed on the Python, Java or Rust code, and this paper states the corrected versions, together with smaller precisions found the same way (legacy families at decision level, no antisymmetry in Lemma~\ref{lem:closure}, the boundary case of the tier law).
+
+{\it Conformance of the executable.} The verified functions compile to a stand-alone executable. It reproduces the Python reference with no mismatch on 42,570 checks of golden vectors (folds, lifted masks, header modes, cuts, obligations, rule L, closure bags, the tier law). A further 11,342 checks cover the reductions, the tree program, the padding rule, the RFC~9162 trees under real SHA-256 and the epoch trie. On 2,422 certificates, honest and mutated, the Lean executable and the three verifiers print the same verdict line, under WIRE v2.1 and again under v2.2; this comparison is at the level of the trusted core, while signatures, transparency evidence and binary decoders are compared among the three verifiers only.
+
+{\it What is not mechanized.} The hardness of the source problems of Theorem~\ref{thm:complexity} and the polynomial running time of the reductions are cited. The information-theoretic step of Theorem~\ref{thm:pad}, the re-choice of values in Lemma~\ref{lem:small} and the equivalence of the two descriptions of $\EC$ in Definition~\ref{def:exact}, whose second form the Lean development takes as the definition, are paper arguments. The bit-level iterative algorithms of RFC~9162 are compared with the recursive definitions on 5,408 cases, and the cryptography enters as the hypotheses of collision freedom, injective encodings and unforgeability. Theorem~\ref{thm:complexity}(b) is mechanized for the flat layout; the split layouts are tested against brute force.
+
+\section{Evaluation}\label{sec:eval}
+
+The experiments ask whether certificates carry the decisions and obligations of real engines (E1), and what they cost in pages and how far the provers are from the optimum (E2, E3, E10). They measure what bitemporal stores cost and buy on real histories (E7, E8), what sets the latency on a real wide-area link (E4, E5), how readers scale during live publication (E6), and what padding and private retrieval cost (A1, E9).
+
+\subsection{Setup}\label{sec:setup}
+
+{\it Policies.} We use 13 XACML sets, 11 public ones (K-Market, Fedora, Conference and its first-applicable variant, Pluto, HL7, iTrust and its copies five and ten times as large, Continue-A in XACML 2.0, GPMS with two legacy algorithms). The other two are Conference with its root switched to DUP and to PUD. iTrust copies with up to 2,560 rules serve for scale. The other stores are the 1,729 AWS managed policies (10,145 statements) of the IAMTrail archive,\cite{iamtrail} as single policies, as 400 identities of 5.2 policies on average and as bundles. We also use the 11 official Cedar example sets (76 policies); and the five FACPL e-health sets in normal form, the only public sets whose every Permit and Deny carries an obligation.
+
+{\it Histories.} The UCI history of Amazon access grants\cite{montanez11} has 715,651 add and remove events of 17,607 users on 6,442 resources with a request time and a recorded time. The IAMTrail Git archive of AWS managed policies has 8,602 commits recording 6,259 policy versions of 1,731 policies.
+
+{\it Requests.} W1 draws attribute values independently with Zipf frequencies; W2 maps the joint tuples of the real Amazon roles onto each policy's attribute domains by rank; W3 issues role-consistent GPMS requests; W4 draws IAM actions from the policies and resources from ARN templates; W5 replays the UCI history at real recorded times, with synthetic query instants, since the data set has no access log.
+
+{\it Machines and engines.} A Windows~11 laptop (Intel Core i5-13450HX, 16 logical CPUs, Java 24.0.2) and an Azure B2ls\_v2 virtual machine in Hong Kong with Ubuntu~24.04, whose two vCPUs are the two hardware threads of one physical core. The laptop reaches the virtual machine over Wi-Fi, a VPN tunnel and the Internet, with a median round trip of 28.6~ms (95\% confidence interval 28.49--28.84~ms). The reference engines are WSO2 Balana~1.2.29, OW2 AuthzForce Core~21.0.1 and the Cedar command-line tool 4.15.0.
+
+\subsection{Decisions and obligations against three engines}\label{sec:parity}
+
+Differential fuzzing with typed oracles isolated five behaviors of the two XACML engines that differ from the standard, each confirmed with a minimal policy (ESM, Section~S3). AuthzForce returns the obligations of the first carrier at rule-combining vertices and widens a typed Indeterminate returned by a Policy to Indeterminate\{DP\}. Balana loses the obligations of a later Deny under deny-overrides after an Indeterminate target, keeps the decision when an obligation assignment fails, and deviates under deny-overrides only. The loss of later obligations is a suppression channel: a requester who withholds an attribute tested in an earlier sibling's target removes, for example, an audit obligation attached to the Deny. With these behaviors as engine profiles, Table~\ref{tab:parity} shows no remaining difference.
+
+\begin{table}[t]
+\tbl{Agreement of WSO2 Balana and OW2 AuthzForce Core with their engine profiles (the standard plus the deviations of Section~\ref{sec:parity}); obligation sets are compared when the decision is Permit or Deny. AuthzForce refuses XACML~2.0 and the legacy algorithms, Balana one FACPL normal form. Certificates (S1, fan-out 16) returned the standard decision and obligations and were accepted in 54,000 of 54,000 runs.\label{tab:parity}}
+{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Balana~1.2.29} & \multicolumn{2}{c}{AuthzForce~21.0.1} \\
+Part of E1 & decisions & obligations & decisions & obligations \\ \colrule
+13 XACML sets & 13,000/13,000 & 7,585/7,585 & 11,000/11,000 & 6,693/6,693 \\
+DUP and PUD variants & 4,600/4,600 & 3,190/3,190 & 4,600/4,600 & 3,190/3,190 \\
+minimal fixed cases & 187/187 & 168/168 & 185/185 & 132/132 \\
+fuzzing, five campaigns & 13,760/13,760 & 4,532/4,532 & 12,800/12,800 & 3,886/3,886 \\
+FACPL normal forms & 4,000/4,000 & 1,420/1,420 & 5,000/5,000 & 1,507/1,507 \\ \colrule
+\textit{Total} & 35,547/35,547 & 16,895/16,895 & 33,585/33,585 & 15,408/15,408 \\
+\textit{differs from the standard} & 871 &  & 48 &  \\ \botrule
+\end{tabular*}}
+\end{table}
+
+For Cedar the command-line tool agrees with our compiler and oracle on all 1,522 requests of the official sets and on 13,935 (leaf, request) pairs. Cedar skips a policy whose evaluation errors, even a \texttt{forbid}; without a schema, 128 requests have such a skipped \texttt{forbid} and 27 of them are still allowed, a behavior our certificates expose by showing the leaf that failed. With the shipped schema the engine refuses all 27 at request validation, so the finding concerns schema-less deployments. For AWS IAM we compare with an interpreter of the documented evaluation logic, not with AWS itself; certificates agree with it on all 110,896 evaluations and on 3,044 Cedar evaluations, and the verifier accepts every one.
+
+\subsection{The lifting trap on real stores}\label{sec:trap}
+
+Figure~\ref{fig:trap}(a) counts the wrong certificates that the naive header rule issues. Switching one vertex to DUP or PUD in five XACML sets yields wrong NotApplicable certificates on up to 11.2\% of the requests. On AWS IAM, where the outer vertex is DUP by Corollary~\ref{cor:iam}, the naive rule certifies NotApplicable instead of the implicit Deny for 25.5\% of single-policy requests and 21.6\% of identity requests. With a permissions boundary it certifies a false Permit for 54.1\% of the requests and a false NotApplicable for 23.8\% more. Repairs (i) and (ii) certify no wrong decision on any of these stores. Repair (ii) also yields the cheapest Deny: a request that no Allow statement matches is certified by the lifted mask in the manifest, without any page, for 2,590 of the 5,157 implicit Denies of the identities. Of the explicitly denied requests, 47.2\% are certified by refuting every Allow (1.35 pages on average) rather than by opening the Deny statement (4.14 pages).
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig2_trap_fanout.pdf}}
+\caption{(a) Certificates with a wrong decision under the naive header rule; XACML sets with one vertex switched (original algorithm in brackets) and AWS IAM, where a permissions boundary turns the trap into false Permits. (b) Mean pages per certificate at fan-out 2 and 16, prover S1H on XACML and S1 on IAM and Cedar; the dashed line marks half the pages.}
+\label{fig:trap}
+\end{figure}
+
+\subsection{Pages, fan-out and the distance to the optimum}\label{sec:pages}
+
+Figure~\ref{fig:trap}(b) compares fan-out 2 and 16: the wide index needs fewer pages on every store, but the padded bytes of a certificate grow on some stores (K-Market: 3,541 to 4,704) and shrink on others (GPMS: 82,728 to 40,558). A publisher that pads should therefore choose $k$ by bytes, not by pages. Figure~\ref{fig:opt} compares the provers with the optimum OPT of Theorem~\ref{thm:complexity}(c), minimized over all key subsets, and with the bound LB of Proposition~\ref{prop:lb}. S1 is within 2.1\% of OPT on half of the sets but 33.3\% above it on iTrust, where opening the root first (S1D) leaves 2.3\%. The manifest bit S1H, calibrated on the first half of the W1 requests, picks the better rule on the second half in 51 of 52 configurations, and on W2 and W3 in 26 of 26 and 26 of 26. CERT$^*$ attains OPT in 47 of 52 configurations and is within 0.64\% elsewhere; OPT exceeds LB by at most 1.02 pages, at most 0.30 of them in the index part, and greedy deletion with the exact test found no certificate below OPT, so the remaining gap is the looseness of the bound. Of the 4,125 cuts of the S1 traces, 4,109 (99.6\%) are bag-free and so provably exact, against 3,085 (74.8\%) with one occurrence per unread key.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig3_opt_exact.pdf}}
+\caption{(a) Mean pages of the provers S1, S1D and CERT$^*$ and of the lower bound LB, relative to the optimum OPT, at fan-out 16. (b) Share of the cuts of the S1 traces that have one occurrence per unread key and that are bag-free, hence exact by Theorem~\ref{thm:exact}.}
+\label{fig:opt}
+\end{figure}
+
+On the gadgets of Theorem~\ref{thm:complexity} (ESM, Figure~S1) the optimum equals the index pages plus the vertex cover number on every graph. A generic exact search exhausts its budget of 60~s from 40 edges on, while S1 with greedy deletion stays within 4.8\% of the optimum in at most 0.04~s. The exact stopping test takes 26.7~s for the 65,536 completions of 16 variables, and the abstract test less than a millisecond.
+
+\subsection{Obligations}\label{sec:oblcost}
+
+With the two obligation bits, the pages that an obligation-complete certificate adds to a decision certificate under the semantics first, at fan-out 16, are 0.000 on K-Market (0.431 without the bits) and 1.000--1.039 on the FACPL sets (2.000--2.972 without), one witness page. Under role-consistent requests GPMS is the costly case: 4.543 extra pages, 47.6\% above the decision certificate, of which 77.7\% are reads of attributes that the obligations only quote; the request-view convention of Section~\ref{sec:obligations} removes them and leaves 10.6\%. Rule L passes 2,195,797 soundness checks and saves no page on any real set, because no real policy ever needed a non-carrying unit resolved.
+
+\subsection{Bitemporal stores on real histories}\label{sec:bitemporal}
+
+We replayed the 715,651 UCI events with epochs of an hour, a day and a week, rebuilding and hashing every page: the three replays end at the same root hash, equal to that of a full rebuild of the 180,446 pages, as Proposition~\ref{prop:epoch} predicts. Figure~\ref{fig:bitemporal}(a) shows the dirty region per epoch: with daily epochs the median epoch rehashes 0.48\% of the store (99th percentile 6.20\%), 233.4 times fewer pages than republishing; on IAMTrail the factor is 306.7. Only 21.6\% of the UCI events change a validity interval; the rest grant an access again.
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig4_bitemporal.pdf}}
+\caption{(a) Share of the pages rehashed per epoch on the UCI history (epochs of one hour, day and week) and on IAMTrail; p50, p90 and p99 over epochs. (b) Decisions of 30,000 as-of queries on UCI that differ from the final truth: answered online by either store, by a one-axis store asked later about the same valid time, and by the bitemporal store re-queried at the last recorded time.}
+\label{fig:bitemporal}
+\end{figure}
+
+A bitemporal store does not make online decisions more correct (Figure~\ref{fig:bitemporal}(b)). Answered online, 10.87\% of the as-of decisions differ from the final truth, and a store with the recorded-time axis alone errs on exactly the same queries, because neither knows events not yet recorded. The difference appears afterwards. Asked later about valid time $v$, the one-axis store still has only its snapshot at $v$ and stays wrong on 2.25\% of the queries even with instantaneous publication, whereas the bitemporal store answers every query at the last recorded time with a certificate. All 9,000 as-of certificates issued online still verify against the manifests they were issued under, although 965 (10.72\%) of their decisions changed later. Retroactive corrections thus cost no wrong certificate; they cost a new epoch.
+
+\subsection{Latency over a wide-area link}\label{sec:wan}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig5_wan.pdf}}
+\caption{Real wide-area link from Vietnam to Hong Kong, TLS~1.3, keep-alive connections. (a) Latency of the requests of four strategies on iTrust-40, quartiles marked; local decisions take microseconds. (b) Mean latency against mean round trips over all 132 keep-alive configurations; the dashed line is the median round-trip time.}
+\label{fig:wan}
+\end{figure}
+
+We measured 396 configurations over 11 stores in three rounds, 47,520 requests over TLS~1.3, with zero wrong decisions and zero failed requests. Mean latency grows linearly with the mean number of round trips: a least-squares fit over the 132 keep-alive configurations gives 27.0~ms per round trip, close to the round-trip time, with $R^2=0.990$ (Figure~\ref{fig:wan}(b)). Round trips follow the depth of the index walked, not the pages read. A lazy walk at fan-out 16 is therefore no slower than exhaustive evaluation batched by level on only seven of the 11 stores. Removing round trips is what helps: with the root page inlined in the manifest the lazy walk is no slower on all 11 stores, each further cached level saves a median 25.9~ms per request, and the tier law held exactly in 29,068 per-request checks. Opening the connection only when the held levels do not decide cuts the mean latency of a cold request on iTrust-10 by 67\%. HYB is the fastest configuration on nine of the 11 stores with keep-alive connections; on iTrust-10 it answers in 2.2~ms against 27.1~ms for one-shot, deciding 93\% of the requests locally. A fresh TLS 1.3 connection costs 95.6~ms, about 3.3 round trips, part of which may be the VPN tunnel (Section~\ref{sec:discussion}).
+
+Pulling the compressed policy once per epoch costs about as much as fetching an epoch bundle over a fresh connection (162--306~ms against 169--282~ms), so the break-even number of requests per epoch is below one on five of the six stores. Over a wide-area link a certificate therefore pays for verifiability and for keeping the policy in the store, not for speed. With the prover next to the enforcement point, a one-shot certificate costs less than a Balana decision on all four XACML sets of this experiment, for any number of requests per epoch.
+
+\subsection{Concurrent readers and live epochs}\label{sec:conc}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig6_concurrency.pdf}}
+\caption{Reader threads on iTrust-40 (2,560 rules) while an epoch is published every second. (a) Throughput of Cert-Hier and of Balana with atomic swap of the policy, on the laptop and on the two-vCPU virtual machine. (b) Median and 99th percentile latency of Cert-Hier on the virtual machine. (c) Share of thread time spent waiting for a CPU, measured per thread on the virtual machine.}
+\label{fig:conc}
+\end{figure}
+
+Readers verify certificates while a publisher flips one rule per epoch (four dirty pages of 2,833). On the laptop Cert-Hier peaks at 39,084 requests per second, with no rejected certificate among 14.4 million requests, and publishes an epoch in 6.9~ms with one reader and 26.9~ms with 32 (medians). On the virtual machine it peaks at 7,519 requests per second from two readers on, 7.8--10.0 times Balana, and publishes every epoch on time; Balana with atomic swap re-parses 4.0~MB of XML per epoch and publishes only six and four of nine epochs at 16 and 32 readers. Lock-free reading does not give a flat tail: from two to 32 readers the median stays at 250.8--264.6~$\mu$s while the 99th percentile grows to 57.8~ms. Per-thread scheduler statistics show why: the share of thread time spent waiting for a CPU rises from 55\% at four readers to 93\% at 32, while the longest garbage-collection pause at 32 readers is 8.6~ms and steal time is 0.000\%. For a reload behind a read-write lock, a simulation of periodic interruptions matches the measured mean waits within a factor of 1.00--1.11, whereas the formula of a server that takes vacations whenever it idles overestimates them 2.42--93.46 times.
+
+\subsection{Leakage and private retrieval}\label{sec:privacy}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig7_leakage_pir.pdf}}
+\caption{(a) Information about the decision carried by the size of the response, plain and padded (Theorem~\ref{thm:pad}), with the bound $\log_2 m$ of the padded profile; 300 requests per store. (b) SimplePIR hint per epoch against the largest page, for every store at fan-out 2 and 16.}
+\label{fig:leak}
+\end{figure}
+
+Padding the page count to a power of two and every page to $B_{\max}$ cuts the number of distinct response sizes from 240 to one on the UCI store and from 121 to four on iTrust-40 (Figure~\ref{fig:leak}(a)). The measured information never exceeds $\log_2 m$, but the bound is only an upper bound: it is 0.000 bits on UCI, while on iTrust-40 the four padded sizes still carry 1.00 bit, because NotApplicable needs fewer pages than Permit there. Requests must be padded too: unpadded, the request size of GPMS carries 1.40 bits about the decision, and the decimal diagnostic headers of our first measurement multiplied the distinct padded sizes, the case that Theorem~\ref{thm:pad} excludes. The header token cap of Lemma~\ref{lem:closure} also trades pages for padded bytes: on the IAM bundle a cap of eight tokens gives 12,456 padded bytes against 87,586 for a cap of 64, 7.0 times fewer, for 4.133 instead of 4.075 pages.
+
+For Profile P we ran SimplePIR\cite{henzinger23} with its C kernel on the virtual machine over the pages of every store at fan-out 2 and 16: all 29 configurations recovered every page byte for byte. The C kernel answers 6.23 times faster than the pure Go port on the same processor, but the hint that a client downloads once per epoch is 0.56--158.1~MiB and grows with $B_{\max}$ (Figure~\ref{fig:leak}(b)), because a long page fills a column of the database matrix. Profile P is affordable for stores with small pages; a wider index lowers the number of queries but raises the hint.
+
+\section{Discussion and Limitations}\label{sec:discussion}
+
+{\it What a certificate is for.} A trusted engine with the policy in memory decides faster; certificates pay off when the decision point should not trust the store, the prover or the network, when the store should not ship its policy, or when an auditor re-checks a decision. The trusted computing base is a verifier of under 3,000 lines in each language, its core mechanized.
+
+{\it Validity of the measurements.} Over the VPN tunnel of the wide-area client a fresh TLS connection cost about one extra round trip, so cold results may be pessimistic; keep-alive ones are unaffected. With one physical core, the virtual machine's tail latencies reflect CPU queueing. UCI query instants and the IAM requests of W4 are synthetic. The IAM results rest on an interpreter of the documented semantics, not on calls to AWS, and the Cedar results on the official engine.
+
+{\it Limits of the theory.} The abstract test is sound and, on bag-free cuts with rich atoms, exact; a two-key atom with one key read keeps its static set, so such cuts may stop late. EXACT-STOP with at most two occurrences per key is open. Theorem~\ref{thm:pad} bounds what the size of a response carries, not the transfer time of its size class. Freshness needs a clock, which the verifier does not have. Theorem~\ref{thm:binding} holds only while $f$ bounds the corrupt witnesses, which no verifier can check.
+
+{\it Engines.} Any certificate scheme or differential test must model the deviations of Section~\ref{sec:parity} (one lets a requester suppress an obligation; see the ESM).
+
+\section{Conclusion}\label{sec:conclusion}
+
+A decision point can stop reading an untrusted store once the unread part cannot change the decision, and prove it to anyone holding the request and a signed manifest. Sealed headers with lifted masks make the stopping test sound for every combining family of XACML 3.0, AWS IAM and Cedar, and exact on bag-free cuts, 99.6\% of the cuts we observed. Exact stopping and minimum certificates are hard, so the verifier keeps the abstract test and the provers stay greedy; the offline one reaches the optimum in 47 of 52 configurations. Obligations, transparency logs, padding and bitemporal epochs fit the same scheme. On a real network latency grows with round trips, at about one round-trip time each, so caching index levels and deciding locally matter more than reading fewer pages.
+
+\section*{Acknowledgments}
+
+We thank the authors and maintainers of WSO2 Balana, OW2 AuthzForce, Cedar, SimplePIR, the IAMTrail archive and the public policy sets used in Section~\ref{sec:setup}.
+
+\bibliographystyle{ws-vjcs}
+\bibliography{references}
+
+\end{document}

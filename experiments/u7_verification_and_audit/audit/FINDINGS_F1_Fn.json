@@ -1,0 +1,543 @@
+{
+ "findings": [
+  {
+   "keys": [
+    "a1:B-def5-two-key"
+   ],
+   "severity": "major",
+   "where": "main, Definition 5 (def:bagfree) and Theorem 2",
+   "title": "Definition 5 requires (B1) of every two-key atom on an unread key and applies (B2) / (B3) to one-key occurrences, as Lean BagFreeCut does; otherwise a half-read pair satisfies (B2) and Theorem 2 fails",
+   "detail": "As written, an unread key whose only occurrence is a two-key atom with its other key read has one occurrence of kind (a) and satisfies (B2) Single; the cut is then \"bag-free\" and Theorem 2 claims E(C) = V(C).  U5b found 36 such cuts with E(C) != V(C) (pair vectors), and the paper itself says (B1) must fail there.",
+   "evidence": "Exactness.lean:1296 BagFreeCut (two-key atoms: PairOK; one-key occurrences: KeyBagFree); theorem4_pair_needs_both_keys_unread",
+   "fix": "make (B1) mandatory for two-key atoms, (B2)/(B3) one-key",
+   "status_after_u7": "CLOSED",
+   "id": "F1",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:B-cor1-existential"
+   ],
+   "severity": "major",
+   "where": "main, Corollary 1 (cor:trap)",
+   "title": "Corollary 1 claims what Lean proves: an existential (some store with a DUP / PUD vertex, a request and a cut on which the naive rule certifies a wrong value), not unsoundness \"as soon as\" a DUP / PUD vertex has lifted constraints",
+   "detail": "The universal wording is false: a DUP vertex whose own constraint set is contained in its lifted one (target role = a over rules role = a, role = b) is sealed only by requests that also violate its own constraint, which make it NotApplicable, so the naive rule certifies the standard value there.  Lean corollary5_1 is the existential statement.",
+   "evidence": "Refine.lean:451 corollary5_1 (∃ root r c, ...)",
+   "fix": "state the corollary existentially",
+   "status_after_u7": "CLOSED",
+   "id": "F2",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a2:1-alg1-stop"
+   ],
+   "severity": "major",
+   "where": "main, Algorithm 1, the line that adds Ob(u, d)",
+   "title": "Algorithm 1 stops after a witness only when the walk is ordered at the vertex (mu != all, or the vertex is ordered or first-applicable) and gamma(d) is absorbing, or at a first-carrier vertex; never at an unordered vertex under all",
+   "detail": "The box says \"stop if gamma(d) is absorbing or mu = fc\".  Code and Lean stop when fc || (first && allAbs): under all at an unordered vertex the walk takes every child of value d (Definition 6), and under fc at a vertex that is not a rule-combining DO/PO/DUP/PUD vertex it is walked as under first.  Example: mu = fc, d = P, a policy-combining deny-overrides vertex; gamma(P) is not absorbing, so the code collects every Permit child while the box stops after the first.",
+   "evidence": "Obligations.lean walkUnits/obProc; u3_ref walk (first, fc)",
+   "fix": "define first and fc in the box and use them on the stop and the failure lines",
+   "status_after_u7": "CLOSED",
+   "id": "F3",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a2:2-alg2-position-in-code"
+   ],
+   "severity": "major",
+   "where": "main, Algorithm 2 line 3; ESM S4",
+   "title": "every check that Algorithm 2 names exists in the verifiers: the box checks the manifest \"at leaf e - e0\"",
+   "detail": "The box and S4 state the position rule, but the WIRE v2.1 verifiers in Python, Java and Rust take the leaf index from the bundle and never compare it with the epoch (U5c finding K).",
+   "evidence": "verify_bundle / verifyBundle / verify_bundle",
+   "fix": "implement rule 2.2-b (U7 phase 7A) and say WIRE v2.2",
+   "status_after_u7": "CLOSED",
+   "id": "F4",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a2:2-alg2-quorum",
+    "a1:B-thm6-distinct"
+   ],
+   "severity": "major",
+   "where": "main, Algorithm 2 (Require line and Profile T line)",
+   "title": "Algorithm 2 checks the quorum condition |trusted| + f < 2t of Theorem 6 on the trust anchors, and the verifiers do",
+   "detail": "Theorem 6 needs |trusted| + f < 2t, but neither the box nor the v2.1 verifiers check it: a 1-of-3 configuration, or one key listed under two names, is accepted.",
+   "evidence": "u7_v22_verification.json C_quorum",
+   "fix": "rule 2.2-a, R_QUORUM",
+   "status_after_u7": "CLOSED",
+   "id": "F5",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:B-prop6-boundary"
+   ],
+   "severity": "moderate",
+   "where": "main, Proposition 6 (prop:tier)",
+   "title": "Proposition 6 (tier law) states the boundary condition of Lean tier_law (L >= 1, or every batch non-empty) in the statement, not only in the proof",
+   "detail": "The statement says that with L = 0 the round trips are all batches and derives rt(L) - rt(L+1) = profile(L) for every L; with an empty batch at L = 0 the left side counts a batch that needs no round trip.",
+   "evidence": "Tiers.lean:177 tier_law (h : 1 ≤ L ∨ ∀ b ∈ runTrace σ store fuel s, b ≠ [])",
+   "fix": "move the condition into the statement",
+   "status_after_u7": "CLOSED",
+   "id": "F6",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:C-main-results-count"
+   ],
+   "severity": "moderate",
+   "where": "main, abstract, contributions (vi), Section 7",
+   "title": "the number of \"main results\" said to be mechanized matches the numbered results of the paper, or the text says which unnumbered statements complete the count",
+   "detail": "the paper has 22 numbered results (lemmas, propositions, corollaries, theorems) and claims 24 main results; the Lean catalogue counts two corollaries of the padding theorem that the paper states in running text.",
+   "evidence": "catalogue: 24 main groups",
+   "fix": "number the two corollaries or explain the count",
+   "status_after_u7": "CLOSED",
+   "id": "F7",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:C-theorem-count",
+    "a1:C-esm-table-modules",
+    "a1:C-esm-table-axioms",
+    "a3:T-lean-theorems",
+    "a3:L-letter-theorems"
+   ],
+   "severity": "moderate",
+   "where": "main Section 7; ESM S2, Tables S1-S2",
+   "title": "the theorem count of the paper equals the complete inventory and kernel audit of the development",
+   "detail": "paper: 872; complete inventory: 875; U5 inventory regex: 872; theorems missing from the U5 audit: ['CertHier.mem_dedup', 'CertHier.mem_prod2', 'CertHier.mem_img']",
+   "evidence": "results/u7_lean_rebuild.json (lake build of a byte-exact copy; #print axioms for every declaration)",
+   "fix": "report the complete count and the complete axiom table",
+   "status_after_u7": "CLOSED",
+   "id": "F8",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:D-abstract-scope"
+   ],
+   "severity": "moderate",
+   "where": "abstract",
+   "title": "the abstract does not claim more mechanization than the scope table grants (cited hardness, a paper step in Lemma 6, the entropy step of Theorem 5, the flat layout of Theorem 3(b))",
+   "detail": "l cuts in our traces. All 24 main results are mechanized in Lean 4, which corrected five paper statements. With AWS IAM permissions boundari",
+   "evidence": "Table 4 scope column",
+   "fix": "qualify the sentence",
+   "status_after_u7": "CLOSED",
+   "id": "F9",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a2:1-alg1-mixed"
+   ],
+   "severity": "moderate",
+   "where": "main, Algorithm 1, the \"not maybe\" line",
+   "title": "Algorithm 1 says when a unit that cannot contribute ends the walk: only on an ordered walk that is not first-carrier (stop when every state of the unit is absorbing, fail when only some are)",
+   "detail": "The box writes \"if the walk may stop at u then stop when every state of u is absorbing, else fail\" without saying when the walk may stop.",
+   "evidence": "walkUnits: if first && !fc && anyAbs",
+   "fix": "name the condition",
+   "status_after_u7": "CLOSED",
+   "id": "F10",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a2:2-alg2-anchors"
+   ],
+   "severity": "moderate",
+   "where": "main, Algorithm 2",
+   "title": "the Require line of Algorithm 2 lists the anchor fields the checks use (epoch0 and f)",
+   "detail": "",
+   "evidence": "",
+   "fix": "",
+   "status_after_u7": "CLOSED",
+   "id": "F11",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a2:4-s4-v22"
+   ],
+   "severity": "moderate",
+   "where": "ESM S4",
+   "title": "ESM S4 describes the wire format the verifiers implement: WIRE v2.2 with the anchor fields epoch0 and max_faulty and rules 2.2-a / 2.2-b",
+   "detail": "S4 is titled v2.1 and states the position rule as a check of the verifier, which v2.1 does not have.",
+   "evidence": "",
+   "fix": "retitle and add",
+   "status_after_u7": "CLOSED",
+   "id": "F12",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a2:5-verifier-lines"
+   ],
+   "severity": "moderate",
+   "where": "main Section 8 (Code)",
+   "title": "the line counts of the verifiers are those of the version the sentence names",
+   "detail": "paper: 1914, 2956 lines for v2.1; files of v2.1: (1917, 2961) lines; the paper's counts are those of the v2.0 sources of U3 (newline count + 1)",
+   "evidence": "03_u3_systems/results/u3_verifiers_and_transparency.json meta.sources",
+   "fix": "give the counts of the delivered version",
+   "status_after_u7": "CLOSED",
+   "id": "F13",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a2:5-campaign-version"
+   ],
+   "severity": "moderate",
+   "where": "main Section 8 (Agreement of the verifiers)",
+   "title": "the agreement campaign (honest frames, adversarial mutants, Ed25519 and RFC 9162 cases) is attributed to the version it measured (v2.0, U3)",
+   "detail": "The paragraph follows \"Three verifiers decode WIRE v2.1\" but its numbers come from the v2.0 verifiers of U3; the patched versions were re-checked by the four-way comparison and, in U7, by the v2.2 campaign.",
+   "evidence": "",
+   "fix": "say v2.0",
+   "status_after_u7": "CLOSED",
+   "id": "F14",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a3:X-laptop-peak"
+   ],
+   "severity": "moderate",
+   "where": "main Section 9.7 vs ESM Table S14",
+   "title": "the laptop peak quoted in Section 9.7 is measured under the condition the paragraph states (an epoch every second), as in ESM Table S14",
+   "detail": "text 39,693; maximum at a one-second period 39,084 (8 readers); maximum over all periods 39,693 (10-second period).",
+   "evidence": "u3_e6_concurrency_and_mg1.json closed_loop",
+   "fix": "quote the 1 s figure",
+   "status_after_u7": "CLOSED",
+   "id": "F15",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a5:V-note-main_18"
+   ],
+   "severity": "moderate",
+   "where": "main_18",
+   "title": "visual inspection, main_18: Figure 1 labels the verifier \"WIRE v2.1\", whose verifiers do not check the leaf position and the quorum that the transparency box of the same figure states (leaf index = e - e0, |trusted| + f < 2t); \"B_max\" is set with a literal underscore.",
+   "detail": "Figure 1 labels the verifier \"WIRE v2.1\", whose verifiers do not check the leaf position and the quorum that the transparency box of the same figure states (leaf index = e - e0, |trusted| + f < 2t); \"B_max\" is set with a literal underscore.",
+   "evidence": "",
+   "fix": "WIRE v2.2 in the verifier box; B_max as a subscript",
+   "status_after_u7": "CLOSED",
+   "id": "F16",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a5:V-note-main_26"
+   ],
+   "severity": "moderate",
+   "where": "main_26",
+   "title": "visual inspection, main_26: Figure 3(b) is titled \"exact cuts (Theorem 4)\", the numbering of the earlier theory notes; in the manuscript bag-free exactness is Theorem 2 (the caption of the same figure says Theorem 2). Figure 2 is clean.",
+   "detail": "Figure 3(b) is titled \"exact cuts (Theorem 4)\", the numbering of the earlier theory notes; in the manuscript bag-free exactness is Theorem 2 (the caption of the same figure says Theorem 2). Figure 2 is clean.",
+   "evidence": "",
+   "fix": "title \"(b) exact cuts (Theorem 2)\"",
+   "status_after_u7": "CLOSED",
+   "id": "F17",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a5:V-note-esm_06",
+    "a5:V-tiny-fonts"
+   ],
+   "severity": "moderate",
+   "where": "esm_06",
+   "title": "visual inspection, esm_06: Figure S1: the exponents of the log-axis tick labels (10^-3 ... 10^2) are set at 4.3 pt, too small to read in print (the measured minimum of the package).",
+   "detail": "Figure S1: the exponents of the log-axis tick labels (10^-3 ... 10^2) are set at 4.3 pt, too small to read in print (the measured minimum of the package).",
+   "evidence": "",
+   "fix": "plain decimal tick labels as in Figure 5(a), or larger ticks",
+   "status_after_u7": "CLOSED",
+   "id": "F18",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a5:V-note-letter_01"
+   ],
+   "severity": "moderate",
+   "where": "letter_01",
+   "title": "visual inspection, letter_01: The letter repeats \"872 theorems\" and \"all 24 main results\" without the scope qualifiers of the manuscript; it says nothing of the WIRE v2.2 closure. Layout: one A4 page, black text, list indents fine.",
+   "detail": "The letter repeats \"872 theorems\" and \"all 24 main results\" without the scope qualifiers of the manuscript; it says nothing of the WIRE v2.2 closure. Layout: one A4 page, black text, list indents fine.",
+   "evidence": "",
+   "fix": "update the counts and add one clause on v2.2",
+   "status_after_u7": "CLOSED",
+   "id": "F19",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a5:P-verb-stronger-than-the-evidence"
+   ],
+   "severity": "moderate",
+   "where": "main",
+   "title": "prose: no verb stronger than the evidence (academic-humanizer)",
+   "detail": "[\"is the number of round trips times :: TLS 1.3, with zero wrong decisions and zero failed requests. Latency is the number of round trips times the ro\"]",
+   "evidence": "",
+   "fix": "",
+   "status_after_u7": "CLOSED",
+   "id": "F20",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:B-def5-nonempty-sets"
+   ],
+   "severity": "minor",
+   "where": "main, Definition 5 (B2)",
+   "title": "Definition 5 (B2) with sealed constraints asks for non-empty constraint sets (Lean Free.conNe), which the proof of Theorem 2 uses (one element of each S_j)",
+   "detail": "",
+   "evidence": "Exactness.lean Free.conNe : c.vals ≠ []",
+   "fix": "add \"non-empty\"",
+   "status_after_u7": "CLOSED",
+   "id": "F21",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:B-thm1-invariants"
+   ],
+   "severity": "minor",
+   "where": "main, Theorem 1 (thm:sound)",
+   "title": "Theorem 1 names its hypothesis as the four header invariants that the Lean theorem assumes (Index.Valid), not only \"built in mode (i) or (ii)\"",
+   "detail": "theorem1 assumes ix.Valid: SlotValid = {mask (Lemma 3a), own (Lemma 2), lift (Lemma 4, last claim), lsub (Lemma 3c)} and a non-split root; the build of modes (i)/(ii) establishes them (Header.lean, SlotValid from Canon).",
+   "evidence": "Index.lean:246 structure SlotValid; Soundness.lean:282 theorem theorem1",
+   "fix": "state the four invariants once",
+   "status_after_u7": "CLOSED",
+   "id": "F22",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:B-lem5-finite"
+   ],
+   "severity": "minor",
+   "where": "main, Lemma 5 (lem:closure)",
+   "title": "Lemma 5 states that the closure bags are finite (Lean IsDownBag: a finite list holding exactly the elements below x)",
+   "detail": "B(x) = {c : c <= x} is a bag (a finite multiset) only when the down-sets are finite; the Lean encoding assumes a finite list.",
+   "evidence": "Closure.lean:23 IsDownBag",
+   "fix": "add \"with finite down-sets\"",
+   "status_after_u7": "CLOSED",
+   "id": "F23",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:B-thm4-conditions"
+   ],
+   "severity": "minor",
+   "where": "main, Theorem 4 (thm:obl)",
+   "title": "Theorem 4 states its two store conditions as Lean ObReady does: exact obligation bits, and every vertex flagged rule-combining has only rules as children",
+   "detail": "The paper writes \"let every rule-combining vertex combine rules\", a tautology on its face; the condition is that a vertex carrying the rule-combining flag has rules as its only children (Page.ObWF).",
+   "evidence": "ObligationsProof.lean:1158 Index.ObReady",
+   "fix": "reword",
+   "status_after_u7": "CLOSED",
+   "id": "F24",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:B-thm5-cap"
+   ],
+   "severity": "minor",
+   "where": "main, Theorem 5 (thm:pad)",
+   "title": "Theorem 5 defines the capped padded count it bounds (Lean padCap b N s = min N (B_b s))",
+   "detail": "The statement bounds the values \"with a cap of N pages\" but never defines the capped count.",
+   "evidence": "Padding.lean:31 padCap",
+   "fix": "define min(N, B_b(s))",
+   "status_after_u7": "CLOSED",
+   "id": "F25",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:D-scope-EC-equivalence"
+   ],
+   "severity": "minor",
+   "where": "main, Definition 4 and Section 7",
+   "title": "Section 7 lists, among what is not mechanized, the equivalence of the two descriptions of E(C) that Definition 4 asserts (\"equivalently\"): Lean takes the second as the definition (catalogue, not mechanised item 7; ESM Table S6)",
+   "detail": "",
+   "evidence": "U5_LEAN_CATALOG_EN.md section 5 item 7",
+   "fix": "add it to the list",
+   "status_after_u7": "CLOSED",
+   "id": "F26",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a1:D-esm-lemma6-bits"
+   ],
+   "severity": "minor",
+   "where": "ESM S1, proof of Lemma 6 (values)",
+   "title": "ESM S1 bounds the bit size of the re-chosen values correctly: a string c.0x00^i grows by i bytes, not by log2 m bits",
+   "detail": "The proof says \"every new value has bit size bounded by the size of the cut plus log2 m\"; for strings the i-th value above c is c followed by i zero bytes, 8i bits longer (still polynomial).",
+   "evidence": "",
+   "fix": "state 8m bits for strings, log2 m + 1 for integers and dates",
+   "status_after_u7": "CLOSED",
+   "id": "F27",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a3:X-ratio-span"
+   ],
+   "severity": "minor",
+   "where": "main Section 9.7",
+   "title": "the throughput ratio over Balana quoted for the virtual machine is the span at the stated condition (an epoch every second), as in ESM Table S14",
+   "detail": "text ('7.2', '10.0'); span at the one-second period 7.8-10.0; over all periods 7.2-10.0 (the low end at a 60 s period).",
+   "evidence": "u4_scenario_c_linux_concurrency.json cert_vs_baselines",
+   "fix": "restrict to the 1 s period",
+   "status_after_u7": "CLOSED",
+   "id": "F28",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a3:X-fourway-fa-label",
+    "a3:X-fourway-pair-label"
+   ],
+   "severity": "minor",
+   "where": "ESM Table S5",
+   "title": "ESM Table S5 names its first-applicable group by what it holds (the store with and without the flag)",
+   "detail": "label ['Unflagged first-applicable store']; the group has 6 accepted certificates, all on the store WITH the flag (v2.1 rejects every certificate of the unflagged store)",
+   "evidence": "u5b_four_way.json groups.fa_exploit",
+   "fix": "relabel",
+   "status_after_u7": "CLOSED",
+   "id": "F29",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a4:R-main-series"
+   ],
+   "severity": "minor",
+   "where": "main",
+   "title": "main: no LNCS entry names the series without its volume (the style then prints \"Lecture Notes in Computer Science, (Springer, ...)\")",
+   "detail": "['demoura21', 'chalkias20']",
+   "evidence": "ws-vjcs.bst format of series without volume",
+   "fix": "give the volume or drop the series and give the DOI",
+   "status_after_u7": "CLOSED",
+   "id": "F30",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a5:V-note-main_30"
+   ],
+   "severity": "minor",
+   "where": "main_30",
+   "title": "visual inspection, main_30: Figure 7(b): the axis label reads \"largest page B_max (bytes)\" with a literal underscore, while the text sets B_max with a subscript.",
+   "detail": "Figure 7(b): the axis label reads \"largest page B_max (bytes)\" with a literal underscore, while the text sets B_max with a subscript.",
+   "evidence": "",
+   "fix": "mathtext subscript",
+   "status_after_u7": "CLOSED",
+   "id": "F31",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a5:P-colloquial-or-tautological-phrase"
+   ],
+   "severity": "minor",
+   "where": "main",
+   "title": "prose: no colloquial or tautological phrase (academic-humanizer)",
+   "detail": "[\"not a design taste :: are walked as under first. definition The three semantics are not a design taste. Balana 1.2.29 computes first\", \"the bound is a bound :: fig:leak (a)). The measured information never exceeds _2 m , but the bound is a bound: it is 0.000 bits on UCI\", \"nearly all of the cuts :: d for every combining family, and the test is exact on bag-free cuts, nearly all of the cuts we observed. Exac\"]",
+   "evidence": "",
+   "fix": "",
+   "status_after_u7": "CLOSED",
+   "id": "F32",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a5:P-long-sentences"
+   ],
+   "severity": "minor",
+   "where": "main, esm",
+   "title": "prose: no sentence of more than 50 words outside formal statements (layer 2.11)",
+   "detail": "[[\"main\", 60, \"A semantics of XACML 3.0 policy trees with six values and the ten combining families of the standard as monoid folds (Lemma ); a repaired header rule \"], [\"main\", 52, \"A deployment with three trust profiles: verifiable, store-private through private information retrieval, and transparent through an RFC 9162 log whose\"], [\"main\", 55, \"A mechanization of all 24 main results in Lean 4 (872 theorems, no unproved step), three independent verifiers, and an evaluation on 13 XACML policy s\"], [\"main\", 51, \"With the prefix order, the IAM pattern s3:Get* matches an action exactly when the token of the prefix s3:get lies in the prefix bag of the action; wit\"], [\"main\", 51, \"The syntax of an atom decides richness: an equality match, every comparison of an integer with a constant, is\\\\_in, a Boolean one-and-only test, member\"], [\"main\", 57, \"First, the domain assumption of that version (every bag is admissible, and every finite set of constants misses some value) gives a value that fails a\"], [\"main\", 52, \"On the traces of our provers this does not occur: 4,109 of 4,125 cuts are bag-free against 3,085 that have a single occurrence per unread key, and enu\"], [\"main\", 61, \"A log that holds two manifests of epoch seven at leaves seven and eight under one checkpoint cosigned by three of three witnesses lets two enforcement\"]]",
+   "evidence": "",
+   "fix": "",
+   "status_after_u7": "CLOSED",
+   "id": "F33",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a3:X-setup-vpn"
+   ],
+   "severity": "minor",
+   "where": "main Section 9.1 (Machines and engines)",
+   "title": "the setup paragraph discloses what the discussion states about the wide-area path (Wi-Fi and a VPN tunnel)",
+   "detail": "Section 9.1 says the laptop reaches the VM \"over Wi-Fi and the Internet\"; Sections 9.7 and 10 add that the client went through a VPN tunnel whose share of the cold-connection cost could not be isolated.",
+   "evidence": "",
+   "fix": "say it where the path is described",
+   "status_after_u7": "CLOSED",
+   "id": "F34",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a3:X-validity-synthetic-requests"
+   ],
+   "severity": "minor",
+   "where": "main Section 10 (Validity of the measurements)",
+   "title": "the threats-to-validity paragraph names every synthetic request set: the UCI query instants and the IAM requests of W4",
+   "detail": "Section 9.1 says that W4 draws IAM actions from the policies and resources from ARN templates, so its requests are generated; the validity paragraph called only the UCI query instants synthetic.",
+   "evidence": "",
+   "fix": "name the IAM requests of W4 next to the UCI query instants",
+   "status_after_u7": "CLOSED",
+   "id": "F35",
+   "origin": "U6 package"
+  },
+  {
+   "keys": [
+    "a4:V-ai-declaration-room"
+   ],
+   "severity": "moderate",
+   "where": "main, back matter (U7 before phase 7D)",
+   "title": "the corrections of U7 had used up the last page: with a \"Declaration of AI Use\" section, which World Scientific asks of journal articles whose authors used AI tools beyond copy-editing, the manuscript ran to 35 pages (U6 had room)",
+   "detail": "last text line of page 34 without the section: U6 542.5 pt, U7 before 7D 663.0 pt; with the four-line template U6 34 pages, U7 before 7D 35 pages",
+   "evidence": "results/u7_ai_declaration_fit_u6.json, results/u7_ai_declaration_fit_u7pre.json, results/u7_ai_declaration_fit.json",
+   "fix": "drop the back-matter section Supplementary Material (it repeats the last paragraph of the introduction) and tighten Section 10",
+   "status_after_u7": "CLOSED",
+   "origin": "U7 (phase 7D)",
+   "id": "F36"
+  }
+ ],
+ "count": 36,
+ "by_severity": {
+  "major": 5,
+  "moderate": 16,
+  "minor": 15
+ },
+ "closed": 36,
+ "checks_u6": {
+  "a1": 31,
+  "a2": 17,
+  "a3": 128,
+  "a4": 32,
+  "a5": 23
+ },
+ "checks_u7": {
+  "a1": 31,
+  "a2": 17,
+  "a3": 134,
+  "a4": 32,
+  "a5": 18
+ },
+ "u7_findings_left": {
+  "a1": [],
+  "a2": [],
+  "a3": [],
+  "a4": [],
+  "a5": []
+ }
+}

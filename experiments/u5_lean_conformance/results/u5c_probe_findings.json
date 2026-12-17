@@ -1,0 +1,208 @@
+{
+ "A_tree_form_needs_nonempty_clauses": [
+  {
+   "case": "one empty clause",
+   "clauses": [
+    []
+   ],
+   "condition": {
+    "E": [
+     "D"
+    ],
+    "E_is_Deny": true,
+    "V": [
+     "D"
+    ],
+    "exact_status": "exact",
+    "reduction_correct": true
+   },
+   "satisfiable": false,
+   "tree": {
+    "E": [
+     "NA"
+    ],
+    "E_is_Deny": false,
+    "V": [
+     "NA"
+    ],
+    "exact_status": "exact",
+    "reduction_correct": false
+   },
+   "variables": 1
+  },
+  {
+   "case": "x1 and an empty clause",
+   "clauses": [
+    [
+     1
+    ],
+    []
+   ],
+   "condition": {
+    "E": [
+     "D"
+    ],
+    "E_is_Deny": true,
+    "V": [
+     "D"
+    ],
+    "exact_status": "exact",
+    "reduction_correct": true
+   },
+   "satisfiable": false,
+   "tree": {
+    "E": [
+     "D",
+     "P"
+    ],
+    "E_is_Deny": false,
+    "V": [
+     "D",
+     "P"
+    ],
+    "exact_status": "exact",
+    "reduction_correct": false
+   },
+   "variables": 1
+  },
+  {
+   "case": "x1 or x2, not x1, empty clause",
+   "clauses": [
+    [
+     1,
+     2
+    ],
+    [
+     -1
+    ],
+    []
+   ],
+   "condition": {
+    "E": [
+     "D"
+    ],
+    "E_is_Deny": true,
+    "V": [
+     "D"
+    ],
+    "exact_status": "exact",
+    "reduction_correct": true
+   },
+   "satisfiable": false,
+   "tree": {
+    "E": [
+     "D",
+     "P"
+    ],
+    "E_is_Deny": false,
+    "V": [
+     "D",
+     "P"
+    ],
+    "exact_status": "exact",
+    "reduction_correct": false
+   },
+   "variables": 2
+  },
+  {
+   "case": "control: x1 and not x1",
+   "clauses": [
+    [
+     1
+    ],
+    [
+     -1
+    ]
+   ],
+   "condition": {
+    "E": [
+     "D"
+    ],
+    "E_is_Deny": true,
+    "V": [
+     "D",
+     "P"
+    ],
+    "exact_status": "exact",
+    "reduction_correct": true
+   },
+   "satisfiable": false,
+   "tree": {
+    "E": [
+     "D"
+    ],
+    "E_is_Deny": true,
+    "V": [
+     "D",
+     "P"
+    ],
+    "exact_status": "exact",
+    "reduction_correct": true
+   },
+   "variables": 1
+  }
+ ],
+ "B_split_view_without_binding": {
+  "binding_rule_accepts": {
+   "A": true,
+   "B": false
+  },
+  "binding_rule_accepts_exactly_one": true,
+  "both_accepted_everywhere": true,
+  "epoch": 7,
+  "epoch_A": 7,
+  "epoch_B": 7,
+  "leaf_index_A": 7,
+  "leaf_index_B": 8,
+  "log_size": 9,
+  "manifest_A_sha256": "3c6ac87c476d59915a06ce9e5141dcd2cc7e08d9b62fbad531122bee5f890c7a",
+  "manifest_B_sha256": "eb49039a700ae4ff1c0bd478d25f036c4b7130cfa49bd93dd050ef97fdce0abf",
+  "root_A": "84beddad2f1a75af4738ec8d3c120a33b6aac5f435f0ad412c11cedd6d69ba9d",
+  "root_B": "7bdf86f649a362d1c06532cab41753552ef54985520c5956625bab6a4ce63be2",
+  "threshold": 2,
+  "u3_split_view_mutation_logs_the_second_manifest": false,
+  "verdicts": {
+   "java_v20, no pin": [
+    0,
+    0
+   ],
+   "java_v20_as_shipped_by_U3, no pin": [
+    0,
+    0
+   ],
+   "java_v21, no pin": [
+    0,
+    0
+   ],
+   "python_v20, no pin": [
+    0,
+    0
+   ],
+   "python_v20, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "python_v21, no pin": [
+    0,
+    0
+   ],
+   "python_v21, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "rust_v20, no pin": [
+    0,
+    0
+   ],
+   "rust_v20_as_shipped_by_U3, no pin": [
+    0,
+    0
+   ],
+   "rust_v21, no pin": [
+    0,
+    0
+   ]
+  },
+  "witnesses": 3
+ }
+}

@@ -1,0 +1,121 @@
+\section{Policy Model and Authenticated Index}\label{sec:model}
+
+\subsection{Values, requests and policy trees}
+
+The decision values are $\Vsix=\{\NA,\Pm,\Dn,\IP,\ID,\IDP\}$: NotApplicable, Permit, Deny and the extended Indeterminate values I\{P\}, I\{D\} and I\{DP\} of XACML 3.0. The map $\psi$ sends $\Pm$ to $\IP$ and $\Dn$ to $\ID$ and fixes the other values; the swap $\sigma$ exchanges $\Pm$ with $\Dn$ and $\IP$ with $\ID$. A request $r$ assigns a bag, a finite multiset of typed values, possibly empty, to every attribute key. The keys of a set $\xi$ travel with the request; the bags of the others sit in the store and are disclosed one key at a time through authenticated support pages.
+
+An atom reads one or two keys and returns $\Tv$, $\Fv$ or $\Uv$ (Indeterminate). The compiler produces six kinds: \texttt{match}, \texttt{is\_in} and \texttt{member}, true when some element of the bag passes a test; \texttt{any\_of\_any} over two bags; and \texttt{cmp1} and \texttt{bool1}, which test the single element of a bag and are $\Uv$ when the bag does not have exactly one element. An atom over a designator marked MustBePresent is $\Uv$ on the empty bag. Formulas combine atoms with the connectives of strong Kleene logic.
+
+A policy tree has rules at the leaves and Policies and PolicySets above them. Every vertex $v$ has a target $\tau_v$, a rule an effect $e\in\{\Pm,\Dn\}$ and an optional condition, an inner vertex a combining algorithm $a_v$ and a flag \emph{ordered}, and any vertex may carry obligation and advice expressions, each tied to one effect. Following the standard, a rule is $\NA$ if its target is $\Fv$, $\psi(e)$ if the target is $\Uv$, and otherwise $e$, $\NA$ or $\psi(e)$ as its condition is $\Tv$, $\Fv$ or $\Uv$. An inner vertex whose children combine to $c_0$ has the value
+\begin{equation}\label{eq:vertex}
+\sem{v}(r)=\Tsev\bigl(\tau_v(r),\ \Ffive_v(c_0,r)\bigr),
+\end{equation}
+where $\Tsev(\Fv,c)=\NA$, $\Tsev(\Tv,c)=c$ and $\Tsev(\Uv,c)=\psi(c)$.
+The step $\Ffive$ is Section~7.18 of the standard: if $c_0\in\{\Pm,\Dn\}$ and an expression of $v$ with effect $c_0$ has an attribute assignment that evaluates to Indeterminate on $r$, then $\Ffive_v(c_0,r)=\psi(c_0)$, and otherwise $\Ffive_v(c_0,r)=c_0$. The standard says only that the vertex is Indeterminate; the typed reading $\psi(c_0)$ is the one AuthzForce implements (Section~\ref{sec:parity}).
+
+\subsection{Ten combining families as folds}
+
+\begin{definition}[Combining family]\label{def:fold}
+A combining family is a tuple $a=(S_a,1_a,\oplus_a,\gamma_a,\fin_a)$ in which $(S_a,\oplus_a,1_a)$ is a finite monoid, $\gamma_a$ maps the pair (target value, value) of a child to its contribution in $S_a$, and $\fin_a:S_a\to\Vsix$ is the finalization. Children $c_1,\dots,c_m$ combine to $\comb_a=\fin_a(\gamma_a(t_1,v_1)\oplus_a\cdots\oplus_a\gamma_a(t_m,v_m))$. We require (F1) associativity with unit $1_a$, (F2) $\gamma_a(\Fv,\NA)=1_a$, and (F3) that $\gamma_a$ depend on a child only through $(t,v)$. A state $s$ is absorbing when $s\oplus_a x=s$ for every $x$, and $a$ is NA-strict when $\fin_a(1_a)=\NA$.
+\end{definition}
+
+\begin{table}[t]
+\tbl{The ten combining families of XACML 3.0 as folds: deny-overrides (DO), permit-overrides (PO), first-applicable (FA), only-one-applicable (OOA), deny-unless-permit (DUP), permit-unless-deny (PUD) and the legacy deny- and permit-overrides over rules and policies (LDO-R, LPO-R, LDO-P, LPO-P). The deny-overrides order is $\NA<\IP<\Pm<\IDP<\Dn$ and $\NA<\ID<\IDP$; PO uses its image under $\sigma$. OOA has the states $N$, $E$ and $1{:}v$, with $N$ the unit and any product of two other states equal to $E$; a child contributes $N$, $E$ or $1{:}v$ when its target is $\Fv$, $\Uv$ or $\Tv$. Ordered variants share the fold of their family and set the flag \emph{ordered}.\label{tab:folds}}
+{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llllll@{}}\toprule
+Family & States & Product & Contribution & Finalization & Absorbing\\\colrule
+DO & $\Vsix$ & join & identity & identity & $\Dn$\\
+PO & $\Vsix$ & join after $\sigma$ & identity & identity & $\Pm$\\
+FA & $\Vsix$ & first non-$\NA$ & identity & identity & all but $\NA$\\
+OOA & $\{N,E\}\cup\{1{:}v\}$ & see caption & by target & $N{\mapsto}\NA$, $E{\mapsto}\IDP$ & $E$\\
+DUP & $\Vsix$ & as PO & identity & $\Pm{\mapsto}\Pm$, else $\Dn$ & $\Pm$\\
+PUD & $\Vsix$ & as DO & identity & $\Dn{\mapsto}\Dn$, else $\Pm$ & $\Dn$\\
+LDO-R & $\NA<\IP<\Pm<\IDP<\Dn$ & maximum & $\ID{\mapsto}\IDP$ & identity & $\Dn$\\
+LPO-R & $\NA<\ID<\Dn<\IDP<\Pm$ & maximum & $\IP{\mapsto}\IDP$ & identity & $\Pm$\\
+LDO-P & $\NA<\Pm<\Dn$ & maximum & $\IP,\ID,\IDP{\mapsto}\Dn$ & identity & $\Dn$\\
+LPO-P & $\NA<\IDP<\Dn<\Pm$ & maximum & $\IP,\ID{\mapsto}\IDP$ & identity & $\Pm$\\\botrule
+\end{tabular*}}
+\end{table}
+
+\begin{lemma}[Monoid fold equivalence]\label{lem:folds}
+Each row of Table~\ref{tab:folds} satisfies (F1)--(F3). For the six families of XACML 3.0, $\comb_a$ equals the result of the pseudo-code of Appendix~C of the standard value for value in $\Vsix$, on every list of children of any length; for the four legacy families it equals the reported decision ($\NA$, $\Pm$, $\Dn$ or Indeterminate). Eight families are NA-strict; DUP and PUD are not, since $\fin_{\mathrm{DUP}}(\NA)=\Dn$ and $\fin_{\mathrm{PUD}}(\NA)=\Pm$.
+\end{lemma}
+
+\begin{proof}
+Joins of a semilattice and maxima of a chain are associative, commutative and idempotent with the bottom as unit; the first-applicable product keeps the leftmost element other than $\NA$, which is associative; and under OOA any product with two factors other than $N$ is $E$ on both bracketings. (F2) holds because each contribution map fixes $\NA$ and $N$ is the OOA contribution of a child with target $\Fv$. The pseudo-code of Appendix~C reads the children only through a few Boolean flags, each a monotone function of the set of values seen, so agreement on all lists reduces to agreement on the reachable flag states; the legacy pseudo-code has a single Indeterminate and is compared on the reported decision.
+\end{proof}
+
+By (F1) a vertex with many children may be split into a balanced tree of partial folds without changing its value; the index below uses nothing else about a combining algorithm.
+
+\subsection{Pages, slots and sealed headers}\label{sec:index}
+
+Fix a fan-out $k\ge 2$. Every vertex of the tree has one page. A vertex with at most $k$ children has one slot per child; with more children its page has $k$ slots, each pointing to a split page that covers a run of consecutive children, recursively. A split page has no target, and its state is the partial fold of its run.
+
+\begin{definition}[Headers]\label{def:header}
+A slot that points to an index vertex $x$ under the fold $p$ of the vertex that $x$ contributes to carries a header $H=(h,\mathit{kind},m,\own,\lift,\lm,\mathit{ob})$: $h$ is the SHA-256 hash of the page of $x$; the static mask $m\subseteq S_p$ is the set of contributions of $x$ when no key is known; $\own$ and $\lift$ are sets of constraints $(x,S)$ of a key and a finite value set, violated by a request whose bag for $x$ is non-empty and disjoint from $S$; $\lm\subseteq S_p$ is the lifted mask; and $\mathit{ob}=(\mathit{ob}_\Pm,\mathit{ob}_\Dn)$ has $\mathit{ob}_d=1$ exactly when the subtree of $x$ carries an obligation or advice expression of effect $d$.
+\end{definition}
+
+The own constraints $\Con_{\own}(v)$ of a rule or policy come from conjuncts of its target that are disjunctions of equality matches on one key: the key with the set of matched constants. A child $c$ is forced to the unit of $p$ by $cc(p,c)=\Con_{\own}(c)$, together with $\Con_{\lift}(c)$ when $c$ is inner, $a_c$ is NA-strict and $p$ is not OOA. The lifted constraints $\Con_{\lift}(v)$ merge $cc(a_v,c)$ over the children $c$ of $v$, keeping the keys constrained in every child and taking the union of the value sets. Three header modes differ in $\lift$ and $\lm$. The \emph{naive} rule of the earlier versions of this design lifts every inner child and sets $\lm=\{1_p\}$. Repair (i) drops the lifted constraints of vertices that are not NA-strict. Repair (ii), the default, keeps them and attaches the lifted mask
+\begin{equation}\label{eq:lm}
+\mathrm{LM}_p(v)=\gamma_p\bigl\{\Tsev(t,c): t\in\hat\tau_v,\ c\in\widehat{\Ffive}_v(\fin_{a_v}(1_{a_v}))\bigr\},
+\end{equation}
+where $\hat\tau_v$ is the static value set of the target and $\widehat{\Ffive}_v(c)$ is $\{c,\psi(c)\}$ when $c\in\{\Pm,\Dn\}$ and $v$ has an expression of effect $c$ whose assignment can fail, and $\{c\}$ otherwise.
+
+\begin{lemma}[Own constraints]\label{lem:own}
+If $r$ violates a constraint of $\Con_{\own}(v)$, then $\tau_v(r)=\Fv$; hence $\sem{v}(r)=\NA$ and $v$ contributes the unit to its parent.
+\end{lemma}
+
+\begin{lemma}[Header invariants]\label{lem:inv}
+In modes (i) and (ii): (a) the static mask of a slot contains the contribution of its vertex on every request; (b) if $\own\neq\emptyset$ then $1_p\in m$; (c) if $\lift\neq\emptyset$ then $\lm\subseteq m$.
+\end{lemma}
+
+\begin{lemma}[NA-strictness]\label{lem:nastrict}
+Let $v$ be an inner vertex with family $a$ and let $r$ violate a constraint of $\Con_{\lift}(v)$, built in mode (i) or (ii). Then every child of $v$ contributes $1_a$ and $c_0=\fin_a(1_a)$; if $a$ is NA-strict, $\sem{v}(r)=\NA$ whatever the target; if $a$ is DUP (PUD), then $c_0=\Dn$ ($\Pm$) and $\sem{v}(r)$ is $c_0$ or $\psi(c_0)$ when the target is $\Tv$, $\psi(c_0)$ when it is $\Uv$, and $\NA$ only when it is $\Fv$. In all cases the contribution of $v$ to its parent lies in $\mathrm{LM}_p(v)$.
+\end{lemma}
+
+\begin{proof}
+By induction on height. Every child $c$ has a constraint in $cc(a,c)$ with a value set inside the violated one, so it is violated too: by Lemma~\ref{lem:own} if it is own, and by the induction hypothesis if it is lifted, since then $c$ is NA-strict. Either way the child is $\NA$ with contribution $1_a$, and $v$ combines to $\fin_a(1_a)$. For NA-strict $a$, $\Tsev(t,\NA)=\NA$ for every $t$ and $\Ffive$ leaves $\NA$ alone. For DUP and PUD the same computation starts from $\Dn$ or $\Pm$. The target value lies in $\hat\tau_v$ and the outcome of $\Ffive$ in $\widehat{\Ffive}_v$, which gives the last claim.
+\end{proof}
+
+\begin{corollary}[The lifting trap]\label{cor:trap}
+The naive rule is unsound for DUP and PUD: there are a DUP (PUD) vertex with non-empty lifted constraints, a request and a cut on which the naive checker accepts NotApplicable while the standard value is Deny (Permit); on the same cut repair (ii) certifies the standard value.
+\end{corollary}
+
+\begin{proof}
+Take a DUP PolicySet with target \emph{true} over rules with targets \texttt{role = a} and \texttt{role = b}, and a request with role $c$. The lifted constraint is violated, both rules are $\NA$, and the standard value is $\fin_{\mathrm{DUP}}(\NA)=\Dn$; the naive root header is $\{\NA\}$, so a checker accepts NotApplicable with no page opened, whereas the lifted mask of repair (ii) is $\{\Dn\}$. PUD is the mirror case.
+\end{proof}
+
+One vertex of K-Market switched to DUP makes the naive checker accept a wrong decision on ⟦trap_km⟧ of ⟦trap_km_n⟧ requests, while both reference engines return the standard decision. An AWS IAM identity with a permissions boundary is $\mathrm{DO}[\mathrm{DUP}[\mathrm{DO}[\textit{identity}]],\mathrm{DUP}[\mathrm{DO}[\textit{boundary}]]]$: when the boundary does not mention the requested action, the naive rule seals the boundary layer to $\NA$, the outer deny-overrides skips it, and the Permit of the identity layer goes through. The standard decision is the implicit Deny (Section~\ref{sec:trap}).
+
+\begin{proposition}[Repair (ii) refines repair (i)]\label{prop:refine}
+For every page tree, split layout and cut $C$, the abstract value under (ii) is contained in the one under (i). Every certificate of (i) is a certificate of (ii), and the smallest certificate under (ii) is never larger.
+\end{proposition}
+
+\begin{proof}
+The two modes give the same slots, masks, own constraints and obligation bits; a slot of (ii) may carry a pair $(\lift,\lm)$ where (i) has none, and Lemma~\ref{lem:inv}(c) gives $\lm\subseteq m$. Folds, $\fin$, $\Tsev$ and $\gamma$ act element by element, so every set above such a slot can only shrink.
+\end{proof}
+
+\subsection{Deny-by-default stores: AWS IAM and Cedar}\label{sec:collapse}
+
+\begin{proposition}[Collapse]\label{prop:collapse}
+For every list of child values, $\comb_{\mathrm{DUP}}=\kappa_\Pm\circ\comb_{\mathrm{PO}}$ and $\comb_{\mathrm{PUD}}=\kappa_\Dn\circ\comb_{\mathrm{DO}}$, where $\kappa_\Pm$ fixes $\Pm$ and sends every other value to $\Dn$, and $\kappa_\Dn$ is its mirror. Consequently: (1) the abstract combined values under DUP are the $\kappa_\Pm$-image of those under PO, and a cut that fixes the PO combination fixes the DUP one, but not conversely; (2) a cut that fixes the target value and the PO state of a vertex fixes the DUP vertex up to its own $\Ffive$ keys, whereas a cut that certifies the PO vertex without fixing its target need not certify the DUP vertex; (3) a DUP or PUD vertex with target \emph{true} and no fallible expression takes the values $\Pm$ and $\Dn$ only, and such a root with a singleton static mask is certified by the manifest alone.
+\end{proposition}
+
+\begin{proof}
+The PO state is $\Pm$ exactly when some child is $\Pm$, since $\Pm$ is the top of its order, and deny-unless-permit returns Permit in that case and Deny otherwise. DUP and PO share states, product and contributions, which gives (1). The value of the DUP vertex is $\Tsev(t,\Ffive(\kappa_\Pm(s)))$, a function of the target value $t$, the PO state $s$ and the vertex's own assignments, which gives the first half of (2). For the second half take a target that tests a MustBePresent key that is unread and a single child of value $\NA$: under PO the value set is $\{\NA\}$, since $\Tsev(t,\NA)=\NA$ for every $t$, whereas under DUP the combination is $\Dn$ and the value set is $\{\Dn,\ID,\NA\}$. Item (3) follows from $\Tsev(\Tv,c)=c$ and the image of $\kappa$.
+\end{proof}
+
+\begin{corollary}[AWS IAM and Cedar]\label{cor:iam}
+The documented decision procedure of AWS IAM for one account (an explicit Deny wins, otherwise an Allow permits, otherwise the request is denied) and that of Cedar (a satisfied \texttt{forbid} wins, otherwise a satisfied \texttt{permit} allows, otherwise deny, and a policy that errors is skipped) are both $\mathrm{DUP}[\mathrm{DO}[s_1,\dots,s_n]]$ on statements valued in $\{\NA,\Pm,\Dn\}$, an erroring Cedar policy contributing $\NA$.
+\end{corollary}
+
+The outer vertex is not NA-strict, so an index of such policies needs repair (i) or (ii). A Deny has two kinds of evidence, a statement that denies or the absence of any permitting statement, and Proposition~\ref{prop:collapse}(1) says that the second kind is a permit-overrides refutation. IAM wildcards and the Cedar operator \texttt{in} are tests on derived bags.
+
+\begin{lemma}[Closure bags]\label{lem:closure}
+Let $\le$ be a transitive relation on values with finite down-sets, and let the closure bag of $x$ be $B(x)=\{c: c\le x\}$. (a) For every finite pattern set $S$, some $c\in S$ has $c\le x$ if and only if $B(x)\cap S\neq\emptyset$. (b) If every pattern of $S$ lies above some pattern of $S'$, then a request that violates the constraint $(x,S')$ on closure bags violates $(x,S)$; replacing $S$ by $S'$ in a header keeps it sound.
+\end{lemma}
+
+\begin{proof}
+(a) is the definition of $B$. For (b), if $c\in B(x)\cap S$ and $s'\le c$ with $s'\in S'$, then $s'\le x$ by transitivity, so $B(x)$ meets $S'$; by contraposition, a bag disjoint from $S'$ is disjoint from $S$.
+\end{proof}
+
+With $\le$ the prefix order, the IAM pattern \texttt{s3:Get*} matches an action exactly when the token of the prefix \texttt{s3:get} lies in the prefix bag of the action. With $\le$ the ancestor relation of a Cedar entity hierarchy, \texttt{principal in Group::"g"} holds exactly when \texttt{g} lies in the ancestor bag of the principal. The header constraints of Definition~\ref{def:header} then work unchanged, and part (b) lets a publisher cap the number of tokens per header: a coarser pattern set weakens the constraint and costs pages, not soundness. Antisymmetry is never used: part (b) needs transitivity, and reading an equality test as a closure-bag test needs reflexivity, so a preorder suffices.

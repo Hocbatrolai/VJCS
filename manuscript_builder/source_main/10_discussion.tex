@@ -1,0 +1,13 @@
+\section{Discussion and Limitations}\label{sec:discussion}
+
+{\it What a certificate is for.} A trusted engine with the policy in memory decides faster; certificates pay off when the decision point should not trust the store, the prover or the network, when the store should not ship its policy, or when an auditor re-checks a decision. The trusted computing base is a verifier of under ⟦tcb_max_lines⟧ lines in each language, its core mechanized.
+
+{\it Validity of the measurements.} Over the VPN tunnel of the wide-area client a fresh TLS connection cost about one extra round trip, so cold results may be pessimistic; keep-alive ones are unaffected. With one physical core, the virtual machine's tail latencies reflect CPU queueing. UCI query instants and the IAM requests of W4 are synthetic. The IAM results rest on an interpreter of the documented semantics, not on calls to AWS, and the Cedar results on the official engine.
+
+{\it Limits of the theory.} The abstract test is sound and, on bag-free cuts with rich atoms, exact; a two-key atom with one key read keeps its static set, so such cuts may stop late. EXACT-STOP with at most two occurrences per key is open. Theorem~\ref{thm:pad} bounds what the size of a response carries, not the transfer time of its size class. Freshness needs a clock, which the verifier does not have. Theorem~\ref{thm:binding} holds only while $f$ bounds the corrupt witnesses, which no verifier can check.
+
+{\it Engines.} Any certificate scheme or differential test must model the deviations of Section~\ref{sec:parity} (one lets a requester suppress an obligation; see the ESM).
+
+\section{Conclusion}\label{sec:conclusion}
+
+A decision point can stop reading an untrusted store once the unread part cannot change the decision, and prove it to anyone holding the request and a signed manifest. Sealed headers with lifted masks make the stopping test sound for every combining family of XACML 3.0, AWS IAM and Cedar, and exact on bag-free cuts, ⟦exact_bf_pct⟧ of the cuts we observed. Exact stopping and minimum certificates are hard, so the verifier keeps the abstract test and the provers stay greedy; the offline one reaches the optimum in ⟦certopt_hits⟧ of ⟦certopt_cfgs⟧ configurations. Obligations, transparency logs, padding and bitemporal epochs fit the same scheme. On a real network latency grows with round trips, at about one round-trip time each, so caching index levels and deciding locally matter more than reading fewer pages.

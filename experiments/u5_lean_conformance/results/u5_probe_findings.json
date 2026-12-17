@@ -1,0 +1,123 @@
+{
+ "A_theorem7_all_needs_ordered_FA": {
+  "policy": "first-applicable[R1: Deny + obligation, R2: Permit, R3: Deny + obligation, R4: Permit, R5: Deny + obligation], fan-out 2",
+  "modes": {
+   "ordered (as compiled)": {
+    "page_is_ordered": true,
+    "sealed": "the split page of R4, R5 (state {P}, hasOb bit for Deny = 1)",
+    "V": [
+     "D"
+    ],
+    "procedure_returns": [
+     "ob-R1"
+    ],
+    "W_all_reference": [
+     "ob-R1"
+    ],
+    "checker_accepts_the_certificate": true,
+    "checker_reason": "ok",
+    "certificate_is_missing": []
+   },
+   "ordered flag removed": {
+    "page_is_ordered": false,
+    "sealed": "the split page of R4, R5 (state {P}, hasOb bit for Deny = 1)",
+    "V": [
+     "D"
+    ],
+    "procedure_returns": [
+     "ob-R1",
+     "ob-R3"
+    ],
+    "W_all_reference": [
+     "ob-R1",
+     "ob-R3",
+     "ob-R5"
+    ],
+    "checker_accepts_the_certificate": true,
+    "checker_reason": "ok",
+    "certificate_is_missing": [
+     "ob-R5"
+    ]
+   }
+  }
+ },
+ "B_theorem4_needs_satisfiable_tests": {
+  "cmp1: one-and-only(k) < \"\"  (no passing value)": {
+   "atoms": [
+    [
+     "cmp1",
+     "string-less-than",
+     [
+      ""
+     ]
+    ]
+   ],
+   "cut": "every page open, the key unread",
+   "V": [
+    "D",
+    "IP",
+    "P"
+   ],
+   "E": [
+    "D",
+    "IP"
+   ],
+   "E_status": "exact",
+   "key_read_once": true,
+   "bag_free": true,
+   "E_equals_V": false
+  },
+  "cmp1: one-and-only(k) < \"m\" (control)": {
+   "atoms": [
+    [
+     "cmp1",
+     "string-less-than",
+     [
+      "m"
+     ]
+    ]
+   ],
+   "cut": "every page open, the key unread",
+   "V": [
+    "D",
+    "IP",
+    "P"
+   ],
+   "E": [
+    "D",
+    "IP",
+    "P"
+   ],
+   "E_status": "exact",
+   "key_read_once": true,
+   "bag_free": true,
+   "E_equals_V": true
+  },
+  "cmp1: one-and-only(k) = \"m\" (control)": {
+   "atoms": [
+    [
+     "cmp1",
+     "string-equal",
+     [
+      "m"
+     ]
+    ]
+   ],
+   "cut": "every page open, the key unread",
+   "V": [
+    "D",
+    "IP",
+    "P"
+   ],
+   "E": [
+    "D",
+    "IP",
+    "P"
+   ],
+   "E_status": "exact",
+   "key_read_once": true,
+   "bag_free": true,
+   "E_equals_V": true
+  }
+ }
+}

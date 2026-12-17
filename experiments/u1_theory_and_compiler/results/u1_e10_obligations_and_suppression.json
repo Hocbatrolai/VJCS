@@ -1,0 +1,1997 @@
+{
+ "meta": {
+  "requests_per_set": 1000,
+  "fanouts": [
+   2,
+   8,
+   16
+  ],
+  "quick": false
+ },
+ "sets": {
+  "kmarket-hier": {
+   "exposure": {
+    "requests": 1000,
+    "permit_or_deny": 721,
+    "with_duty_first": 410,
+    "with_obligation_first": 0,
+    "advice_only_first": 410,
+    "with_duty_all": 410,
+    "first_differs_from_all": 94,
+    "first_differs_from_fc": 0,
+    "instances_first": 410,
+    "instances_fc": 410,
+    "instances_all": 504
+   },
+   "cost": {
+    "2": {
+     "permit_or_deny_requests": 721,
+     "mean_decision_pages": {
+      "S0": 7.899,
+      "S1": 7.415
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 0.4313,
+      "requests_needing_extra": 311,
+      "max_extra": 1
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 0.4646,
+      "requests_needing_extra": 335,
+      "max_extra": 1
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.5187,
+      "requests_needing_extra": 339,
+      "max_extra": 6
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 1.9501,
+      "requests_needing_extra": 650,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 0.4313,
+      "requests_needing_extra": 311,
+      "max_extra": 1
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 0.5409,
+      "requests_needing_extra": 366,
+      "max_extra": 2
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.2649,
+      "requests_needing_extra": 339,
+      "max_extra": 5
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 1.6963,
+      "requests_needing_extra": 650,
+      "max_extra": 5
+     }
+    },
+    "8": {
+     "permit_or_deny_requests": 721,
+     "mean_decision_pages": {
+      "S0": 5.698,
+      "S1": 5.214
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 0.4313,
+      "requests_needing_extra": 311,
+      "max_extra": 1
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 0.4646,
+      "requests_needing_extra": 335,
+      "max_extra": 1
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0874,
+      "requests_needing_extra": 261,
+      "max_extra": 5
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 1.5187,
+      "requests_needing_extra": 572,
+      "max_extra": 5
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 0.4313,
+      "requests_needing_extra": 311,
+      "max_extra": 1
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 0.5409,
+      "requests_needing_extra": 366,
+      "max_extra": 2
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 0.8336,
+      "requests_needing_extra": 261,
+      "max_extra": 4
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 1.2649,
+      "requests_needing_extra": 572,
+      "max_extra": 4
+     }
+    },
+    "16": {
+     "permit_or_deny_requests": 721,
+     "mean_decision_pages": {
+      "S0": 5.698,
+      "S1": 5.214
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 0.4313,
+      "requests_needing_extra": 311,
+      "max_extra": 1
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 0.4646,
+      "requests_needing_extra": 335,
+      "max_extra": 1
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0874,
+      "requests_needing_extra": 261,
+      "max_extra": 5
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 1.5187,
+      "requests_needing_extra": 572,
+      "max_extra": 5
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 0.4313,
+      "requests_needing_extra": 311,
+      "max_extra": 1
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 0.0,
+      "requests_needing_extra": 0,
+      "max_extra": 0
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 0.5409,
+      "requests_needing_extra": 366,
+      "max_extra": 2
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 0.8336,
+      "requests_needing_extra": 261,
+      "max_extra": 4
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 1.2649,
+      "requests_needing_extra": 572,
+      "max_extra": 4
+     }
+    }
+   },
+   "forgeries_k16_S1": {
+    "UNEXPECTED_pinned_decision_only": 0,
+    "UNEXPECTED_pinned_other_semantics": 0,
+    "decision_only_accepted": 2163,
+    "decision_only_accepted_with_duties_unauthenticated": 1230,
+    "honest_accepted": 2163,
+    "honest_n": 2163,
+    "one_dropped_n": 1230,
+    "one_dropped_rejected": 1230,
+    "other_semantics_claimed_n": 282,
+    "other_semantics_claimed_rejected": 282,
+    "pinned_decision_only_n": 2163,
+    "pinned_decision_only_rejected": 2163,
+    "pinned_honest_accepted": 2163,
+    "pinned_honest_n": 2163,
+    "pinned_other_semantics_n": 2163,
+    "pinned_other_semantics_rejected": 2163,
+    "spurious_added_n": 2163,
+    "spurious_added_rejected": 2163,
+    "stripped_n": 1230,
+    "stripped_rejected": 1230,
+    "witness_hidden_empty_claim_n": 261,
+    "witness_hidden_empty_claim_rejected": 261,
+    "witness_hidden_n": 261,
+    "witness_hidden_rejected": 261
+   },
+   "seconds": 5.0
+  },
+  "gpms": {
+   "exposure": {
+    "requests": 1000,
+    "permit_or_deny": 58,
+    "with_duty_first": 1,
+    "with_obligation_first": 0,
+    "advice_only_first": 1,
+    "with_duty_all": 1,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0,
+    "instances_first": 1,
+    "instances_fc": 1,
+    "instances_all": 1
+   },
+   "cost": {
+    "2": {
+     "permit_or_deny_requests": 58,
+     "mean_decision_pages": {
+      "S0": 22.379,
+      "S1": 18.966
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 0.1552,
+      "requests_needing_extra": 4,
+      "max_extra": 3
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 0.7759,
+      "requests_needing_extra": 12,
+      "max_extra": 9
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 0.1552,
+      "requests_needing_extra": 4,
+      "max_extra": 3
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 0.7759,
+      "requests_needing_extra": 12,
+      "max_extra": 9
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 0.1552,
+      "requests_needing_extra": 4,
+      "max_extra": 3
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 1.6207,
+      "requests_needing_extra": 18,
+      "max_extra": 12
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 0.1552,
+      "requests_needing_extra": 4,
+      "max_extra": 3
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 0.7759,
+      "requests_needing_extra": 12,
+      "max_extra": 9
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 0.1552,
+      "requests_needing_extra": 4,
+      "max_extra": 3
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 0.7759,
+      "requests_needing_extra": 12,
+      "max_extra": 9
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 0.1552,
+      "requests_needing_extra": 4,
+      "max_extra": 3
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 1.6034,
+      "requests_needing_extra": 18,
+      "max_extra": 12
+     }
+    },
+    "8": {
+     "permit_or_deny_requests": 58,
+     "mean_decision_pages": {
+      "S0": 12.5,
+      "S1": 11.259
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 0.0517,
+      "requests_needing_extra": 3,
+      "max_extra": 1
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 0.431,
+      "requests_needing_extra": 11,
+      "max_extra": 6
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 0.0517,
+      "requests_needing_extra": 3,
+      "max_extra": 1
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 0.431,
+      "requests_needing_extra": 11,
+      "max_extra": 6
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 0.0517,
+      "requests_needing_extra": 3,
+      "max_extra": 1
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 0.8966,
+      "requests_needing_extra": 18,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 0.0517,
+      "requests_needing_extra": 3,
+      "max_extra": 1
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 0.431,
+      "requests_needing_extra": 11,
+      "max_extra": 6
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 0.0517,
+      "requests_needing_extra": 3,
+      "max_extra": 1
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 0.431,
+      "requests_needing_extra": 11,
+      "max_extra": 6
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 0.0517,
+      "requests_needing_extra": 3,
+      "max_extra": 1
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 0.8793,
+      "requests_needing_extra": 18,
+      "max_extra": 6
+     }
+    },
+    "16": {
+     "permit_or_deny_requests": 58,
+     "mean_decision_pages": {
+      "S0": 10.948,
+      "S1": 9.672
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 0.069,
+      "requests_needing_extra": 4,
+      "max_extra": 1
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 0.2931,
+      "requests_needing_extra": 12,
+      "max_extra": 4
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 0.069,
+      "requests_needing_extra": 4,
+      "max_extra": 1
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 0.2931,
+      "requests_needing_extra": 12,
+      "max_extra": 4
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 0.069,
+      "requests_needing_extra": 4,
+      "max_extra": 1
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 0.6034,
+      "requests_needing_extra": 18,
+      "max_extra": 4
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 0.069,
+      "requests_needing_extra": 4,
+      "max_extra": 1
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 0.2931,
+      "requests_needing_extra": 12,
+      "max_extra": 4
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 0.069,
+      "requests_needing_extra": 4,
+      "max_extra": 1
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 0.2931,
+      "requests_needing_extra": 12,
+      "max_extra": 4
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 0.069,
+      "requests_needing_extra": 4,
+      "max_extra": 1
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 0.5862,
+      "requests_needing_extra": 18,
+      "max_extra": 4
+     }
+    }
+   },
+   "forgeries_k16_S1": {
+    "UNEXPECTED_pinned_decision_only": 0,
+    "UNEXPECTED_pinned_other_semantics": 0,
+    "decision_only_accepted": 174,
+    "decision_only_accepted_with_duties_unauthenticated": 3,
+    "honest_accepted": 174,
+    "honest_n": 174,
+    "one_dropped_n": 3,
+    "one_dropped_rejected": 3,
+    "pinned_decision_only_n": 174,
+    "pinned_decision_only_rejected": 174,
+    "pinned_honest_accepted": 174,
+    "pinned_honest_n": 174,
+    "pinned_other_semantics_n": 174,
+    "pinned_other_semantics_rejected": 174,
+    "spurious_added_n": 174,
+    "spurious_added_rejected": 174,
+    "stripped_n": 3,
+    "stripped_rejected": 3,
+    "witness_hidden_empty_claim_n": 12,
+    "witness_hidden_empty_claim_rejected": 12,
+    "witness_hidden_n": 12,
+    "witness_hidden_rejected": 12
+   },
+   "seconds": 1.6
+  },
+  "epsos": {
+   "exposure": {
+    "requests": 1000,
+    "permit_or_deny": 87,
+    "with_duty_first": 87,
+    "with_obligation_first": 87,
+    "advice_only_first": 0,
+    "with_duty_all": 87,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0,
+    "instances_first": 87,
+    "instances_fc": 87,
+    "instances_all": 87
+   },
+   "cost": {
+    "2": {
+     "permit_or_deny_requests": 87,
+     "mean_decision_pages": {
+      "S0": 5.839,
+      "S1": 5.839
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     }
+    },
+    "8": {
+     "permit_or_deny_requests": 87,
+     "mean_decision_pages": {
+      "S0": 5.839,
+      "S1": 5.839
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     }
+    },
+    "16": {
+     "permit_or_deny_requests": 87,
+     "mean_decision_pages": {
+      "S0": 5.839,
+      "S1": 5.839
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0,
+      "requests_needing_extra": 87,
+      "max_extra": 1
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 2.0,
+      "requests_needing_extra": 87,
+      "max_extra": 2
+     }
+    }
+   },
+   "forgeries_k16_S1": {
+    "UNEXPECTED_pinned_decision_only": 0,
+    "UNEXPECTED_pinned_other_semantics": 0,
+    "decision_only_accepted": 261,
+    "decision_only_accepted_with_duties_unauthenticated": 261,
+    "honest_accepted": 261,
+    "honest_n": 261,
+    "one_dropped_n": 261,
+    "one_dropped_rejected": 261,
+    "pinned_decision_only_n": 261,
+    "pinned_decision_only_rejected": 261,
+    "pinned_honest_accepted": 261,
+    "pinned_honest_n": 261,
+    "pinned_other_semantics_n": 261,
+    "pinned_other_semantics_rejected": 261,
+    "spurious_added_n": 261,
+    "spurious_added_rejected": 261,
+    "stripped_n": 261,
+    "stripped_rejected": 261,
+    "witness_hidden_empty_claim_n": 261,
+    "witness_hidden_empty_claim_rejected": 261,
+    "witness_hidden_n": 261,
+    "witness_hidden_rejected": 261
+   },
+   "seconds": 0.7
+  },
+  "alice-consent": {
+   "exposure": {
+    "requests": 1000,
+    "permit_or_deny": 355,
+    "with_duty_first": 355,
+    "with_obligation_first": 355,
+    "advice_only_first": 0,
+    "with_duty_all": 355,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0,
+    "instances_first": 365,
+    "instances_fc": 365,
+    "instances_all": 365
+   },
+   "cost": {
+    "2": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 10.33,
+      "S1": 9.372
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0169,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0169,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    },
+    "8": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 8.67,
+      "S1": 7.972
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0169,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0169,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    },
+    "16": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 8.67,
+      "S1": 7.972
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0169,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9718,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0282,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0169,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    }
+   },
+   "forgeries_k16_S1": {
+    "UNEXPECTED_pinned_decision_only": 0,
+    "UNEXPECTED_pinned_other_semantics": 0,
+    "decision_only_accepted": 1065,
+    "decision_only_accepted_with_duties_unauthenticated": 1065,
+    "honest_accepted": 1065,
+    "honest_n": 1065,
+    "one_dropped_n": 1065,
+    "one_dropped_rejected": 1065,
+    "pinned_decision_only_n": 1065,
+    "pinned_decision_only_rejected": 1065,
+    "pinned_honest_accepted": 1065,
+    "pinned_honest_n": 1065,
+    "pinned_other_semantics_n": 1065,
+    "pinned_other_semantics_rejected": 1065,
+    "spurious_added_n": 1065,
+    "spurious_added_rejected": 1065,
+    "stripped_n": 1065,
+    "stripped_rejected": 1065,
+    "witness_hidden_empty_claim_n": 1065,
+    "witness_hidden_empty_claim_rejected": 1065,
+    "witness_hidden_n": 1065,
+    "witness_hidden_rejected": 1065
+   },
+   "seconds": 3.7
+  },
+  "alice-eprescription": {
+   "exposure": {
+    "requests": 1000,
+    "permit_or_deny": 355,
+    "with_duty_first": 355,
+    "with_obligation_first": 355,
+    "advice_only_first": 0,
+    "with_duty_all": 355,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0,
+    "instances_first": 369,
+    "instances_fc": 369,
+    "instances_all": 369
+   },
+   "cost": {
+    "2": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 8.29,
+      "S1": 7.975
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    },
+    "8": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 7.701,
+      "S1": 7.386
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    },
+    "16": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 7.701,
+      "S1": 7.386
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    }
+   },
+   "forgeries_k16_S1": {
+    "UNEXPECTED_pinned_decision_only": 0,
+    "UNEXPECTED_pinned_other_semantics": 0,
+    "decision_only_accepted": 1065,
+    "decision_only_accepted_with_duties_unauthenticated": 1065,
+    "honest_accepted": 1065,
+    "honest_n": 1065,
+    "one_dropped_n": 1065,
+    "one_dropped_rejected": 1065,
+    "pinned_decision_only_n": 1065,
+    "pinned_decision_only_rejected": 1065,
+    "pinned_honest_accepted": 1065,
+    "pinned_honest_n": 1065,
+    "pinned_other_semantics_n": 1065,
+    "pinned_other_semantics_rejected": 1065,
+    "spurious_added_n": 1065,
+    "spurious_added_rejected": 1065,
+    "stripped_n": 1065,
+    "stripped_rejected": 1065,
+    "witness_hidden_empty_claim_n": 1065,
+    "witness_hidden_empty_claim_rejected": 1065,
+    "witness_hidden_n": 1065,
+    "witness_hidden_rejected": 1065
+   },
+   "seconds": 3.1
+  },
+  "alice-edispensation": {
+   "exposure": {
+    "requests": 1000,
+    "permit_or_deny": 355,
+    "with_duty_first": 355,
+    "with_obligation_first": 355,
+    "advice_only_first": 0,
+    "with_duty_all": 355,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0,
+    "instances_first": 369,
+    "instances_fc": 369,
+    "instances_all": 369
+   },
+   "cost": {
+    "2": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 8.29,
+      "S1": 7.975
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    },
+    "8": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 7.701,
+      "S1": 7.386
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    },
+    "16": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 7.701,
+      "S1": 7.386
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    }
+   },
+   "forgeries_k16_S1": {
+    "UNEXPECTED_pinned_decision_only": 0,
+    "UNEXPECTED_pinned_other_semantics": 0,
+    "decision_only_accepted": 1065,
+    "decision_only_accepted_with_duties_unauthenticated": 1065,
+    "honest_accepted": 1065,
+    "honest_n": 1065,
+    "one_dropped_n": 1065,
+    "one_dropped_rejected": 1065,
+    "pinned_decision_only_n": 1065,
+    "pinned_decision_only_rejected": 1065,
+    "pinned_honest_accepted": 1065,
+    "pinned_honest_n": 1065,
+    "pinned_other_semantics_n": 1065,
+    "pinned_other_semantics_rejected": 1065,
+    "spurious_added_n": 1065,
+    "spurious_added_rejected": 1065,
+    "stripped_n": 1065,
+    "stripped_rejected": 1065,
+    "witness_hidden_empty_claim_n": 1065,
+    "witness_hidden_empty_claim_rejected": 1065,
+    "witness_hidden_n": 1065,
+    "witness_hidden_rejected": 1065
+   },
+   "seconds": 3.1
+  },
+  "patient-consent": {
+   "exposure": {
+    "requests": 1000,
+    "permit_or_deny": 355,
+    "with_duty_first": 355,
+    "with_obligation_first": 355,
+    "advice_only_first": 0,
+    "with_duty_all": 355,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0,
+    "instances_first": 355,
+    "instances_fc": 355,
+    "instances_all": 355
+   },
+   "cost": {
+    "2": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 8.29,
+      "S1": 7.975
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    },
+    "8": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 7.701,
+      "S1": 7.386
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    },
+    "16": {
+     "permit_or_deny_requests": 355,
+     "mean_decision_pages": {
+      "S0": 7.701,
+      "S1": 7.386
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.9606,
+      "requests_needing_extra": 355,
+      "max_extra": 3
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0394,
+      "requests_needing_extra": 355,
+      "max_extra": 2
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 3.0451,
+      "requests_needing_extra": 355,
+      "max_extra": 6
+     }
+    }
+   },
+   "forgeries_k16_S1": {
+    "UNEXPECTED_pinned_decision_only": 0,
+    "UNEXPECTED_pinned_other_semantics": 0,
+    "decision_only_accepted": 1065,
+    "decision_only_accepted_with_duties_unauthenticated": 1065,
+    "honest_accepted": 1065,
+    "honest_n": 1065,
+    "one_dropped_n": 1065,
+    "one_dropped_rejected": 1065,
+    "pinned_decision_only_n": 1065,
+    "pinned_decision_only_rejected": 1065,
+    "pinned_honest_accepted": 1065,
+    "pinned_honest_n": 1065,
+    "pinned_other_semantics_n": 1065,
+    "pinned_other_semantics_rejected": 1065,
+    "spurious_added_n": 1065,
+    "spurious_added_rejected": 1065,
+    "stripped_n": 1065,
+    "stripped_rejected": 1065,
+    "witness_hidden_empty_claim_n": 1065,
+    "witness_hidden_empty_claim_rejected": 1065,
+    "witness_hidden_n": 1065,
+    "witness_hidden_rejected": 1065
+   },
+   "seconds": 3.1
+  },
+  "synthetic-pool": {
+   "exposure": {
+    "requests": 2400,
+    "permit_or_deny": 716,
+    "with_duty_first": 340,
+    "with_obligation_first": 298,
+    "advice_only_first": 42,
+    "with_duty_all": 343,
+    "first_differs_from_all": 12,
+    "first_differs_from_fc": 4,
+    "instances_first": 503,
+    "instances_fc": 507,
+    "instances_all": 517
+   },
+   "cost": {
+    "2": {
+     "permit_or_deny_requests": 716,
+     "mean_decision_pages": {
+      "S0": 5.193,
+      "S1": 4.641
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.2626,
+      "requests_needing_extra": 295,
+      "max_extra": 16
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 2.1215,
+      "requests_needing_extra": 460,
+      "max_extra": 17
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.1927,
+      "requests_needing_extra": 295,
+      "max_extra": 16
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.3575,
+      "requests_needing_extra": 487,
+      "max_extra": 19
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.2723,
+      "requests_needing_extra": 305,
+      "max_extra": 16
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 2.3128,
+      "requests_needing_extra": 469,
+      "max_extra": 17
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 1.162,
+      "requests_needing_extra": 301,
+      "max_extra": 16
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 1.9679,
+      "requests_needing_extra": 469,
+      "max_extra": 17
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 1.1061,
+      "requests_needing_extra": 301,
+      "max_extra": 16
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.3128,
+      "requests_needing_extra": 497,
+      "max_extra": 19
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.1858,
+      "requests_needing_extra": 312,
+      "max_extra": 16
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 2.162,
+      "requests_needing_extra": 479,
+      "max_extra": 17
+     }
+    },
+    "8": {
+     "permit_or_deny_requests": 716,
+     "mean_decision_pages": {
+      "S0": 4.527,
+      "S1": 3.989
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0726,
+      "requests_needing_extra": 276,
+      "max_extra": 13
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 1.8869,
+      "requests_needing_extra": 460,
+      "max_extra": 14
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0209,
+      "requests_needing_extra": 268,
+      "max_extra": 13
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.1173,
+      "requests_needing_extra": 487,
+      "max_extra": 16
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.088,
+      "requests_needing_extra": 288,
+      "max_extra": 13
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 2.0573,
+      "requests_needing_extra": 469,
+      "max_extra": 14
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 0.9749,
+      "requests_needing_extra": 282,
+      "max_extra": 13
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 1.7374,
+      "requests_needing_extra": 469,
+      "max_extra": 14
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 0.9372,
+      "requests_needing_extra": 274,
+      "max_extra": 13
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.0768,
+      "requests_needing_extra": 497,
+      "max_extra": 16
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0042,
+      "requests_needing_extra": 295,
+      "max_extra": 13
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 1.9106,
+      "requests_needing_extra": 479,
+      "max_extra": 14
+     }
+    },
+    "16": {
+     "permit_or_deny_requests": 716,
+     "mean_decision_pages": {
+      "S0": 4.527,
+      "S1": 3.989
+     },
+     "S0_first_bits": {
+      "mean_extra_pages": 1.0726,
+      "requests_needing_extra": 276,
+      "max_extra": 13
+     },
+     "S0_first_nobits": {
+      "mean_extra_pages": 1.8869,
+      "requests_needing_extra": 460,
+      "max_extra": 14
+     },
+     "S0_fc_bits": {
+      "mean_extra_pages": 1.0209,
+      "requests_needing_extra": 268,
+      "max_extra": 13
+     },
+     "S0_fc_nobits": {
+      "mean_extra_pages": 2.1173,
+      "requests_needing_extra": 487,
+      "max_extra": 16
+     },
+     "S0_all_bits": {
+      "mean_extra_pages": 1.088,
+      "requests_needing_extra": 288,
+      "max_extra": 13
+     },
+     "S0_all_nobits": {
+      "mean_extra_pages": 2.0573,
+      "requests_needing_extra": 469,
+      "max_extra": 14
+     },
+     "S1_first_bits": {
+      "mean_extra_pages": 0.9749,
+      "requests_needing_extra": 282,
+      "max_extra": 13
+     },
+     "S1_first_nobits": {
+      "mean_extra_pages": 1.7374,
+      "requests_needing_extra": 469,
+      "max_extra": 14
+     },
+     "S1_fc_bits": {
+      "mean_extra_pages": 0.9372,
+      "requests_needing_extra": 274,
+      "max_extra": 13
+     },
+     "S1_fc_nobits": {
+      "mean_extra_pages": 2.0768,
+      "requests_needing_extra": 497,
+      "max_extra": 16
+     },
+     "S1_all_bits": {
+      "mean_extra_pages": 1.0042,
+      "requests_needing_extra": 295,
+      "max_extra": 13
+     },
+     "S1_all_nobits": {
+      "mean_extra_pages": 1.9106,
+      "requests_needing_extra": 479,
+      "max_extra": 14
+     }
+    }
+   },
+   "forgeries_k16_S1": {
+    "UNEXPECTED_pinned_decision_only": 0,
+    "UNEXPECTED_pinned_other_semantics": 0,
+    "decision_only_accepted": 2148,
+    "decision_only_accepted_with_duties_unauthenticated": 1023,
+    "honest_accepted": 2148,
+    "honest_n": 2148,
+    "one_dropped_n": 1023,
+    "one_dropped_rejected": 1023,
+    "other_semantics_claimed_n": 36,
+    "other_semantics_claimed_rejected": 36,
+    "pinned_decision_only_n": 2148,
+    "pinned_decision_only_rejected": 2148,
+    "pinned_honest_accepted": 2148,
+    "pinned_honest_n": 2148,
+    "pinned_other_semantics_n": 2148,
+    "pinned_other_semantics_rejected": 2148,
+    "spurious_added_n": 2148,
+    "spurious_added_rejected": 2148,
+    "stripped_n": 1023,
+    "stripped_rejected": 1023,
+    "witness_hidden_empty_claim_n": 851,
+    "witness_hidden_empty_claim_rejected": 851,
+    "witness_hidden_n": 851,
+    "witness_hidden_rejected": 851
+   },
+   "seconds": 10.3
+  }
+ },
+ "summary": {
+  "forgeries": {
+   "UNEXPECTED_pinned_decision_only": 0,
+   "UNEXPECTED_pinned_other_semantics": 0,
+   "decision_only_accepted": 9006,
+   "decision_only_accepted_with_duties_unauthenticated": 6777,
+   "honest_accepted": 9006,
+   "honest_n": 9006,
+   "one_dropped_n": 6777,
+   "one_dropped_rejected": 6777,
+   "other_semantics_claimed_n": 318,
+   "other_semantics_claimed_rejected": 318,
+   "pinned_decision_only_n": 9006,
+   "pinned_decision_only_rejected": 9006,
+   "pinned_honest_accepted": 9006,
+   "pinned_honest_n": 9006,
+   "pinned_other_semantics_n": 9006,
+   "pinned_other_semantics_rejected": 9006,
+   "spurious_added_n": 9006,
+   "spurious_added_rejected": 9006,
+   "stripped_n": 6777,
+   "stripped_rejected": 6777,
+   "witness_hidden_empty_claim_n": 5645,
+   "witness_hidden_empty_claim_rejected": 5645,
+   "witness_hidden_n": 5645,
+   "witness_hidden_rejected": 5645
+  },
+  "invalid_claims": 52180,
+  "invalid_rejected": 52180,
+  "honest_accepted": [
+   18012,
+   18012
+  ],
+  "unexpected": 0,
+  "seconds": 30.5
+ }
+}

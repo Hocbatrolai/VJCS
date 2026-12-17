@@ -1,0 +1,49 @@
+\section{The Complexity of Stopping and of Small Certificates}\label{sec:complexity}
+
+An instance contains the pages of the index, the manifest and a request; sizes are in bits. EXACT-STOP asks, for a cut $C$ and a value $d$, whether $\EC=\{d\}$. MIN-CERT asks, for $d=\sem{\mathrm{root}}(r)$ and a bound $K$, whether some cut with at most $K$ pages (opened index pages and read support pages) has $\VC=\{d\}$; the index is fixed by the policy and the fan-out, so the prover does not choose the layout. SEMANTIC-MIN-CERT asks the same with $\EC=\{d\}$.
+
+\begin{lemma}[Small worlds]\label{lem:small}
+On an index built in mode (i) or (ii), if a cut has a world of value $v$, it has a world of value $v$ in which the bag of every unread key $k$ has at most $2n_k+2$ elements, $n_k$ being the number of occurrences of $k$, and every element is a constant of the cut or one of polynomially many values of polynomial bit size.
+\end{lemma}
+
+\begin{proof}
+\emph{Size.} In the bag of each key keep a witness of every true existential atom, a matching pair for every true two-key atom, an element of $S$ for every constraint $(k,S)$ that is not violated, and two further elements if the bag had at least two (one if it had exactly one), so that every one-and-only test keeps its status. A false atom stays false on a sub-bag, a violated constraint stays violated on a non-empty sub-bag, and emptiness is preserved. A two-key atom whose two keys are both $k$ needs two elements of the same bag, hence the factor 2. \emph{Values.} Every compiled test compares values with each other or with constants through equality and the order of one data type, so the value of a world depends only on the order type of its finitely many values relative to the constants of the cut. Keep each value that equals a constant, and replace the $j$th value inside a gap between consecutive constants (or beyond the extreme ones) by the $j$th value of its data type in that gap, counted from the lower end; the original world shows that the gap holds enough values. The new values preserve every equality and order relation, hence every test, and each has bit size polynomial in the cut.
+\end{proof}
+
+\begin{theorem}[Complexity of stopping and of certificates]\label{thm:complexity}
+(a) EXACT-STOP is coNP-complete. It is coNP-hard already for one first-applicable policy with two rules, and for condition-free trees of depth three in which every clause is non-empty and every key occurs at most three times.
+(b) MIN-CERT is NP-complete for every fixed fan-out $k\ge 2$, already for one deny-overrides policy, and it has no polynomial-time approximation scheme unless $\mathrm{P}=\mathrm{NP}$.
+(b$^*$) SEMANTIC-MIN-CERT is $\Sigma_2^P$-complete, already for one first-applicable policy with two rules.
+(c) For a fixed set $Q$ of read keys, a smallest set $O$ of index pages with $V(O,Q)=\{d\}$ is found in time linear in the number of pages; hence MIN-CERT is solvable in time $2^f\cdot\mathrm{poly}$, $f$ being the number of support keys outside $\xi$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(a) $\EC$ is never empty, so $\EC\neq\{d\}$ exactly when some world has another value, and by Lemma~\ref{lem:small} such a world is a polynomial witness. For hardness, read $x_i$ as the atom $t\in\mathit{bag}(k_i)$ and take $\mathrm{FA}[\textit{Permit if }\varphi;\ \textit{Deny}]$ with all three pages open and no key read: $\EC=\{\Dn\}$ if and only if the CNF formula $\varphi$ is unsatisfiable. In the tree form a literal is a first-applicable policy of two rules, a clause the permit-overrides set of its literals and $\varphi$ the deny-overrides set of its clauses. An empty clause would be an empty permit-overrides set, of value $\NA$, which deny-overrides skips, so a formula with one is first replaced by $x_1\wedge\neg x_1$. Satisfiability stays NP-complete with at most three occurrences per variable,\cite{tovey84} and the occurrences of $k_i$ are those of $x_i$.
+
+(b) Membership is immediate. For hardness, give each vertex of a graph a key and take $\mathrm{DO}[\rho_1,\dots,\rho_m,\pi]$, where $\rho_j$ denies when $c$ lies in the bags of both ends of the edge $e_j$ and $\pi$ permits, on a request whose bags avoid $c$. Then $\VC=\{\Pm\}$ exactly when every $\rho_j$ is open and the read keys cover the graph, so the optimum is a layout constant $N(m,k)\le 2m+1$ plus the vertex cover number $\tau$, and $\tau\ge m/3$ on cubic graphs. A certificate within a factor $1+\varepsilon$ of the optimum then reads at most $(1+7\varepsilon)\tau+\varepsilon$ keys, and vertex cover on cubic graphs is APX-hard.\cite{alimonti00}
+
+(b$^*$) Membership follows from Lemma~\ref{lem:small}: guess a cut, then check with a coNP oracle that every world has value $d$. Hardness reduces from $\exists x\,\forall y\,\psi$ with $\psi$ in 3-DNF:\cite{stockmeyer76,wrathall76} keys $p_i,n_i$ encode $x_i$ and $\neg x_i$, keys $q_j$ encode $y_j$, and a guard on $c\in\mathit{bag}(p_i)\wedge c\in\mathit{bag}(n_i)$ forces a cut of $n+2$ pages to read one key of every pair. That choice is an assignment of $x$, and the cut is exactly decided if and only if $\psi$ holds for every $y$ (ESM, Section~S1).
+
+(c) Each slot offers a set of pairs (header set, opened pages) below it; a sealed slot offers its header set at no cost. A page combines the offers of its slots from left to right by element-wise products and adds one page. An offer is dropped when another has a subset of its set at no larger cost, which is safe because every later step is monotone in the set. A state space has at most eight states, so at most $2^8$ sets survive per slot and the work per page is linear in its slots. The optimum is the cheapest offer $\{d\}$ at the root.
+\end{proof}
+
+\begin{table}[t]
+\tbl{The complexity map of Theorem~\ref{thm:complexity}. The last column names what the Lean development proves; the hardness of the source problems is cited, not mechanized.\label{tab:complexity}}
+{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}L{2.5cm}L{2.6cm}L{2.6cm}L{4.2cm}@{}}\toprule
+Problem & Class & Hard already for & Proved in Lean\\\colrule
+EXACT-STOP & coNP-complete & FA with two rules & both reductions, both directions\\
+MIN-CERT & NP-complete, no PTAS & one DO policy & reduction (flat layout), the APX step\\
+SEMANTIC-MIN-CERT & $\Sigma_2^P$-complete & FA with two rules & reduction, both directions\\
+fixed key set $Q$ & linear time & none & optimality of the tree program\\\botrule
+\end{tabular*}}
+\end{table}
+
+\begin{proposition}[A lower bound in two parts]\label{prop:lb}
+Let $\mathrm{lb}_{\mathrm{idx}}$ be the optimum of Theorem~\ref{thm:complexity}(c) with every key read, and $\mathrm{lb}_{\mathrm{sup}}$ the size of a smallest key set whose bags fix the decision over all completions of the other keys. Every certificate $(O,Q)$ has $|O|\ge\mathrm{lb}_{\mathrm{idx}}$ and $|Q|\ge\mathrm{lb}_{\mathrm{sup}}$.
+\end{proposition}
+
+\begin{proof}
+$V(O,\textit{all keys})\subseteq V(O,Q)=\{d\}$ by Proposition~\ref{prop:mono}, which gives the first bound. $E(O,Q)\subseteq V(O,Q)=\{d\}$ by Theorem~\ref{thm:sound}, so the decision is the same on every completion of the keys outside $Q$, which gives the second.
+\end{proof}
+
+Checking a certificate is linear, stopping as early as possible is coNP-hard, and choosing the smallest such evidence is one level higher. The abstract test gives up exact stopping, which costs nothing on bag-free cuts (Theorem~\ref{thm:exact}), and in exchange the optimization falls to NP and becomes linear once the key set is fixed. Our provers are therefore greedy: S1 reads a key that a sealed header constrains before opening the slot, S1D opens the root page first, a manifest bit (S1H) chooses between them per store, and the offline prover CERT$^*$ keeps the smaller greedy deletion of the two (Proposition~\ref{prop:mono}).

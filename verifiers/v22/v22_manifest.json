@@ -1,0 +1,33 @@
+{
+ "generated_by": "src/u7_make_v22.py",
+ "base": "WIRE v2.1, 05_u5_lean_core/v21_verifiers",
+ "files": {
+  "StandaloneVerifier.java": {
+   "source": "05_u5_lean_core/v21_verifiers/StandaloneVerifier.java",
+   "source_sha256": "e73b77a29562d4321f470cd593bbef0494a296abba9215a834992b50aa9bb259",
+   "sha256": "5e8f12460b851c5b5a180d376b65c1d01ed81f51a2818d2f08ce211681626fb2",
+   "lines": 1941,
+   "source_lines": 1917,
+   "lines_added": 25,
+   "lines_removed": 1
+  },
+  "verifier.rs": {
+   "source": "05_u5_lean_core/v21_verifiers/verifier.rs",
+   "source_sha256": "69bead8bc5735ab4f0e04ad477b3f31deeee7fcc602cfce8feacb268ee71fd9c",
+   "sha256": "d46f8d5b1583c5611c5fabe65af7b0bc51b9e2fa1c032500bce7e125d93c28c2",
+   "lines": 2998,
+   "source_lines": 2961,
+   "lines_added": 40,
+   "lines_removed": 3
+  },
+  "u3_ref_v22.py": {
+   "source": "05_u5_lean_core/v21_verifiers/u3_ref_v21.py",
+   "source_sha256": "26fd4adb4bd682ab8e361e91856cfaa392375e2de90f059172d713b579ce92db",
+   "sha256": "b987dc7a0a20c6fd115c65669fef4aa9167b5dfbf53c9ca337d066a023af85aa",
+   "lines": 560,
+   "source_lines": 505,
+   "lines_added": 56,
+   "lines_removed": 1
+  }
+ }
+}

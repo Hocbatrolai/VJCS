@@ -1,0 +1,192 @@
+{
+ "audit": "a4",
+ "target": "u6",
+ "checks": 32,
+ "passed": 31,
+ "findings": [
+  {
+   "key": "R-main-series",
+   "audit": "a4",
+   "severity": "minor",
+   "where": "main",
+   "title": "main: no LNCS entry names the series without its volume (the style then prints \"Lecture Notes in Computer Science, (Springer, ...)\")",
+   "detail": "['demoura21', 'chalkias20']",
+   "evidence": "ws-vjcs.bst format of series without volume",
+   "fix": "give the volume or drop the series and give the DOI"
+  }
+ ],
+ "check_list": [
+  {
+   "key": "R-main-count",
+   "ok": true,
+   "title": "main: 50 references in the bibliography and in the list"
+  },
+  {
+   "key": "R-main-cited",
+   "ok": true,
+   "title": "main: every reference is cited and every citation resolves"
+  },
+  {
+   "key": "R-main-order",
+   "ok": true,
+   "title": "main: references are numbered in the order of first citation (ws-vjcs.bst)"
+  },
+  {
+   "key": "R-main-dups",
+   "ok": true,
+   "title": "main: no duplicate reference"
+  },
+  {
+   "key": "R-main-fields",
+   "ok": true,
+   "title": "main: every entry has the fields its type needs"
+  },
+  {
+   "key": "R-main-series",
+   "ok": false,
+   "title": "main: no LNCS entry names the series without its volume (the style then prints \"Lecture Notes in Computer Science, (Springer, ...)\")"
+  },
+  {
+   "key": "R-esm-count",
+   "ok": true,
+   "title": "esm: 4 references in the bibliography and in the list"
+  },
+  {
+   "key": "R-esm-cited",
+   "ok": true,
+   "title": "esm: every reference is cited and every citation resolves"
+  },
+  {
+   "key": "R-esm-order",
+   "ok": true,
+   "title": "esm: references are numbered in the order of first citation (ws-vjcs.bst)"
+  },
+  {
+   "key": "R-esm-dups",
+   "ok": true,
+   "title": "esm: no duplicate reference"
+  },
+  {
+   "key": "R-esm-fields",
+   "ok": true,
+   "title": "esm: every entry has the fields its type needs"
+  },
+  {
+   "key": "R-esm-series",
+   "ok": true,
+   "title": "esm: no LNCS entry names the series without its volume (the style then prints \"Lecture Notes in Computer Science, (Springer, ...)\")"
+  },
+  {
+   "key": "R-context-review",
+   "ok": true,
+   "title": "every citation was read in context next to its entry, and fits"
+  },
+  {
+   "key": "V-pages",
+   "ok": true,
+   "title": "the manuscript has 33 or 34 pages (VJCS limit 35)"
+  },
+  {
+   "key": "V-abstract-words",
+   "ok": true,
+   "title": "the abstract has fewer than 150 words"
+  },
+  {
+   "key": "V-abstract-clean",
+   "ok": true,
+   "title": "the abstract has no citation and no displayed formula"
+  },
+  {
+   "key": "V-keywords",
+   "ok": true,
+   "title": "six keywords separated by semicolons and ending with a period"
+  },
+  {
+   "key": "V-running-head",
+   "ok": true,
+   "title": "running head of at most eight words"
+  },
+  {
+   "key": "V-ai-declaration-room",
+   "ok": true,
+   "title": "a \"Declaration of AI Use\" section, which World Scientific asks of journal articles whose authors used AI tools beyond copy-editing (normally just before the Acknowledgements or References), fits in the 34 pages"
+  },
+  {
+   "key": "V-ack-before-refs",
+   "ok": true,
+   "title": "Acknowledgments precede the references"
+  },
+  {
+   "key": "V-main-overfull",
+   "ok": true,
+   "title": "main: no Overfull \\hbox"
+  },
+  {
+   "key": "V-main-underfull",
+   "ok": true,
+   "title": "main: no Underfull \\vbox (a stretched page)"
+  },
+  {
+   "key": "main_underfull_hbox_10000",
+   "ok": true,
+   "title": "info",
+   "value": 0
+  },
+  {
+   "key": "V-esm-overfull",
+   "ok": true,
+   "title": "esm: no Overfull \\hbox"
+  },
+  {
+   "key": "V-esm-underfull",
+   "ok": true,
+   "title": "esm: no Underfull \\vbox (a stretched page)"
+  },
+  {
+   "key": "esm_underfull_hbox_10000",
+   "ok": true,
+   "title": "info",
+   "value": 0
+  },
+  {
+   "key": "V-small-integers",
+   "ok": true,
+   "title": "integers up to ten before a counted noun are written in words (journal rule)"
+  },
+  {
+   "key": "V-figure-dpi",
+   "ok": true,
+   "title": "every figure PNG has at least 600 dpi"
+  },
+  {
+   "key": "V-pdf-meta",
+   "ok": true,
+   "title": "the PDF metadata names Duc-Hieu Nguyen and no software assistant"
+  },
+  {
+   "key": "V-no-tool-names",
+   "ok": true,
+   "title": "no name of a software assistant or skill in any delivered file"
+  },
+  {
+   "key": "V-docx-meta-VJCS_Paper1_Q1_Manuscript",
+   "ok": true,
+   "title": "VJCS_Paper1_Q1_Manuscript.docx: creator and last editor Duc-Hieu Nguyen"
+  },
+  {
+   "key": "V-docx-meta-VJCS_Cover_Letter",
+   "ok": true,
+   "title": "VJCS_Cover_Letter.docx: creator and last editor Duc-Hieu Nguyen"
+  }
+ ],
+ "pages": 34,
+ "abstract_words": 145,
+ "keywords": [
+  "Access control",
+  "XACML",
+  "authorization certificates",
+  "bitemporal policy stores",
+  "computational complexity",
+  "mechanized proofs"
+ ]
+}

@@ -1,0 +1,460 @@
+{
+ "summary": {
+  "all_pass": true,
+  "tests": 13,
+  "passed": 13,
+  "checks": 1245023,
+  "quick": false,
+  "seconds": 143.9
+ },
+ "tests": [
+  {
+   "id": "T01",
+   "title": "ten folds = Appendix C; monoid laws; Tables 4 and 7",
+   "status": "PASS",
+   "checks": 17513,
+   "failed": 0,
+   "seconds": 0.0,
+   "counts": {
+    "six-valued fold = Appendix C": 7775,
+    "legacy fold = Appendix C (decision)": 6220,
+    "only-one-applicable fold = C.9": 1464,
+    "unit law": 55,
+    "associativity": 1933,
+    "absorbing state": 14,
+    "gamma(NA) is the unit (F2)": 9,
+    "NA-strict families: all but DUP, PUD": 1,
+    "Table 4": 24,
+    "Tables 6-7": 18
+   },
+   "notes": {},
+   "failures": []
+  },
+  {
+   "id": "T02",
+   "title": "Lemma 2, Lemma 5 and the trap",
+   "status": "PASS",
+   "checks": 888602,
+   "failed": 0,
+   "seconds": 18.8,
+   "counts": {
+    "trap: the standard denies": 1,
+    "trap: checker on the claim NotApplicable, headers naive": 1,
+    "trap: prover decision under naive": 1,
+    "trap: checker on the claim NotApplicable, headers i": 1,
+    "trap: prover decision under i": 1,
+    "trap: checker on the claim NotApplicable, headers ii": 1,
+    "trap: prover decision under ii": 1,
+    "trap: repair (ii) decides Deny from the manifest alone": 1,
+    "Lemma 3(a): static mask holds the contribution": 587342,
+    "Lemma 2: own constraint violated -> unit": 297118,
+    "Lemma 5(1): lifted constraint violated -> every child contributes the unit": 1909,
+    "Lemma 5(5): contribution lies in the lifted mask": 1909,
+    "lifted violations at a DUP or PUD vertex": 291,
+    "trap: same vertex switched as U0": 5,
+    "trap: naive wrong count = U0 (DUP)": 5,
+    "trap: repairs (i) and (ii) make no wrong decision": 10,
+    "trap: naive wrong count = U0 (PUD)": 5
+   },
+   "notes": {
+    "trap kmarket-hier": {
+     "DUP": {
+      "naive": 112,
+      "i": 0,
+      "ii": 0
+     },
+     "PUD": {
+      "naive": 112,
+      "i": 0,
+      "ii": 0
+     },
+     "requests": 1000
+    },
+    "trap hl7": {
+     "DUP": {
+      "naive": 5,
+      "i": 0,
+      "ii": 0
+     },
+     "PUD": {
+      "naive": 0,
+      "i": 0,
+      "ii": 0
+     },
+     "requests": 1000
+    },
+    "trap itrust3": {
+     "DUP": {
+      "naive": 28,
+      "i": 0,
+      "ii": 0
+     },
+     "PUD": {
+      "naive": 21,
+      "i": 0,
+      "ii": 0
+     },
+     "requests": 300
+    },
+    "trap gpms": {
+     "DUP": {
+      "naive": 12,
+      "i": 0,
+      "ii": 0
+     },
+     "PUD": {
+      "naive": 8,
+      "i": 0,
+      "ii": 0
+     },
+     "requests": 300
+    },
+    "trap continue-a": {
+     "DUP": {
+      "naive": 17,
+      "i": 0,
+      "ii": 0
+     },
+     "PUD": {
+      "naive": 17,
+      "i": 0,
+      "ii": 0
+     },
+     "requests": 300
+    }
+   },
+   "failures": []
+  },
+  {
+   "id": "T03",
+   "title": "Lemma 3: header invariants",
+   "status": "PASS",
+   "checks": 50288,
+   "failed": 0,
+   "seconds": 1.4,
+   "counts": {
+    "slots": 28038,
+    "lifted mask is inside the mask": 672,
+    "lifted mask is not empty": 672,
+    "own constraints -> the unit is in the mask": 20906
+   },
+   "notes": {},
+   "failures": []
+  },
+  {
+   "id": "T04",
+   "title": "Proposition 6: collapse",
+   "status": "PASS",
+   "checks": 20258,
+   "failed": 0,
+   "seconds": 0.1,
+   "counts": {
+    "DUP = kappa_P after PO": 9331,
+    "PUD = kappa_D after DO": 9331,
+    "IAM / Cedar = DUP over DO": 1093,
+    "counterexample: PO vertex certified without its target key": 1,
+    "counterexample: DUP vertex is not": 1,
+    "conference3-pud: the static root mask is one decision": 1,
+    "conference3-pud: certified from the manifest with zero pages": 500
+   },
+   "notes": {
+    "conference3-pud root mask": [
+     "D"
+    ]
+   },
+   "failures": []
+  },
+  {
+   "id": "T05",
+   "title": "Theorem 1 and Proposition 8 on random cuts",
+   "status": "PASS",
+   "checks": 73996,
+   "failed": 0,
+   "seconds": 27.9,
+   "counts": {
+    "random cuts, naive headers": 5760,
+    "naive headers: standard value outside V(C)": 75,
+    "Theorem 1: the standard value lies in V(C)": 23040,
+    "Proposition 8: V shrinks when the cut grows": 23040,
+    "provers return the standard decision": 15360,
+    "Theorem 1: standard value in E(C), E(C) within V(C)": 5760,
+    "Proposition 8: greedy deletion is inclusion-minimal": 960,
+    "naive headers were exercised": 1
+   },
+   "notes": {},
+   "failures": []
+  },
+  {
+   "id": "T06",
+   "title": "Theorem 4: bag-free exactness",
+   "status": "PASS",
+   "checks": 28340,
+   "failed": 0,
+   "seconds": 0.1,
+   "counts": {
+    "cuts with E(C) enumerated": 5760,
+    "key-read-once cuts": 3419,
+    "bag-free cuts": 3953,
+    "cuts with E(C) = V(C)": 5488,
+    "key-read-once implies bag-free": 5760,
+    "Theorem 4: bag-free cut has E(C) = V(C)": 3953,
+    "bag-free covers more cuts than key-read-once": 1,
+    "tautology: exactly decided with two pages and no key": 2,
+    "tautology: the abstract optimum needs every key": 2,
+    "tautology: the cut is not bag-free": 2
+   },
+   "notes": {},
+   "failures": []
+  },
+  {
+   "id": "T07",
+   "title": "Theorem 3: reductions against brute force; the tree programme",
+   "status": "PASS",
+   "checks": 1191,
+   "failed": 0,
+   "seconds": 8.1,
+   "counts": {
+    "(a) E(C) = {Deny} iff the CNF is unsatisfiable": 120,
+    "(a) E(C) within V(C)": 120,
+    "(a) unsatisfiable instances that the abstract test leaves undecided": 42,
+    "(b) optimum = index pages + vertex cover number (k = 2)": 40,
+    "(b) optimum = index pages + vertex cover number (k = 16)": 40,
+    "(b) tests in the Target, flat layout: optimum = 1 + vertex cover number": 40,
+    "(b*) the gadget request is permitted": 44,
+    "(b*) a semantic certificate within n + 2 pages iff the formula is true": 44,
+    "(b*) no semantic certificate below n + 2 pages": 23,
+    "(c) tree programme = brute force over page sets": 678
+   },
+   "notes": {
+    "qsat instances": {
+     "true": 23,
+     "false": 21
+    }
+   },
+   "failures": []
+  },
+  {
+   "id": "T08",
+   "title": "Proposition 9: lower bound",
+   "status": "PASS",
+   "checks": 232,
+   "failed": 0,
+   "seconds": 0.3,
+   "counts": {
+    "both parts of the bound hold on the optimal cut": 180,
+    "E2: LB <= OPT <= CERT* <= min(S1, S1D) in every configuration": 52
+   },
+   "notes": {},
+   "failures": []
+  },
+  {
+   "id": "T09",
+   "title": "Theorem 7: obligation-complete certificates",
+   "status": "PASS",
+   "checks": 159386,
+   "failed": 0,
+   "seconds": 0.0,
+   "counts": {
+    "provers return the reference obligations": 92160,
+    "honest certificate accepted (plain and pinned manifest)": 11520,
+    "forgery rejected: spurious obligation": 11520,
+    "forgery rejected: decision-only against a pinned manifest": 11520,
+    "forgery rejected: other semantics against a pinned manifest": 11520,
+    "Theorem 7: fixed obligations = reference on the request": 1419,
+    "Theorem 7: fixed obligations hold on every completion": 11267,
+    "deciding cuts on which the obligations are not yet fixed": 2295,
+    "forgery rejected: obligations stripped": 1152,
+    "forgery rejected: one obligation dropped": 1152,
+    "forgery rejected: witness page withheld": 1802,
+    "forgery rejected: witness page withheld, empty claim": 1802,
+    "forgery rejected: set of another semantics": 256,
+    "completions were enumerated": 1
+   },
+   "notes": {
+    "forgeries": {
+     "attempted": 40724,
+     "accepted": 0
+    }
+   },
+   "failures": []
+  },
+  {
+   "id": "T10",
+   "title": "engine profiles (sealed Milestone 1 function; live engines on fixed cases)",
+   "status": "PASS",
+   "checks": 2456,
+   "failed": 0,
+   "seconds": 81.2,
+   "counts": {
+    "Balana port (M1 mirror) = sealed exact_balana": 1104,
+    "requests on which the D8 correction changes the extended type": 0,
+    "the D8 correction never changes the decision class": 1104,
+    "balana: decision = profile": 69,
+    "balana: obligations = profile": 61,
+    "authzforce: decision = profile": 69,
+    "authzforce: obligations = profile": 37,
+    "observation on authzforce: fc_po_second_carries": 1,
+    "observation on balana: fc_po_second_carries": 1,
+    "observation on authzforce: fc_fa_second_carries": 1,
+    "observation on authzforce: fc_policy_level_has_no_carrier_rule": 1,
+    "observation on balana: b4_do_indeterminate_then_deny": 1,
+    "observation on authzforce: b4_do_indeterminate_then_deny": 1,
+    "observation on balana: b4_do_deny_then_indeterminate": 1,
+    "observation on balana: b8_do_p_id": 1,
+    "observation on balana: b8_po_d_ip": 1,
+    "observation on authzforce: az_po_policy_fa_last": 1,
+    "observation on balana: az_po_policy_fa_last": 1,
+    "observation on authzforce: az_po_inner_indeterminate_and_target_u_last": 1
+   },
+   "notes": {
+    "fixed cases run on both engines": 63
+   },
+   "failures": []
+  },
+  {
+   "id": "T11",
+   "title": "U0 numbers reproduced",
+   "status": "PASS",
+   "checks": 227,
+   "failed": 0,
+   "seconds": 0.7,
+   "counts": {
+    "E2 mean pages = U0 evidence": 200,
+    "GPMS without obligation expressions = U0 evidence": 16,
+    "GPMS: rule F5 costs between 0 and 0.4 page per request": 4,
+    "all 44 configurations of U0 compared": 1,
+    "K-Market k = 2: S0 recomputed = U0": 1,
+    "K-Market k = 2: S1 recomputed = U0": 1,
+    "K-Market k = 2: S2 recomputed = U0": 1,
+    "K-Market k = 16: S0 recomputed = U0": 1,
+    "K-Market k = 16: S1 recomputed = U0": 1,
+    "K-Market k = 16: S2 recomputed = U0": 1
+   },
+   "notes": {
+    "GPMS surcharge of rule F5 (pages per request, E2 minus U0)": {
+     "2": {
+      "B0": 0.4,
+      "S0": 0.1,
+      "S1": 0.1,
+      "S2": 0.1,
+      "OPT": 0.1
+     },
+     "4": {
+      "B0": 0.4,
+      "S0": 0.1,
+      "S1": 0.1,
+      "S2": 0.1,
+      "OPT": 0.1
+     },
+     "8": {
+      "B0": 0.4,
+      "S0": 0.1,
+      "S1": 0.1,
+      "S2": 0.1,
+      "OPT": 0.1
+     },
+     "16": {
+      "B0": 0.4,
+      "S0": 0.1,
+      "S1": 0.1,
+      "S2": 0.1,
+      "OPT": 0.1
+     }
+    },
+    "configurations compared with U0": 44
+   },
+   "failures": []
+  },
+  {
+   "id": "T12",
+   "title": "result files and golden vectors",
+   "status": "PASS",
+   "checks": 2515,
+   "failed": 0,
+   "seconds": 1.1,
+   "counts": {
+    "E1: balana matches its profile on every request": 1,
+    "E1: balana request count": 1,
+    "E1: authzforce matches its profile on every request": 1,
+    "E1: authzforce request count": 1,
+    "E1: Cert-Hier runs all correct": 1,
+    "E1: no mismatch example recorded": 1,
+    "E1: the stored file comes from a full run": 1,
+    "E1: port = sealed M1 function": 1,
+    "E10: every invalid claim rejected": 1,
+    "E10: every honest certificate accepted": 1,
+    "E3: QSAT rows consistent": 1,
+    "E3: optimum = index pages + vertex cover number on every stored row": 1,
+    "E3: exactly decided, abstractly undecided, on every unsatisfiable instance": 1,
+    "E3: the loss grows with n (2 pages against n + 2)": 1,
+    "golden vectors: regenerated file is identical": 1,
+    "golden vectors: combined values": 2464,
+    "golden vectors: stored certificates verify from the file alone": 18,
+    "golden vectors: stored forgeries are rejected": 18
+   },
+   "notes": {
+    "E1 summary": {
+     "authzforce_decision_mismatches": 0,
+     "authzforce_decision_ok": 33585,
+     "authzforce_duties_differ_from_standard_first": 23,
+     "authzforce_duty_beyond_standard_first": 23,
+     "authzforce_obligation_compared": 15408,
+     "authzforce_obligation_mismatches": 0,
+     "authzforce_obligation_nonempty": 4698,
+     "authzforce_obligation_ok": 15408,
+     "authzforce_profile_decision_differs_from_standard": 48,
+     "authzforce_requests": 33585,
+     "authzforce_same_decision_as_standard": 15408,
+     "authzforce_standard_duty_missing": 0,
+     "balana_decision_mismatches": 0,
+     "balana_decision_ok": 35547,
+     "balana_duties_differ_from_standard_first": 73,
+     "balana_duty_beyond_standard_first": 62,
+     "balana_m1_profile_type_corrected_D8_PO": 17,
+     "balana_obligation_compared": 16895,
+     "balana_obligation_mismatches": 0,
+     "balana_obligation_nonempty": 5064,
+     "balana_obligation_ok": 16895,
+     "balana_profile_decision_differs_from_standard": 871,
+     "balana_requests": 35547,
+     "balana_same_decision_as_standard": 16480,
+     "balana_sealed_exact_balana_agrees": 20467,
+     "balana_sealed_exact_balana_compared": 20467,
+     "balana_standard_duty_missing": 14,
+     "cert_hier": {
+      "runs": 54000,
+      "decision_ok": 54000,
+      "obligation_ok": 54000,
+      "certificate_accepted": 54000
+     },
+     "seconds": 1523.5
+    }
+   },
+   "failures": []
+  },
+  {
+   "id": "T13",
+   "title": "hygiene and seal",
+   "status": "PASS",
+   "checks": 19,
+   "failed": 0,
+   "seconds": 4.1,
+   "counts": {
+    "script starts with the bytecode switch": 14,
+    "no __pycache__ under the journal project tree": 1,
+    "theory file is free of the banned vocabulary": 1,
+    "seal probe verdict": 1,
+    "sealed tree: 6,505 of 6,505 files unchanged": 1,
+    "no __pycache__ created or modified since the baseline": 1
+   },
+   "notes": {
+    "seal": [
+     "sealed tree: files now=6505 base=6505 added=0 removed=0 changed=0 (3.9 s)",
+     "__pycache__ folders in project: total=183, created/modified since baseline=0",
+     "SEAL_CHECK PASS"
+    ]
+   },
+   "failures": []
+  }
+ ]
+}

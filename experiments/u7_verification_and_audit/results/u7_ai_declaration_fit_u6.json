@@ -1,0 +1,56 @@
+{
+ "tool": "src/u7_ai_declaration_fit.py",
+ "target": "u6",
+ "source": "06_u6_manuscript/latex_main (build copied, never written)",
+ "main_tex_sha256": "25111e480da62d47dc6fcd40e391b7910ad799a9b8be762d52a5a839896ce91b",
+ "section_title": "Declaration of AI Use",
+ "placement": "immediately before the Acknowledgments",
+ "without_section": {
+  "pages": 34,
+  "overfull": 0,
+  "undefined": 0,
+  "errors": 0,
+  "last_page_text_bottom_pt": 542.5,
+  "page_height_pt": 792.0,
+  "pdf_sha256": "124d978cb22ec51b667ed54a2e4b671efd5ddb3516fc0aac11b2d116065e967f"
+ },
+ "templates": {
+  "concise": {
+   "pages": 34,
+   "overfull": 0,
+   "undefined": 0,
+   "errors": 0,
+   "last_page_text_bottom_pt": 652.1,
+   "page_height_pt": 792.0,
+   "pdf_sha256": "d613d084ca1a103aa06809acc3474203d35c1115deef3cbe2a82670367e6537b",
+   "words": 56,
+   "text": "The authors used [AI tool, version and provider] to [write and revise program code, draft Lean proofs, and draft and edit the text of the manuscript]. They checked all output (code by tests, proofs by the Lean kernel, numbers by regenerating them from the result files) and take full responsibility for the content of this article.",
+   "fits_in_34_pages": true
+  },
+  "medium": {
+   "pages": 34,
+   "overfull": 0,
+   "undefined": 0,
+   "errors": 0,
+   "last_page_text_bottom_pt": 652.1,
+   "page_height_pt": 792.0,
+   "pdf_sha256": "1307ee7f130e5c5b4c024159f791a450ef2eee4806ef1c6931e6d6dbd603ff48",
+   "words": 72,
+   "text": "The authors used [AI tool, version and provider] to [write and revise the program code of the verifiers and of the build and measurement scripts, draft Lean proofs, and draft and edit the text of the manuscript and of the supplementary material]. They checked all output (code by tests, proofs by the Lean kernel, numbers by regenerating them from the result files) and take full responsibility for the content of this article.",
+   "fits_in_34_pages": true
+  },
+  "extended": {
+   "pages": 34,
+   "overfull": 0,
+   "undefined": 0,
+   "errors": 0,
+   "last_page_text_bottom_pt": 684.9,
+   "page_height_pt": 792.0,
+   "pdf_sha256": "987c354ffa48216363a594dec3a3e3b163a071af1cd828c92e48a083ebd7c1ef",
+   "words": 89,
+   "text": "The authors used [name, version and provider of the AI tool] to [generate and revise the program code of the verifiers and of the build and measurement scripts, draft Lean proofs, and draft and edit the text of the manuscript and of the supplementary material]. The authors compiled and tested all generated code, had every proof checked by the Lean kernel, regenerated every reported number from the result files and checked every reference. They reviewed and edited all content and take full responsibility for the content of this article.",
+   "fits_in_34_pages": true
+  }
+ },
+ "fits_in_34_pages": true
+}

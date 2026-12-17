@@ -1,0 +1,8117 @@
+{
+ "meta": {
+  "engines": "OW2 AuthzForce CE Core PDP 21.0.1; WSO2 Balana 1.2.29",
+  "requests_per_set": 1000,
+  "profiles": {
+   "balana": "D1-D12 (Milestone 1), D13, D4-O, DUP/PUD (u1_engines.balana_eval)",
+   "authzforce": "AZ-TYPE, AZ-FC (u1_engines.authzforce_profile)"
+  },
+  "quick": false
+ },
+ "real": {
+  "kmarket-hier": {
+   "requests": 1000,
+   "algorithms": {
+    "DO": 4
+   },
+   "expressions": 9,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 721,
+    "obligation_nonempty": 410,
+    "obligation_ok": 721,
+    "same_decision_as_standard": 721,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 721,
+    "obligation_nonempty": 410,
+    "obligation_ok": 721,
+    "same_decision_as_standard": 721,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 721,
+    "with_obligations_first": 410,
+    "first_differs_from_all": 94,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 4.1
+  },
+  "fedora-rule3": {
+   "requests": 1000,
+   "algorithms": {
+    "DO": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 893,
+    "obligation_nonempty": 0,
+    "obligation_ok": 893,
+    "same_decision_as_standard": 893,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 893,
+    "obligation_nonempty": 0,
+    "obligation_ok": 893,
+    "same_decision_as_standard": 893,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 893,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 4.0
+  },
+  "conference3": {
+   "requests": 1000,
+   "algorithms": {
+    "PO": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 910,
+    "obligation_nonempty": 0,
+    "obligation_ok": 910,
+    "same_decision_as_standard": 910,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 910,
+    "obligation_nonempty": 0,
+    "obligation_ok": 910,
+    "same_decision_as_standard": 910,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 910,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 4.0
+  },
+  "conference3-fa-wdeny": {
+   "requests": 1000,
+   "algorithms": {
+    "FA-ordered": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 910,
+    "obligation_nonempty": 0,
+    "obligation_ok": 910,
+    "same_decision_as_standard": 910,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 910,
+    "obligation_nonempty": 0,
+    "obligation_ok": 910,
+    "same_decision_as_standard": 910,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 910,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 3.6
+  },
+  "pluto3": {
+   "requests": 1000,
+   "algorithms": {
+    "PO": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 935,
+    "obligation_nonempty": 0,
+    "obligation_ok": 935,
+    "same_decision_as_standard": 935,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 935,
+    "obligation_nonempty": 0,
+    "obligation_ok": 935,
+    "same_decision_as_standard": 935,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 935,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 7.7
+  },
+  "hl7": {
+   "requests": 1000,
+   "algorithms": {
+    "FA-ordered": 9,
+    "DO": 2
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 288,
+    "obligation_nonempty": 0,
+    "obligation_ok": 288,
+    "same_decision_as_standard": 288,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 288,
+    "obligation_nonempty": 0,
+    "obligation_ok": 288,
+    "same_decision_as_standard": 288,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 288,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 3.7
+  },
+  "itrust3": {
+   "requests": 1000,
+   "algorithms": {
+    "FA-ordered": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 30,
+    "obligation_nonempty": 0,
+    "obligation_ok": 30,
+    "same_decision_as_standard": 30,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 30,
+    "obligation_nonempty": 0,
+    "obligation_ok": 30,
+    "same_decision_as_standard": 30,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 30,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 5.1
+  },
+  "itrust3-5": {
+   "requests": 1000,
+   "algorithms": {
+    "FA-ordered": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 3,
+    "obligation_nonempty": 0,
+    "obligation_ok": 3,
+    "same_decision_as_standard": 3,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 3,
+    "obligation_nonempty": 0,
+    "obligation_ok": 3,
+    "same_decision_as_standard": 3,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 3,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 15.6
+  },
+  "itrust3-10": {
+   "requests": 1000,
+   "algorithms": {
+    "FA-ordered": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 3,
+    "obligation_nonempty": 0,
+    "obligation_ok": 3,
+    "same_decision_as_standard": 3,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 3,
+    "obligation_nonempty": 0,
+    "obligation_ok": 3,
+    "same_decision_as_standard": 3,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 3,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 42.7
+  },
+  "continue-a": {
+   "requests": 1000,
+   "algorithms": {
+    "FA-ordered": 377
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 831,
+    "obligation_nonempty": 0,
+    "obligation_ok": 831,
+    "same_decision_as_standard": 831,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "refused": "XACML 2.0 policy; AuthzForce reads XACML 3.0 only"
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 831,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 4.8
+  },
+  "gpms": {
+   "requests": 1000,
+   "algorithms": {
+    "LDO_R": 3,
+    "LPO_P": 1
+   },
+   "expressions": 90,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 145,
+    "sealed_exact_balana_compared": 1000,
+    "sealed_exact_balana_agrees": 1000,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 61,
+    "obligation_nonempty": 4,
+    "obligation_ok": 61,
+    "same_decision_as_standard": 58,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "refused": "legacy XACML 1.0 combining algorithms and an undeclared namespace prefix"
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 58,
+    "with_obligations_first": 1,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 6.1
+  },
+  "conference3-dup": {
+   "requests": 1000,
+   "algorithms": {
+    "DUP": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 1000,
+    "obligation_nonempty": 0,
+    "obligation_ok": 1000,
+    "same_decision_as_standard": 1000,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 1000,
+    "obligation_nonempty": 0,
+    "obligation_ok": 1000,
+    "same_decision_as_standard": 1000,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 1000,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 3.9
+  },
+  "conference3-pud": {
+   "requests": 1000,
+   "algorithms": {
+    "PUD": 1
+   },
+   "expressions": 0,
+   "balana": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 1000,
+    "obligation_nonempty": 0,
+    "obligation_ok": 1000,
+    "same_decision_as_standard": 1000,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "authzforce": {
+    "requests": 1000,
+    "decision_ok": 1000,
+    "profile_decision_differs_from_standard": 0,
+    "obligation_compared": 1000,
+    "obligation_nonempty": 0,
+    "obligation_ok": 1000,
+    "same_decision_as_standard": 1000,
+    "duties_differ_from_standard_first": 0,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 0
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 1000,
+    "with_obligations_first": 0,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   },
+   "seconds": 2.7
+  }
+ },
+ "trap": {
+  "kmarket-hier": {
+   "vertices_with_lifted_constraints": 1,
+   "switched": "n0",
+   "original": "DO",
+   "requests": 1000,
+   "DUP": {
+    "naive_wrong": 112,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard D, naive certificate NA",
+    "exported_equivalent": [
+     1000,
+     1000
+    ],
+    "balana": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 1000,
+     "obligation_nonempty": 410,
+     "obligation_ok": 1000,
+     "same_decision_as_standard": 1000,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 1000,
+     "obligation_nonempty": 410,
+     "obligation_ok": 1000,
+     "same_decision_as_standard": 1000,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "naive_certificate_contradicts_authzforce": 112
+   },
+   "PUD": {
+    "naive_wrong": 112,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard P, naive certificate NA",
+    "exported_equivalent": [
+     1000,
+     1000
+    ],
+    "balana": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 1000,
+     "obligation_nonempty": 410,
+     "obligation_ok": 1000,
+     "same_decision_as_standard": 1000,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 1000,
+     "obligation_nonempty": 410,
+     "obligation_ok": 1000,
+     "same_decision_as_standard": 1000,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "naive_certificate_contradicts_authzforce": 112
+   }
+  },
+  "fedora-rule3": {
+   "vertices_with_lifted_constraints": 0
+  },
+  "hl7": {
+   "vertices_with_lifted_constraints": 2,
+   "switched": "n0.3.1",
+   "original": "FA",
+   "requests": 1000,
+   "DUP": {
+    "naive_wrong": 5,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard D, naive certificate NA",
+    "exported_equivalent": [
+     1000,
+     1000
+    ],
+    "balana": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 295,
+     "obligation_nonempty": 0,
+     "obligation_ok": 295,
+     "same_decision_as_standard": 295,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 295,
+     "obligation_nonempty": 0,
+     "obligation_ok": 295,
+     "same_decision_as_standard": 295,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "naive_certificate_contradicts_authzforce": 5
+   },
+   "PUD": {
+    "naive_wrong": 0,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": null,
+    "exported_equivalent": [
+     1000,
+     1000
+    ],
+    "balana": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 295,
+     "obligation_nonempty": 0,
+     "obligation_ok": 295,
+     "same_decision_as_standard": 295,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 295,
+     "obligation_nonempty": 0,
+     "obligation_ok": 295,
+     "same_decision_as_standard": 295,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "naive_certificate_contradicts_authzforce": 0
+   }
+  },
+  "pluto3": {
+   "vertices_with_lifted_constraints": 0
+  },
+  "conference3": {
+   "vertices_with_lifted_constraints": 0
+  },
+  "itrust3": {
+   "vertices_with_lifted_constraints": 1,
+   "switched": "n0",
+   "original": "FA",
+   "requests": 300,
+   "DUP": {
+    "naive_wrong": 28,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard D, naive certificate NA",
+    "exported_equivalent": [
+     300,
+     300
+    ],
+    "balana": {
+     "requests": 300,
+     "decision_ok": 300,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 300,
+     "obligation_nonempty": 0,
+     "obligation_ok": 300,
+     "same_decision_as_standard": 300,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 300,
+     "decision_ok": 300,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 300,
+     "obligation_nonempty": 0,
+     "obligation_ok": 300,
+     "same_decision_as_standard": 300,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "naive_certificate_contradicts_authzforce": 28
+   },
+   "PUD": {
+    "naive_wrong": 21,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard P, naive certificate NA",
+    "exported_equivalent": [
+     300,
+     300
+    ],
+    "balana": {
+     "requests": 300,
+     "decision_ok": 300,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 300,
+     "obligation_nonempty": 0,
+     "obligation_ok": 300,
+     "same_decision_as_standard": 300,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 300,
+     "decision_ok": 300,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 300,
+     "obligation_nonempty": 0,
+     "obligation_ok": 300,
+     "same_decision_as_standard": 300,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "naive_certificate_contradicts_authzforce": 21
+   }
+  },
+  "gpms": {
+   "vertices_with_lifted_constraints": 2,
+   "switched": "n0.0",
+   "original": "LDO_R",
+   "requests": 300,
+   "DUP": {
+    "naive_wrong": 12,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard D, naive certificate NA",
+    "exported_equivalent": [
+     300,
+     300
+    ],
+    "balana": {
+     "refused": "Balana could not load trap_gpms_DUP.xml"
+    },
+    "authzforce": {
+     "refused": "Caused by: java.lang.IllegalArgumentException: AttributeSelector found but no Policy(Set)Defaults/XPathVersion defined in the enclosing - or any ancestor - Policy(Set) as required for XPath evaluation at org.ow2.authzforce.core.pdp.impl.expression.DepthLimitingExpressionFactory.<clinit>(DepthLimitin"
+    }
+   },
+   "PUD": {
+    "naive_wrong": 8,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard P, naive certificate NA",
+    "exported_equivalent": [
+     300,
+     300
+    ],
+    "balana": {
+     "refused": "Balana could not load trap_gpms_PUD.xml"
+    },
+    "authzforce": {
+     "refused": "Caused by: java.lang.IllegalArgumentException: AttributeSelector found but no Policy(Set)Defaults/XPathVersion defined in the enclosing - or any ancestor - Policy(Set) as required for XPath evaluation at org.ow2.authzforce.core.pdp.impl.expression.DepthLimitingExpressionFactory.<clinit>(DepthLimitin"
+    }
+   }
+  },
+  "continue-a": {
+   "vertices_with_lifted_constraints": 1,
+   "switched": "n0",
+   "original": "FA",
+   "requests": 300,
+   "DUP": {
+    "naive_wrong": 17,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard D, naive certificate NA",
+    "exported": "not exportable: target is not an AnyOf / AllOf / Match form"
+   },
+   "PUD": {
+    "naive_wrong": 17,
+    "i_wrong": 0,
+    "ii_wrong": 0,
+    "first_wrong": "standard P, naive certificate NA",
+    "exported": "not exportable: target is not an AnyOf / AllOf / Match form"
+   }
+  }
+ },
+ "cases": {
+  "balana": {
+   "requests": 187,
+   "decision_ok": 187,
+   "profile_decision_differs_from_standard": 19,
+   "sealed_exact_balana_compared": 155,
+   "sealed_exact_balana_agrees": 155,
+   "m1_profile_type_corrected_D8_PO": 4,
+   "obligation_compared": 168,
+   "obligation_nonempty": 136,
+   "obligation_ok": 168,
+   "same_decision_as_standard": 149,
+   "duties_differ_from_standard_first": 14,
+   "standard_duty_missing": 4,
+   "duty_beyond_standard_first": 11
+  },
+  "authzforce": {
+   "requests": 185,
+   "decision_ok": 185,
+   "profile_decision_differs_from_standard": 24,
+   "obligation_compared": 132,
+   "obligation_nonempty": 113,
+   "obligation_ok": 132,
+   "same_decision_as_standard": 132,
+   "duties_differ_from_standard_first": 7,
+   "standard_duty_missing": 0,
+   "duty_beyond_standard_first": 7,
+   "refused_policies": 2
+  },
+  "table": {
+   "ob_do_two_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_ordered_do_two_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_legacy_do_two_deny": {
+    "authzforce": "refused: authzforce failed: Exception in thread \"main\" java.lang.UnsupportedOperationException: Combining Algorithm 'urn:oasis:na",
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_po_two_permit": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_ordered_po_two_permit": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_do_only_permits": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_dup_two_permit": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_dup_no_permit": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_pud_two_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_pud_no_deny": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_fa_two_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_wrong_effect": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     }
+    ]
+   },
+   "ob_ps_do_two_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "fc": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "all": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R",
+       "O:ob-PB",
+       "O:ob-PB-R"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_ps_legacy_do_two_deny": {
+    "authzforce": "refused: authzforce failed: Exception in thread \"main\" java.lang.UnsupportedOperationException: Combining Algorithm 'urn:oasis:na",
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "fc": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "all": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R",
+       "O:ob-PB",
+       "O:ob-PB-R"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_ps_ordered_do_two_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "fc": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "all": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_ps_dup_no_permit": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R",
+       "O:ob-PB",
+       "O:ob-PB-R"
+      ],
+      "fc": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R",
+       "O:ob-PB",
+       "O:ob-PB-R"
+      ],
+      "all": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R",
+       "O:ob-PB",
+       "O:ob-PB-R"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R",
+        "O:ob-PB",
+        "O:ob-PB-R"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R",
+        "O:ob-PB",
+        "O:ob-PB-R"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R",
+        "O:ob-PB",
+        "O:ob-PB-R"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R",
+        "O:ob-PB",
+        "O:ob-PB-R"
+       ]
+      ]
+     }
+    ]
+   },
+   "ob_ps_fa_two_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "fc": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "all": [
+       "A:adv-ps",
+       "O:ob-PA",
+       "O:ob-PA-R"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-ps",
+        "O:ob-PA",
+        "O:ob-PA-R"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_rule_deny_do": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_rule_advice_do": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-R1"
+      ],
+      "fc": [
+       "A:adv-R1"
+      ],
+      "all": [
+       "A:adv-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-R1"
+      ],
+      "fc": [
+       "A:adv-R1"
+      ],
+      "all": [
+       "A:adv-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_rule_deny_alone": {
+    "rows": [
+     {
+      "standard": "ID",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_one_and_only": {
+    "rows": [
+     {
+      "standard": "ID",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "ID",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "f5_wrong_effect_harmless": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     }
+    ]
+   },
+   "f5_type_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_type_permit": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1",
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_failopen_pud": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_failopen_pud_policy": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_failsafe_dup": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_policy_level": {
+    "rows": [
+     {
+      "standard": "ID",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-p"
+      ],
+      "fc": [
+       "O:ob-p"
+      ],
+      "all": [
+       "O:ob-p"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-p"
+      ],
+      "fc": [
+       "O:ob-p"
+      ],
+      "all": [
+       "O:ob-p"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-p"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_policyset_level": {
+    "rows": [
+     {
+      "standard": "ID",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-ps"
+      ],
+      "fc": [
+       "O:ob-ps"
+      ],
+      "all": [
+       "O:ob-ps"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-ps"
+      ],
+      "fc": [
+       "O:ob-ps"
+      ],
+      "all": [
+       "O:ob-ps"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ]
+     }
+    ]
+   },
+   "f5_fa_skips_to_next": {
+    "rows": [
+     {
+      "standard": "ID",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_po_target_then_plain": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_po_plain_then_target": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_po_two_targets": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "NA",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "NA",
+       []
+      ],
+      "authzforce_profile": [
+       "NA",
+       []
+      ],
+      "balana": [
+       "NA",
+       []
+      ],
+      "authzforce": [
+       "NA",
+       []
+      ]
+     }
+    ]
+   },
+   "wr_po_mixed_effects": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R3"
+      ],
+      "fc": [
+       "O:ob-R3"
+      ],
+      "all": [
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R3"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_do_target_then_plain": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_do_mixed_effects": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R3"
+      ],
+      "fc": [
+       "O:ob-R3"
+      ],
+      "all": [
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R3"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_po_condition_then_plain": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_ps_po_target_then_plain": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA",
+       "O:ob-RA"
+      ],
+      "fc": [
+       "O:ob-PA",
+       "O:ob-RA"
+      ],
+      "all": [
+       "O:ob-PA",
+       "O:ob-PB",
+       "O:ob-RA",
+       "O:ob-RB"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-RA"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-RA"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PB",
+       "O:ob-RB"
+      ],
+      "fc": [
+       "O:ob-PB",
+       "O:ob-RB"
+      ],
+      "all": [
+       "O:ob-PB",
+       "O:ob-RB"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PB",
+        "O:ob-RB"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PB",
+        "O:ob-RB"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PB",
+        "O:ob-RB"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PB",
+        "O:ob-RB"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_ordered_po_target_then_plain": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_ordered_po_plain_then_target": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_ordered_po_two_targets": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "NA",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "NA",
+       []
+      ],
+      "authzforce_profile": [
+       "NA",
+       []
+      ],
+      "balana": [
+       "NA",
+       []
+      ],
+      "authzforce": [
+       "NA",
+       []
+      ]
+     }
+    ]
+   },
+   "wr_ordered_po_mixed_effects": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R3"
+      ],
+      "fc": [
+       "O:ob-R3"
+      ],
+      "all": [
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R3"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_ordered_do_target_then_plain": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_ordered_do_mixed_effects": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R3"
+      ],
+      "fc": [
+       "O:ob-R3"
+      ],
+      "all": [
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R3"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_ordered_po_condition_then_plain": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_ordered_ps_po_target_then_plain": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA",
+       "O:ob-RA"
+      ],
+      "fc": [
+       "O:ob-PA",
+       "O:ob-RA"
+      ],
+      "all": [
+       "O:ob-PA",
+       "O:ob-RA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-RA"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-RA"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PB",
+       "O:ob-RB"
+      ],
+      "fc": [
+       "O:ob-PB",
+       "O:ob-RB"
+      ],
+      "all": [
+       "O:ob-PB",
+       "O:ob-RB"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PB",
+        "O:ob-RB"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PB",
+        "O:ob-RB"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PB",
+        "O:ob-RB"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PB",
+        "O:ob-RB"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_dup_target_then_plain": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_pud_target_then_plain": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1",
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "wr_fa_target_then_plain": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R1"
+      ],
+      "fc": [
+       "O:ob-R1"
+      ],
+      "all": [
+       "O:ob-R1"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "ooa_one": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-RA"
+      ],
+      "fc": [
+       "O:ob-RA"
+      ],
+      "all": [
+       "O:ob-RA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ]
+     },
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "I",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "I",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "NA",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "NA",
+       []
+      ],
+      "authzforce_profile": [
+       "NA",
+       []
+      ],
+      "balana": [
+       "NA",
+       []
+      ],
+      "authzforce": [
+       "NA",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-RA"
+      ],
+      "fc": [
+       "O:ob-RA"
+      ],
+      "all": [
+       "O:ob-RA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ]
+     }
+    ]
+   },
+   "ooa_none_is_na": {
+    "rows": [
+     {
+      "standard": "NA",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "NA",
+       []
+      ],
+      "authzforce_profile": [
+       "NA",
+       []
+      ],
+      "balana": [
+       "NA",
+       []
+      ],
+      "authzforce": [
+       "NA",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-RA"
+      ],
+      "fc": [
+       "O:ob-RA"
+      ],
+      "all": [
+       "O:ob-RA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ]
+     },
+     {
+      "standard": "NA",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "NA",
+       []
+      ],
+      "authzforce_profile": [
+       "NA",
+       []
+      ],
+      "balana": [
+       "NA",
+       []
+      ],
+      "authzforce": [
+       "NA",
+       []
+      ]
+     },
+     {
+      "standard": "NA",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "NA",
+       []
+      ],
+      "authzforce_profile": [
+       "NA",
+       []
+      ],
+      "balana": [
+       "NA",
+       []
+      ],
+      "authzforce": [
+       "NA",
+       []
+      ]
+     }
+    ]
+   },
+   "ooa_mbp": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "I",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "I",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "I",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "I",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "I",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "I",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "I",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "I",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "col_dup_of_na": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-RA"
+      ],
+      "fc": [
+       "O:ob-RA"
+      ],
+      "all": [
+       "O:ob-RA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-RA"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     }
+    ]
+   },
+   "col_pud_of_na": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-RA"
+      ],
+      "fc": [
+       "O:ob-RA"
+      ],
+      "all": [
+       "O:ob-RA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-RA"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     }
+    ]
+   },
+   "col_dup_under_do": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-RB"
+      ],
+      "fc": [
+       "O:ob-RB"
+      ],
+      "all": [
+       "O:ob-RB"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-RB"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-RB"
+       ]
+      ]
+     },
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_policy_do_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_policy_do_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_policy_po_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_policy_po_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_policy_fa_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_policy_fa_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_policy_target_u_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_po_policy_target_u_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_po_set_of_target_u_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_set_of_target_u_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_set_fa_of_policy_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_set_fa_of_policy_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_policy_f5_own_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA",
+        "O:ob-PB"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA",
+        "O:ob-PB"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_po_policy_f5_own_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA",
+        "O:ob-PB"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA",
+        "O:ob-PB"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_po_rule_f5_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA",
+        "O:ob-r"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA",
+        "O:ob-r"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_rule_f5_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA",
+        "O:ob-r"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA",
+        "O:ob-r"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_rule_level_po": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       []
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_policy_do_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_policy_do_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_policy_po_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_policy_po_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_policy_fa_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_policy_fa_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_policy_target_u_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_do_policy_target_u_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_do_set_of_target_u_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_set_of_target_u_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_set_fa_of_policy_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_set_fa_of_policy_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_policy_f5_own_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-PB"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-PB"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_do_policy_f5_own_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-PB"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-PB"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_do_rule_f5_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-r"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-r"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_do_rule_f5_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-r"
+       ]
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-PA",
+        "O:ob-r"
+       ]
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "az_rule_level_do": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     }
+    ]
+   },
+   "b4_do_indeterminate_then_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "fc": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "all": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "fc": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "all": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ]
+     }
+    ]
+   },
+   "b4_do_deny_then_indeterminate": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "fc": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "all": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "fc": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "all": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-ps"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-ps"
+       ]
+      ]
+     }
+    ]
+   },
+   "b4_do_indeterminate_then_permit": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-RP"
+      ],
+      "fc": [
+       "O:ob-RP"
+      ],
+      "all": [
+       "O:ob-RP"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-RP"
+      ],
+      "fc": [
+       "O:ob-RP"
+      ],
+      "all": [
+       "O:ob-RP"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ]
+     }
+    ]
+   },
+   "b4_ordered_do_indeterminate_then_deny": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD"
+      ],
+      "fc": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD"
+      ],
+      "all": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD"
+      ],
+      "fc": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD"
+      ],
+      "all": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD"
+       ]
+      ]
+     }
+    ]
+   },
+   "b4_nested": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-top"
+      ],
+      "fc": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-top"
+      ],
+      "all": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-top"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-top"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-top"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-top"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-top"
+       ]
+      ]
+     },
+     {
+      "standard": "D",
+      "first": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-top"
+      ],
+      "fc": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-top"
+      ],
+      "all": [
+       "A:adv-PD",
+       "O:ob-PD",
+       "O:ob-RD",
+       "O:ob-top"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-top"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-top"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-top"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "A:adv-PD",
+        "O:ob-PD",
+        "O:ob-RD",
+        "O:ob-top"
+       ]
+      ]
+     }
+    ]
+   },
+   "b4_po_indeterminate_then_permit": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-RP"
+      ],
+      "fc": [
+       "O:ob-RP"
+      ],
+      "all": [
+       "O:ob-RP"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-RP"
+       ]
+      ]
+     },
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [
+       "O:ob-RP"
+      ],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     }
+    ]
+   },
+   "az_po_inner_indeterminate_and_target_u_last": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_po_inner_indeterminate_and_target_u_first": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_do_inner_indeterminate_and_target_u_last": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "az_do_inner_indeterminate_and_target_u_first": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-PA"
+      ],
+      "fc": [
+       "O:ob-PA"
+      ],
+      "all": [
+       "O:ob-PA"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-PA"
+       ]
+      ]
+     }
+    ]
+   },
+   "b8_do_p_id": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "ID",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "ID",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "b8_do_id_p": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "ID",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "ID",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "b8_do_ip_id": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "ID",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "ID",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "b8_do_id_ip": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "ID",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "ID",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "b8_po_d_ip": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "IDP",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "IDP",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "b8_po_ip_d": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "IDP",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "IDP",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "b8_po_ip_id": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "IDP",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "IDP",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "b8_po_id_ip": {
+    "rows": [
+     {
+      "standard": "IDP",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "IDP",
+       []
+      ],
+      "authzforce_profile": [
+       "I",
+       []
+      ],
+      "balana": [
+       "IDP",
+       []
+      ],
+      "authzforce": [
+       "I",
+       []
+      ]
+     }
+    ]
+   },
+   "fc_po_second_carries": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2",
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_ordered_po_second_carries": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_do_second_carries": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2",
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_ordered_do_second_carries": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_dup_second_carries": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_pud_second_carries": {
+    "rows": [
+     {
+      "standard": "D",
+      "first": [],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "D",
+       []
+      ],
+      "authzforce_profile": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "D",
+       []
+      ],
+      "authzforce": [
+       "D",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_fa_second_carries": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     }
+    ]
+   },
+   "fc_other_effect_is_no_carrier": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_non_overriding_effect": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2",
+       "O:ob-R3"
+      ],
+      "fc": [
+       "O:ob-R2",
+       "O:ob-R3"
+      ],
+      "all": [
+       "O:ob-R2",
+       "O:ob-R3"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R2",
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2",
+        "O:ob-R3"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R2",
+        "O:ob-R3"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2",
+        "O:ob-R3"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_failing_carrier_is_passed": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [
+       "O:ob-R2"
+      ],
+      "fc": [
+       "O:ob-R2"
+      ],
+      "all": [
+       "O:ob-R2"
+      ],
+      "balana_profile": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce_profile": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ],
+      "balana": [
+       "P",
+       [
+        "O:ob-R1"
+       ]
+      ],
+      "authzforce": [
+       "P",
+       [
+        "O:ob-R2"
+       ]
+      ]
+     }
+    ]
+   },
+   "fc_policy_level_has_no_carrier_rule": {
+    "rows": [
+     {
+      "standard": "P",
+      "first": [],
+      "fc": [],
+      "all": [
+       "O:ob-RB"
+      ],
+      "balana_profile": [
+       "P",
+       []
+      ],
+      "authzforce_profile": [
+       "P",
+       []
+      ],
+      "balana": [
+       "P",
+       []
+      ],
+      "authzforce": [
+       "P",
+       []
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "fuzz": {
+  "xacml3": {
+   "policies": 150,
+   "requests_each": 16,
+   "seed": 11,
+   "balana": {
+    "policies": 150,
+    "requests": 2400,
+    "decision_ok": 2400,
+    "profile_decision_differs_from_standard": 117,
+    "obligation_compared": 840,
+    "obligation_nonempty": 389,
+    "obligation_ok": 840,
+    "same_decision_as_standard": 763,
+    "duties_differ_from_standard_first": 5,
+    "standard_duty_missing": 3,
+    "duty_beyond_standard_first": 2,
+    "sealed_exact_balana_compared": 512,
+    "sealed_exact_balana_agrees": 512,
+    "m1_profile_type_corrected_D8_PO": 0
+   },
+   "authzforce": {
+    "policies": 150,
+    "requests": 2400,
+    "decision_ok": 2400,
+    "profile_decision_differs_from_standard": 1,
+    "obligation_compared": 779,
+    "obligation_nonempty": 328,
+    "obligation_ok": 779,
+    "same_decision_as_standard": 779,
+    "duties_differ_from_standard_first": 2,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 2
+   }
+  },
+  "legacy": {
+   "policies": 60,
+   "requests_each": 16,
+   "seed": 12,
+   "balana": {
+    "policies": 60,
+    "requests": 960,
+    "decision_ok": 960,
+    "profile_decision_differs_from_standard": 14,
+    "sealed_exact_balana_compared": 368,
+    "sealed_exact_balana_agrees": 368,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 309,
+    "obligation_nonempty": 148,
+    "obligation_ok": 309,
+    "same_decision_as_standard": 301,
+    "duties_differ_from_standard_first": 2,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 2
+   }
+  },
+  "xacml3-b": {
+   "policies": 250,
+   "requests_each": 16,
+   "seed": 13,
+   "balana": {
+    "policies": 250,
+    "requests": 4000,
+    "decision_ok": 4000,
+    "profile_decision_differs_from_standard": 164,
+    "sealed_exact_balana_compared": 752,
+    "sealed_exact_balana_agrees": 752,
+    "m1_profile_type_corrected_D8_PO": 0,
+    "obligation_compared": 1342,
+    "obligation_nonempty": 577,
+    "obligation_ok": 1342,
+    "same_decision_as_standard": 1261,
+    "duties_differ_from_standard_first": 9,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 9
+   },
+   "authzforce": {
+    "policies": 250,
+    "requests": 4000,
+    "decision_ok": 4000,
+    "profile_decision_differs_from_standard": 1,
+    "obligation_compared": 1270,
+    "obligation_nonempty": 514,
+    "obligation_ok": 1270,
+    "same_decision_as_standard": 1270,
+    "duties_differ_from_standard_first": 3,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 3
+   }
+  },
+  "indeterminate-rich": {
+   "policies": 150,
+   "requests_each": 16,
+   "seed": 14,
+   "balana": {
+    "policies": 150,
+    "requests": 2400,
+    "decision_ok": 2400,
+    "profile_decision_differs_from_standard": 175,
+    "sealed_exact_balana_compared": 1408,
+    "sealed_exact_balana_agrees": 1408,
+    "m1_profile_type_corrected_D8_PO": 2,
+    "obligation_compared": 676,
+    "obligation_nonempty": 388,
+    "obligation_ok": 676,
+    "same_decision_as_standard": 587,
+    "duties_differ_from_standard_first": 6,
+    "standard_duty_missing": 1,
+    "duty_beyond_standard_first": 6
+   },
+   "authzforce": {
+    "policies": 150,
+    "requests": 2400,
+    "decision_ok": 2400,
+    "profile_decision_differs_from_standard": 11,
+    "obligation_compared": 601,
+    "obligation_nonempty": 330,
+    "obligation_ok": 601,
+    "same_decision_as_standard": 601,
+    "duties_differ_from_standard_first": 3,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 3
+   }
+  },
+  "indeterminate-rich-b": {
+   "policies": 250,
+   "requests_each": 16,
+   "seed": 15,
+   "balana": {
+    "policies": 250,
+    "requests": 4000,
+    "decision_ok": 4000,
+    "profile_decision_differs_from_standard": 237,
+    "sealed_exact_balana_compared": 2272,
+    "sealed_exact_balana_agrees": 2272,
+    "m1_profile_type_corrected_D8_PO": 11,
+    "obligation_compared": 1365,
+    "obligation_nonempty": 772,
+    "obligation_ok": 1365,
+    "same_decision_as_standard": 1227,
+    "duties_differ_from_standard_first": 37,
+    "standard_duty_missing": 6,
+    "duty_beyond_standard_first": 32
+   },
+   "authzforce": {
+    "policies": 250,
+    "requests": 4000,
+    "decision_ok": 4000,
+    "profile_decision_differs_from_standard": 11,
+    "obligation_compared": 1236,
+    "obligation_nonempty": 676,
+    "obligation_ok": 1236,
+    "same_decision_as_standard": 1236,
+    "duties_differ_from_standard_first": 8,
+    "standard_duty_missing": 0,
+    "duty_beyond_standard_first": 8
+   }
+  }
+ },
+ "facpl": {
+  "epsos": {
+   "requests": 1000,
+   "original_file": {
+    "balana": "refused: Balana could not load epSOS_policySet.xml",
+    "authzforce": "refused: lyHigherOrderFunction.createFunctionCallFromSubFunction(StandardHigherOrderBagFunctions.java:353) at org.ow2.authzforce.core.pdp.api.func.HigherOrderBagFunction"
+   },
+   "normal_form_equivalent": {
+    "decisions": [
+     1000,
+     1000
+    ],
+    "obligations": [
+     1000,
+     1000
+    ]
+   },
+   "normal_form": {
+    "balana": {
+     "refused": "Balana could not load facpl_epsos_nf.xml"
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 87,
+     "obligation_nonempty": 87,
+     "obligation_ok": 87,
+     "same_decision_as_standard": 87,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    }
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 87,
+    "with_obligations_first": 87,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   }
+  },
+  "alice-consent": {
+   "requests": 1000,
+   "original_file": {
+    "balana": "refused: Balana could not load AliceConsent.xml",
+    "authzforce": "refused: lyHigherOrderFunction.createFunctionCallFromSubFunction(StandardHigherOrderBagFunctions.java:353) at org.ow2.authzforce.core.pdp.api.func.HigherOrderBagFunction"
+   },
+   "normal_form_equivalent": {
+    "decisions": [
+     1000,
+     1000
+    ],
+    "obligations": [
+     1000,
+     1000
+    ]
+   },
+   "normal_form": {
+    "balana": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "sealed_exact_balana_compared": 1000,
+     "sealed_exact_balana_agrees": 1000,
+     "m1_profile_type_corrected_D8_PO": 0,
+     "obligation_compared": 355,
+     "obligation_nonempty": 355,
+     "obligation_ok": 355,
+     "same_decision_as_standard": 355,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 355,
+     "obligation_nonempty": 355,
+     "obligation_ok": 355,
+     "same_decision_as_standard": 355,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    }
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 355,
+    "with_obligations_first": 355,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   }
+  },
+  "alice-eprescription": {
+   "requests": 1000,
+   "original_file": {
+    "balana": "refused: Balana could not load AliceEPrescription.xml",
+    "authzforce": "refused: lyHigherOrderFunction.createFunctionCallFromSubFunction(StandardHigherOrderBagFunctions.java:353) at org.ow2.authzforce.core.pdp.api.func.HigherOrderBagFunction"
+   },
+   "normal_form_equivalent": {
+    "decisions": [
+     1000,
+     1000
+    ],
+    "obligations": [
+     1000,
+     1000
+    ]
+   },
+   "normal_form": {
+    "balana": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "sealed_exact_balana_compared": 1000,
+     "sealed_exact_balana_agrees": 1000,
+     "m1_profile_type_corrected_D8_PO": 0,
+     "obligation_compared": 355,
+     "obligation_nonempty": 355,
+     "obligation_ok": 355,
+     "same_decision_as_standard": 355,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 355,
+     "obligation_nonempty": 355,
+     "obligation_ok": 355,
+     "same_decision_as_standard": 355,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    }
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 355,
+    "with_obligations_first": 355,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   }
+  },
+  "alice-edispensation": {
+   "requests": 1000,
+   "original_file": {
+    "balana": "refused: Balana could not load AliceEDispensation.xml",
+    "authzforce": "refused: lyHigherOrderFunction.createFunctionCallFromSubFunction(StandardHigherOrderBagFunctions.java:353) at org.ow2.authzforce.core.pdp.api.func.HigherOrderBagFunction"
+   },
+   "normal_form_equivalent": {
+    "decisions": [
+     1000,
+     1000
+    ],
+    "obligations": [
+     1000,
+     1000
+    ]
+   },
+   "normal_form": {
+    "balana": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "sealed_exact_balana_compared": 1000,
+     "sealed_exact_balana_agrees": 1000,
+     "m1_profile_type_corrected_D8_PO": 0,
+     "obligation_compared": 355,
+     "obligation_nonempty": 355,
+     "obligation_ok": 355,
+     "same_decision_as_standard": 355,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 355,
+     "obligation_nonempty": 355,
+     "obligation_ok": 355,
+     "same_decision_as_standard": 355,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    }
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 355,
+    "with_obligations_first": 355,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   }
+  },
+  "patient-consent": {
+   "requests": 1000,
+   "original_file": {
+    "balana": "refused: Balana could not load patientConsent.xml",
+    "authzforce": "refused: lyHigherOrderFunction.createFunctionCallFromSubFunction(StandardHigherOrderBagFunctions.java:353) at org.ow2.authzforce.core.pdp.api.func.HigherOrderBagFunction"
+   },
+   "normal_form_equivalent": {
+    "decisions": [
+     1000,
+     1000
+    ],
+    "obligations": [
+     1000,
+     1000
+    ]
+   },
+   "normal_form": {
+    "balana": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "sealed_exact_balana_compared": 1000,
+     "sealed_exact_balana_agrees": 1000,
+     "m1_profile_type_corrected_D8_PO": 0,
+     "obligation_compared": 355,
+     "obligation_nonempty": 355,
+     "obligation_ok": 355,
+     "same_decision_as_standard": 355,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    },
+    "authzforce": {
+     "requests": 1000,
+     "decision_ok": 1000,
+     "profile_decision_differs_from_standard": 0,
+     "obligation_compared": 355,
+     "obligation_nonempty": 355,
+     "obligation_ok": 355,
+     "same_decision_as_standard": 355,
+     "duties_differ_from_standard_first": 0,
+     "standard_duty_missing": 0,
+     "duty_beyond_standard_first": 0
+    }
+   },
+   "cert_hier_S1_k16": {
+    "runs": 3000,
+    "decision_ok": 3000,
+    "obligation_ok": 3000,
+    "certificate_accepted": 3000,
+    "pd": 355,
+    "with_obligations_first": 355,
+    "first_differs_from_all": 0,
+    "first_differs_from_fc": 0
+   }
+  }
+ },
+ "summary": {
+  "authzforce_decision_mismatches": 0,
+  "authzforce_decision_ok": 33585,
+  "authzforce_duties_differ_from_standard_first": 23,
+  "authzforce_duty_beyond_standard_first": 23,
+  "authzforce_obligation_compared": 15408,
+  "authzforce_obligation_mismatches": 0,
+  "authzforce_obligation_nonempty": 4698,
+  "authzforce_obligation_ok": 15408,
+  "authzforce_profile_decision_differs_from_standard": 48,
+  "authzforce_requests": 33585,
+  "authzforce_same_decision_as_standard": 15408,
+  "authzforce_standard_duty_missing": 0,
+  "balana_decision_mismatches": 0,
+  "balana_decision_ok": 35547,
+  "balana_duties_differ_from_standard_first": 73,
+  "balana_duty_beyond_standard_first": 62,
+  "balana_m1_profile_type_corrected_D8_PO": 17,
+  "balana_obligation_compared": 16895,
+  "balana_obligation_mismatches": 0,
+  "balana_obligation_nonempty": 5064,
+  "balana_obligation_ok": 16895,
+  "balana_profile_decision_differs_from_standard": 871,
+  "balana_requests": 35547,
+  "balana_same_decision_as_standard": 16480,
+  "balana_sealed_exact_balana_agrees": 20467,
+  "balana_sealed_exact_balana_compared": 20467,
+  "balana_standard_duty_missing": 14,
+  "cert_hier": {
+   "runs": 54000,
+   "decision_ok": 54000,
+   "obligation_ok": 54000,
+   "certificate_accepted": 54000
+  },
+  "mismatch_examples": [],
+  "seconds": 1523.5
+ }
+}

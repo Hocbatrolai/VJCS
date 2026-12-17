@@ -1,0 +1,107 @@
+{
+ "quick": false,
+ "passed": 14,
+ "tests": 14,
+ "checks": 242687,
+ "seconds": 45.4,
+ "rows": [
+  {
+   "id": "T01",
+   "title": "closure bags and coarsening",
+   "status": "PASS",
+   "checks": 85388,
+   "seconds": 0.5
+  },
+  {
+   "id": "T02",
+   "title": "header constraints are sound",
+   "status": "PASS",
+   "checks": 12800,
+   "seconds": 0.6
+  },
+  {
+   "id": "T03",
+   "title": "two independent matchers",
+   "status": "PASS",
+   "checks": 44388,
+   "seconds": 0.7
+  },
+  {
+   "id": "T04",
+   "title": "AWS IAM fixed cases",
+   "status": "PASS",
+   "checks": 639,
+   "seconds": 0.1
+  },
+  {
+   "id": "T05",
+   "title": "IAM corpus: reference = tree = certificate",
+   "status": "PASS",
+   "checks": 20750,
+   "seconds": 12.2
+  },
+  {
+   "id": "T06",
+   "title": "U0 statistics reproduced",
+   "status": "PASS",
+   "checks": 27,
+   "seconds": 2.6
+  },
+  {
+   "id": "T07",
+   "title": "permissions-boundary layers",
+   "status": "PASS",
+   "checks": 721,
+   "seconds": 1.2
+  },
+  {
+   "id": "T08",
+   "title": "Cedar",
+   "status": "PASS",
+   "checks": 3267,
+   "seconds": 0.6
+  },
+  {
+   "id": "T09",
+   "title": "live engine and canonical trie",
+   "status": "PASS",
+   "checks": 62,
+   "seconds": 16.5
+  },
+  {
+   "id": "T10",
+   "title": "bitemporal as-of semantics",
+   "status": "PASS",
+   "checks": 2222,
+   "seconds": 3.5
+  },
+  {
+   "id": "T11",
+   "title": "workloads W2 and W3",
+   "status": "PASS",
+   "checks": 18,
+   "seconds": 0.8
+  },
+  {
+   "id": "T12",
+   "title": "result files",
+   "status": "PASS",
+   "checks": 54,
+   "seconds": 0.0
+  },
+  {
+   "id": "T13",
+   "title": "U3 package",
+   "status": "PASS",
+   "checks": 72320,
+   "seconds": 1.5
+  },
+  {
+   "id": "T14",
+   "title": "hygiene and seal",
+   "status": "PASS",
+   "checks": 31,
+   "seconds": 4.6
+  }
+ ]
+}

@@ -1,0 +1,1015 @@
+{
+ "tool": "src/u5b_four_way_check.py",
+ "seed": 20261213,
+ "verdict": "PASS",
+ "checks": {
+  "v21_verifiers/ is generated from the U3 sources": true,
+  "every bundle is accepted by every wire verifier": true,
+  "four-way agreement under WIRE v2.1 (Lean, Python, Java, Rust), line by line": true,
+  "agreement under WIRE v2.0 (Lean prediction, Python, Java, Rust; U3 binaries as shipped and rebuilt)": true,
+  "every honest certificate is accepted with the expected line": true,
+  "no regression: v2.0 and v2.1 differ on the unflagged first-applicable store only": true,
+  "exploit: every v2.0 verifier accepts the list of the v2.0 walk on the unflagged store under `all`": true,
+  "exploit: every v2.1 verifier rejects every certificate of the unflagged store (R_PAGE_PARSE)": true,
+  "exploit: with the flag, v2.0 and v2.1 accept the same line": true,
+  "exploit, root page inlined: v2.1 rejects the manifest (R_MANIFEST), v2.0 accepts": true,
+  "(B1) Pair vectors: Lean = Python on V, E, bag_free; every bag-free cut has E = V": true,
+  "key-read-once is not bag-free exactly when a two-key atom has one key read; E != V occurs there (Lean = Python)": true
+ },
+ "provenance": {
+  "java_v20_source_sha256": "6ab853ef092b55eaa6cda6fbfebc4d72cddcbcea38ebdbf4219f60c7c46af752",
+  "java_v21_source_sha256": "e73b77a29562d4321f470cd593bbef0494a296abba9215a834992b50aa9bb259",
+  "rust_v20_source_sha256": "8f2e9e3fdd2a6b24dc90b43690d736034b6a29faaa4551a98331cb4647e4ee6f",
+  "rust_v21_source_sha256": "69bead8bc5735ab4f0e04ad477b3f31deeee7fcc602cfce8feacb268ee71fd9c",
+  "rust_v20_shipped_exe_sha256": "fc1913bf880a1e8dcc0d0793549de50c764c3dc08c63189e40ddc5ff5c8538e1",
+  "java": "java version \"24.0.2\" 2025-07-15",
+  "javac_release": 21,
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)",
+  "lean": "4.36.0",
+  "lean_cases_sha256": "0471c41d7a0b0087a5a4d7a396e548d7b1c8f5f7fcc4ad0c87c60f4b228d5c35",
+  "v21_manifest": {
+   "generated_by": "src/u5b_make_v21.py",
+   "files": {
+    "StandaloneVerifier.java": {
+     "source": "03_u3_systems/src/java/StandaloneVerifier.java",
+     "source_sha256": "6ab853ef092b55eaa6cda6fbfebc4d72cddcbcea38ebdbf4219f60c7c46af752",
+     "sha256": "e73b77a29562d4321f470cd593bbef0494a296abba9215a834992b50aa9bb259",
+     "lines_added": 5,
+     "lines_removed": 1
+    },
+    "verifier.rs": {
+     "source": "03_u3_systems/src/rust/verifier.rs",
+     "source_sha256": "8f2e9e3fdd2a6b24dc90b43690d736034b6a29faaa4551a98331cb4647e4ee6f",
+     "sha256": "69bead8bc5735ab4f0e04ad477b3f31deeee7fcc602cfce8feacb268ee71fd9c",
+     "lines_added": 7,
+     "lines_removed": 1
+    },
+    "u3_ref_v21.py": {
+     "source": "03_u3_systems/src/u3_ref.py",
+     "source_sha256": "2d4f346dca6d25975ea9ab772ff6e495e767eb1a62914eb3bfe08d6139b5e757",
+     "sha256": "26fd4adb4bd682ab8e361e91856cfaa392375e2de90f059172d713b579ce92db",
+     "lines_added": 123,
+     "lines_removed": 3,
+     "also_reads": {
+      "01_u1_theory_compiler/src/u1_algebra.py": "1a3b34982da2a105963e93ad614be8e940c66df92f0174795fe74442aeee095e",
+      "03_u3_systems/src/u3_obl.py": "5088587eb0828d408c218c5cf44e12512cbcbfb29b4699e31b0e6df2e939d389"
+     }
+    }
+   }
+  }
+ },
+ "counts": {
+  "verdict_lines": 2899,
+  "bundles": 477,
+  "certificates": 2422,
+  "honest_certificates": 776,
+  "mutants_of_golden_fixed_sets": 1407,
+  "mutants_rejected": 1336,
+  "mutants_still_valid": 71,
+  "stream_bytes": 2493557,
+  "implementations_v21": [
+   "lean_v21",
+   "python_v21",
+   "java_v21",
+   "rust_v21"
+  ],
+  "implementations_v20": [
+   "lean_v20",
+   "python_v20",
+   "java_v20",
+   "rust_v20",
+   "java_v20_as_shipped_by_U3",
+   "rust_v20_as_shipped_by_U3"
+  ]
+ },
+ "disagreements_v21": [],
+ "disagreements_v21_count": 0,
+ "disagreements_v20": [],
+ "disagreements_v20_count": 0,
+ "lines_changed_by_v21": {
+  "count": 8,
+  "all_on_the_unflagged_first_applicable_store": true
+ },
+ "groups": {
+  "golden": {
+   "honest": {
+    "certificates": 18,
+    "accepted": 18,
+    "rejected": 0,
+    "reason_codes": {}
+   },
+   "golden: decision flipped": {
+    "certificates": 18,
+    "accepted": 0,
+    "rejected": 18,
+    "reason_codes": {
+     "12": 18
+    }
+   },
+   "golden: spurious obligation added": {
+    "certificates": 18,
+    "accepted": 0,
+    "rejected": 18,
+    "reason_codes": {
+     "15": 18
+    }
+   },
+   "golden: obligations stripped": {
+    "certificates": 17,
+    "accepted": 0,
+    "rejected": 17,
+    "reason_codes": {
+     "15": 17
+    }
+   },
+   "golden: decision-only against a pinned manifest": {
+    "certificates": 18,
+    "accepted": 0,
+    "rejected": 18,
+    "reason_codes": {
+     "2": 18
+    }
+   },
+   "golden: other witness semantics claimed": {
+    "certificates": 18,
+    "accepted": 0,
+    "rejected": 18,
+    "reason_codes": {
+     "2": 18
+    }
+   },
+   "golden: deepest page withheld": {
+    "certificates": 18,
+    "accepted": 0,
+    "rejected": 18,
+    "reason_codes": {
+     "12": 3,
+     "14": 15
+    }
+   },
+   "golden: last page tampered": {
+    "certificates": 18,
+    "accepted": 0,
+    "rejected": 18,
+    "reason_codes": {
+     "5": 18
+    }
+   }
+  },
+  "fixed": {
+   "honest": {
+    "certificates": 561,
+    "accepted": 561,
+    "rejected": 0,
+    "reason_codes": {}
+   },
+   "ob_strip": {
+    "certificates": 68,
+    "accepted": 0,
+    "rejected": 68,
+    "reason_codes": {
+     "15": 68
+    }
+   },
+   "ob_drop": {
+    "certificates": 59,
+    "accepted": 0,
+    "rejected": 59,
+    "reason_codes": {
+     "15": 59
+    }
+   },
+   "ob_alter": {
+    "certificates": 71,
+    "accepted": 0,
+    "rejected": 71,
+    "reason_codes": {
+     "15": 71
+    }
+   },
+   "other_mode": {
+    "certificates": 105,
+    "accepted": 0,
+    "rejected": 105,
+    "reason_codes": {
+     "2": 105
+    }
+   },
+   "foreign_page": {
+    "certificates": 77,
+    "accepted": 61,
+    "rejected": 16,
+    "reason_codes": {
+     "5": 16
+    }
+   },
+   "drop_page": {
+    "certificates": 95,
+    "accepted": 0,
+    "rejected": 95,
+    "reason_codes": {
+     "5": 46,
+     "12": 14,
+     "14": 35
+    }
+   },
+   "decision": {
+    "certificates": 112,
+    "accepted": 0,
+    "rejected": 112,
+    "reason_codes": {
+     "12": 112
+    }
+   },
+   "ob_add": {
+    "certificates": 108,
+    "accepted": 0,
+    "rejected": 108,
+    "reason_codes": {
+     "13": 15,
+     "15": 93
+    }
+   },
+   "dup_page": {
+    "certificates": 99,
+    "accepted": 0,
+    "rejected": 99,
+    "reason_codes": {
+     "4": 99
+    }
+   },
+   "decision_only": {
+    "certificates": 123,
+    "accepted": 0,
+    "rejected": 123,
+    "reason_codes": {
+     "2": 123
+    }
+   },
+   "tamper_page": {
+    "certificates": 76,
+    "accepted": 0,
+    "rejected": 76,
+    "reason_codes": {
+     "5": 76
+    }
+   },
+   "support_drop": {
+    "certificates": 55,
+    "accepted": 0,
+    "rejected": 55,
+    "reason_codes": {
+     "12": 32,
+     "14": 23
+    }
+   },
+   "bag_forged": {
+    "certificates": 74,
+    "accepted": 0,
+    "rejected": 74,
+    "reason_codes": {
+     "10": 74
+    }
+   }
+  },
+  "rule_L": {
+   "honest": {
+    "certificates": 63,
+    "accepted": 63,
+    "rejected": 0,
+    "reason_codes": {}
+   },
+   "rule L certificate under a manifest without the flag": {
+    "certificates": 63,
+    "accepted": 63,
+    "rejected": 0,
+    "reason_codes": {}
+   }
+  },
+  "sets": {
+   "honest": {
+    "certificates": 80,
+    "accepted": 80,
+    "rejected": 0,
+    "reason_codes": {}
+   },
+   "dup_page": {
+    "certificates": 16,
+    "accepted": 0,
+    "rejected": 16,
+    "reason_codes": {
+     "4": 16
+    }
+   },
+   "tamper_page": {
+    "certificates": 13,
+    "accepted": 0,
+    "rejected": 13,
+    "reason_codes": {
+     "5": 13
+    }
+   },
+   "decision_only": {
+    "certificates": 19,
+    "accepted": 0,
+    "rejected": 19,
+    "reason_codes": {
+     "2": 19
+    }
+   },
+   "decision": {
+    "certificates": 15,
+    "accepted": 0,
+    "rejected": 15,
+    "reason_codes": {
+     "12": 15
+    }
+   },
+   "other_mode": {
+    "certificates": 15,
+    "accepted": 0,
+    "rejected": 15,
+    "reason_codes": {
+     "2": 15
+    }
+   },
+   "foreign_page": {
+    "certificates": 18,
+    "accepted": 6,
+    "rejected": 12,
+    "reason_codes": {
+     "5": 12
+    }
+   },
+   "ob_add": {
+    "certificates": 16,
+    "accepted": 0,
+    "rejected": 16,
+    "reason_codes": {
+     "13": 11,
+     "15": 5
+    }
+   },
+   "ob_strip": {
+    "certificates": 2,
+    "accepted": 0,
+    "rejected": 2,
+    "reason_codes": {
+     "15": 2
+    }
+   },
+   "ob_alter": {
+    "certificates": 2,
+    "accepted": 0,
+    "rejected": 2,
+    "reason_codes": {
+     "15": 2
+    }
+   },
+   "ob_drop": {
+    "certificates": 3,
+    "accepted": 0,
+    "rejected": 3,
+    "reason_codes": {
+     "15": 3
+    }
+   },
+   "support_drop": {
+    "certificates": 17,
+    "accepted": 4,
+    "rejected": 13,
+    "reason_codes": {
+     "12": 12,
+     "14": 1
+    }
+   },
+   "drop_page": {
+    "certificates": 9,
+    "accepted": 0,
+    "rejected": 9,
+    "reason_codes": {
+     "5": 7,
+     "12": 2
+    }
+   },
+   "bag_forged": {
+    "certificates": 15,
+    "accepted": 0,
+    "rejected": 15,
+    "reason_codes": {
+     "10": 15
+    }
+   }
+  },
+  "fa_exploit": {
+   "the list of the v2.0 walk": {
+    "certificates": 12,
+    "accepted": 6,
+    "rejected": 6,
+    "reason_codes": {
+     "3": 6
+    }
+   },
+   "the list of the v2.1 walk": {
+    "certificates": 2,
+    "accepted": 0,
+    "rejected": 2,
+    "reason_codes": {
+     "3": 2
+    }
+   }
+  },
+  "pair": {
+   "honest": {
+    "certificates": 54,
+    "accepted": 54,
+    "rejected": 0,
+    "reason_codes": {}
+   },
+   "claim on the cut that reads no key": {
+    "certificates": 162,
+    "accepted": 0,
+    "rejected": 162,
+    "reason_codes": {
+     "12": 162
+    }
+   }
+  }
+ },
+ "fa_exploit": {
+  "policy": "first-applicable[R1: Deny + obligation, R2: Permit, R3: Deny + obligation, R4: Permit, R5: Deny + obligation], fan-out 2; the cut seals the split page of R4, R5",
+  "stores": {
+   "ordered flag set (as compiled)": {
+    "page_is_ordered": true,
+    "modes": {
+     "first": {
+      "V": [
+       "D"
+      ],
+      "walk_v20_returns": [
+       "ob-R1"
+      ],
+      "walk_v21_returns": [
+       "ob-R1"
+      ],
+      "W_as_v20_reads_the_page": [
+       "ob-R1"
+      ]
+     },
+     "fc": {
+      "V": [
+       "D"
+      ],
+      "walk_v20_returns": [
+       "ob-R1"
+      ],
+      "walk_v21_returns": [
+       "ob-R1"
+      ],
+      "W_as_v20_reads_the_page": [
+       "ob-R1"
+      ]
+     },
+     "all": {
+      "V": [
+       "D"
+      ],
+      "walk_v20_returns": [
+       "ob-R1"
+      ],
+      "walk_v21_returns": [
+       "ob-R1"
+      ],
+      "W_as_v20_reads_the_page": [
+       "ob-R1"
+      ]
+     }
+    }
+   },
+   "ordered flag removed": {
+    "page_is_ordered": false,
+    "modes": {
+     "first": {
+      "V": [
+       "D"
+      ],
+      "walk_v20_returns": [
+       "ob-R1"
+      ],
+      "walk_v21_returns": [
+       "ob-R1"
+      ],
+      "W_as_v20_reads_the_page": [
+       "ob-R1"
+      ]
+     },
+     "fc": {
+      "V": [
+       "D"
+      ],
+      "walk_v20_returns": [
+       "ob-R1"
+      ],
+      "walk_v21_returns": [
+       "ob-R1"
+      ],
+      "W_as_v20_reads_the_page": [
+       "ob-R1"
+      ]
+     },
+     "all": {
+      "V": [
+       "D"
+      ],
+      "walk_v20_returns": [
+       "ob-R1",
+       "ob-R3"
+      ],
+      "walk_v21_returns": [
+       "ob-R1"
+      ],
+      "W_as_v20_reads_the_page": [
+       "ob-R1",
+       "ob-R3",
+       "ob-R5"
+      ]
+     }
+    }
+   }
+  },
+  "certificates": [
+   {
+    "flagged": true,
+    "mode": "first",
+    "rule_l": false,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "0 D f3297e5b77487ccb",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb"
+   },
+   {
+    "flagged": true,
+    "mode": "first",
+    "rule_l": true,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "0 D f3297e5b77487ccb",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb"
+   },
+   {
+    "flagged": true,
+    "mode": "fc",
+    "rule_l": false,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "0 D f3297e5b77487ccb",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb"
+   },
+   {
+    "flagged": true,
+    "mode": "fc",
+    "rule_l": true,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "0 D f3297e5b77487ccb",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb"
+   },
+   {
+    "flagged": true,
+    "mode": "all",
+    "rule_l": false,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "0 D f3297e5b77487ccb",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb"
+   },
+   {
+    "flagged": true,
+    "mode": "all",
+    "rule_l": true,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "0 D f3297e5b77487ccb",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb"
+   },
+   {
+    "flagged": false,
+    "mode": "first",
+    "rule_l": false,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "3",
+    "python_v21": "3",
+    "java_v21": "3",
+    "rust_v21": "3"
+   },
+   {
+    "flagged": false,
+    "mode": "first",
+    "rule_l": true,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "3",
+    "python_v21": "3",
+    "java_v21": "3",
+    "rust_v21": "3"
+   },
+   {
+    "flagged": false,
+    "mode": "fc",
+    "rule_l": false,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "3",
+    "python_v21": "3",
+    "java_v21": "3",
+    "rust_v21": "3"
+   },
+   {
+    "flagged": false,
+    "mode": "fc",
+    "rule_l": true,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "lean_v21": "3",
+    "python_v21": "3",
+    "java_v21": "3",
+    "rust_v21": "3"
+   },
+   {
+    "flagged": false,
+    "mode": "all",
+    "rule_l": false,
+    "claims": [
+     "ob-R1",
+     "ob-R3"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D d8796e0c145d6878",
+    "python_v20": "0 D d8796e0c145d6878",
+    "java_v20": "0 D d8796e0c145d6878",
+    "rust_v20": "0 D d8796e0c145d6878",
+    "java_v20_as_shipped_by_U3": "0 D d8796e0c145d6878",
+    "rust_v20_as_shipped_by_U3": "0 D d8796e0c145d6878",
+    "lean_v21": "3",
+    "python_v21": "3",
+    "java_v21": "3",
+    "rust_v21": "3"
+   },
+   {
+    "flagged": false,
+    "mode": "all",
+    "rule_l": false,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.1 walk",
+    "lean_v20": "15",
+    "python_v20": "15",
+    "java_v20": "15",
+    "rust_v20": "15",
+    "java_v20_as_shipped_by_U3": "15",
+    "rust_v20_as_shipped_by_U3": "15",
+    "lean_v21": "3",
+    "python_v21": "3",
+    "java_v21": "3",
+    "rust_v21": "3"
+   },
+   {
+    "flagged": false,
+    "mode": "all",
+    "rule_l": true,
+    "claims": [
+     "ob-R1",
+     "ob-R3"
+    ],
+    "claim": "the list of the v2.0 walk",
+    "lean_v20": "0 D d8796e0c145d6878",
+    "python_v20": "0 D d8796e0c145d6878",
+    "java_v20": "0 D d8796e0c145d6878",
+    "rust_v20": "0 D d8796e0c145d6878",
+    "java_v20_as_shipped_by_U3": "0 D d8796e0c145d6878",
+    "rust_v20_as_shipped_by_U3": "0 D d8796e0c145d6878",
+    "lean_v21": "3",
+    "python_v21": "3",
+    "java_v21": "3",
+    "rust_v21": "3"
+   },
+   {
+    "flagged": false,
+    "mode": "all",
+    "rule_l": true,
+    "claims": [
+     "ob-R1"
+    ],
+    "claim": "the list of the v2.1 walk",
+    "lean_v20": "15",
+    "python_v20": "15",
+    "java_v20": "15",
+    "rust_v20": "15",
+    "java_v20_as_shipped_by_U3": "15",
+    "rust_v20_as_shipped_by_U3": "15",
+    "lean_v21": "3",
+    "python_v21": "3",
+    "java_v21": "3",
+    "rust_v21": "3"
+   }
+  ],
+  "root_page_inlined": [
+   {
+    "kind": "bundle",
+    "flagged": true,
+    "mode": "first",
+    "python_v21": "0",
+    "python_v20": "0",
+    "java_v20": "0",
+    "rust_v20": "0",
+    "java_v21": "0",
+    "rust_v21": "0",
+    "java_v20_as_shipped_by_U3": "0",
+    "rust_v20_as_shipped_by_U3": "0"
+   },
+   {
+    "kind": "cert",
+    "flagged": true,
+    "mode": "first",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb"
+   },
+   {
+    "kind": "bundle",
+    "flagged": true,
+    "mode": "fc",
+    "python_v21": "0",
+    "python_v20": "0",
+    "java_v20": "0",
+    "rust_v20": "0",
+    "java_v21": "0",
+    "rust_v21": "0",
+    "java_v20_as_shipped_by_U3": "0",
+    "rust_v20_as_shipped_by_U3": "0"
+   },
+   {
+    "kind": "cert",
+    "flagged": true,
+    "mode": "fc",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb"
+   },
+   {
+    "kind": "bundle",
+    "flagged": true,
+    "mode": "all",
+    "python_v21": "0",
+    "python_v20": "0",
+    "java_v20": "0",
+    "rust_v20": "0",
+    "java_v21": "0",
+    "rust_v21": "0",
+    "java_v20_as_shipped_by_U3": "0",
+    "rust_v20_as_shipped_by_U3": "0"
+   },
+   {
+    "kind": "cert",
+    "flagged": true,
+    "mode": "all",
+    "python_v21": "0 D f3297e5b77487ccb",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v21": "0 D f3297e5b77487ccb",
+    "rust_v21": "0 D f3297e5b77487ccb",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb"
+   },
+   {
+    "kind": "bundle",
+    "flagged": false,
+    "mode": "first",
+    "python_v21": "22",
+    "python_v20": "0",
+    "java_v20": "0",
+    "rust_v20": "0",
+    "java_v21": "22",
+    "rust_v21": "22",
+    "java_v20_as_shipped_by_U3": "0",
+    "rust_v20_as_shipped_by_U3": "0"
+   },
+   {
+    "kind": "cert",
+    "flagged": false,
+    "mode": "first",
+    "python_v21": "28",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v21": "28",
+    "rust_v21": "28",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb"
+   },
+   {
+    "kind": "bundle",
+    "flagged": false,
+    "mode": "fc",
+    "python_v21": "22",
+    "python_v20": "0",
+    "java_v20": "0",
+    "rust_v20": "0",
+    "java_v21": "22",
+    "rust_v21": "22",
+    "java_v20_as_shipped_by_U3": "0",
+    "rust_v20_as_shipped_by_U3": "0"
+   },
+   {
+    "kind": "cert",
+    "flagged": false,
+    "mode": "fc",
+    "python_v21": "28",
+    "python_v20": "0 D f3297e5b77487ccb",
+    "java_v20": "0 D f3297e5b77487ccb",
+    "rust_v20": "0 D f3297e5b77487ccb",
+    "java_v21": "28",
+    "rust_v21": "28",
+    "java_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb",
+    "rust_v20_as_shipped_by_U3": "0 D f3297e5b77487ccb"
+   },
+   {
+    "kind": "bundle",
+    "flagged": false,
+    "mode": "all",
+    "python_v21": "22",
+    "python_v20": "0",
+    "java_v20": "0",
+    "rust_v20": "0",
+    "java_v21": "22",
+    "rust_v21": "22",
+    "java_v20_as_shipped_by_U3": "0",
+    "rust_v20_as_shipped_by_U3": "0"
+   },
+   {
+    "kind": "cert",
+    "flagged": false,
+    "mode": "all",
+    "python_v21": "28",
+    "python_v20": "0 D d8796e0c145d6878",
+    "java_v20": "0 D d8796e0c145d6878",
+    "rust_v20": "0 D d8796e0c145d6878",
+    "java_v21": "28",
+    "rust_v21": "28",
+    "java_v20_as_shipped_by_U3": "0 D d8796e0c145d6878",
+    "rust_v20_as_shipped_by_U3": "0 D d8796e0c145d6878"
+   }
+  ]
+ },
+ "pair": {
+  "stats": {
+   "cuts": 324,
+   "cuts with an unread two-key atom": 234,
+   "bag-free cuts with an unread two-key atom": 93,
+   "bag-free cuts with an unread two-key atom and E = V": 93,
+   "cuts with an unread two-key atom, not bag-free": 141,
+   "cuts with an unread two-key atom, not bag-free, E != V": 38,
+   "bag-free cuts, E != V": 0,
+   "key-read-once cuts": 273,
+   "key-read-once cuts that are not bag-free": 90,
+   "key-read-once, not bag-free: a two-key atom has one key read": 90,
+   "key-read-once, not bag-free, E != V": 36,
+   "key-read-once without a half-read pair, not bag-free": 0
+  },
+  "lean": {
+   "name": "theorem4_pair_B1",
+   "checks": 3381,
+   "mismatches": 0,
+   "notes": [
+    "cuts whose Lean occurrence list equals that of the reference: 324",
+    "key-read-once cuts that are not bag-free (a two-key atom with one key read): 90, of which E(C) ≠ V(C): 36"
+   ]
+  },
+  "lean_headers": {
+   "name": "header_compiler_pair",
+   "checks": 169,
+   "mismatches": 0,
+   "notes": []
+  },
+  "stores": 9,
+  "vectors": "results/u5b_pair_vectors.json"
+ },
+ "seconds": {
+  "python_v21": 1.84,
+  "python_v20": 1.82,
+  "java_v20": 0.76,
+  "rust_v20": 0.16,
+  "java_v21": 0.79,
+  "rust_v21": 0.16,
+  "java_v20_as_shipped_by_U3": 0.78,
+  "rust_v20_as_shipped_by_U3": 0.09,
+  "lean": 2.53,
+  "total": 29.6
+ },
+ "scope": "The Lean executable reads the certificate at the level of U1 (canonical JSON pages) and checks links, the value set, the obligations and the v2.1 page rule; the wire bytes of the same certificate are produced by the transcoder of U3.  Signatures, transparency evidence and the binary decoders are compared among Python, Java and Rust only."
+}

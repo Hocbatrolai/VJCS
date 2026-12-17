@@ -1,0 +1,63 @@
+\section{Cut Certificates}\label{sec:cert}
+
+A certificate shows that every store consistent with the read pages decides alike.
+
+\subsection{Cuts and two values of a cut}
+
+\begin{definition}[Cuts and the abstract value]\label{def:cut}
+A cut for a request $r$ is a pair $C=(O,Q)$ of a set $O$ of opened pages, closed under parents, and a set $Q$ of read keys; the known keys are $\xi\cup Q$. A slot is sealed when its page is not in $O$. Atoms whose keys are all known take their value; every other atom takes its static set, $\{\Tv,\Fv\}$, or $\{\Tv,\Fv,\Uv\}$ when it can be Indeterminate, and formulas are evaluated on sets. The header set of a slot under the fold $p$ is
+(H1) $\{1_p\}$ if a constraint of $\own$ is violated by the known bags;
+(H2) otherwise $\lm$, if the slot is sealed and a constraint of $\lift$ is violated;
+(H3) otherwise $m$, if the slot is sealed;
+(H4) otherwise the set computed from the opened page: all products of the header sets of its slots, then $\fin$, then $\Ffive$ (which adds $\psi(d)$ to a possible $d\in\{\Pm,\Dn\}$ while a key of a fallible assignment is unread, and replaces $d$ when the assignment is known to fail), then $\Tsev$ over the possible target values, then $\gamma_p$.
+The abstract value $\VC$ is the header set of the root slot, and the checker accepts $d$ when $\VC=\{d\}$.
+\end{definition}
+
+\begin{definition}[Worlds and the exact value]\label{def:exact}
+A world of $C$ is a pair $(\rho,\varsigma)$: $\rho$ gives a bag to every key and agrees with $r$ on the known keys, and $\varsigma$ picks for every sealed slot reachable through opened pages an element of its header set under $\rho$, that is, by (H1)--(H3) with every key known. The value of a world evaluates the opened pages on $\rho$ with the sealed slots contributing $\varsigma$. The exact value $\EC$ is the set of the values of all worlds; equivalently, $\EC=\bigcup_\rho V(C[\rho])$, where $C[\rho]$ reads every key as in $\rho$, since every sealed slot occurs once and every step of the evaluation acts element by element.
+\end{definition}
+
+$\EC$ is what a checker that reasons perfectly about the disclosed pages can conclude: it sees the opened pages and the known bags, and of a sealed subtree only its header.
+
+\begin{theorem}[Two-step cut soundness]\label{thm:sound}
+Let the index be built in mode (i) or (ii) from families that satisfy (F1)--(F3); it suffices that every slot satisfies the four header invariants these modes establish, Lemma~\ref{lem:inv}(a) and (c), Lemma~\ref{lem:own} and the last claim of Lemma~\ref{lem:nastrict}. For every request $r$ and every cut $C$ for $r$, $\sem{\mathrm{root}}(r)\in\EC\subseteq\VC$. In particular a certificate accepted by the checker carries the decision of the standard.
+\end{theorem}
+
+\begin{proof}
+\emph{The true evaluation is a world.} Take $\rho=r$ and let $\varsigma$ pick the true contribution of each sealed slot. It lies in the header set of the slot under $r$: in case (H1) by Lemma~\ref{lem:own} for a rule or policy, and for a split slot because each member then has a violated constraint and contributes the unit by Lemmas~\ref{lem:own} and~\ref{lem:nastrict}; in case (H2) by Lemma~\ref{lem:nastrict}; in case (H3) by Lemma~\ref{lem:inv}(a). Evaluating the opened pages on $r$ with these contributions is the standard semantics, split pages included by (F1).
+
+\emph{$\EC\subseteq\VC$.} It suffices that reading keys only shrinks header sets, $V(C[\rho])\subseteq\VC$. An atom that becomes known takes one value of its static set. A slot that enters (H1) contributes $\{1_p\}$; before, it was in (H3) with $1_p\in m$ by Lemma~\ref{lem:inv}(b), or in (H4), where its target held the false match of Lemma~\ref{lem:own} and so already admitted $\NA$ and the unit. A slot that enters (H2) moves from $m$ to $\lm\subseteq m$. The $\Ffive$ step replaces $\{d,\psi(d)\}$ by one of the two, and every other step is an element-wise image of smaller sets.
+\end{proof}
+
+The proof compares no two decisions, which is why it needs no monotonicity: a bracket between a lower and an upper bound would need an order in which the combined value is a join, and first-applicable and only-one-applicable have none.
+
+\begin{proposition}[Monotonicity and greedy minimality]\label{prop:mono}
+If $C\subseteq C'$ (more pages opened, more keys read), then $V(C')\subseteq\VC$. Hence one pass of greedy deletion over a certificate, from the deepest pages upward, returns an inclusion-minimal certificate.
+\end{proposition}
+
+\begin{proof}
+Reading a key shrinks $\VC$ as in Theorem~\ref{thm:sound}. Opening a sealed slot replaces $m$, or $\lm$, by the set computed from the page with its slots at their header sets, which is contained in $m$ because $m$ is the same computation with larger inputs, and in $\lm$ when (H2) applied, because a violated lifted constraint puts every slot of the page in (H1) or (H2) with the unit as its only element. For the second claim, an element that a pass cannot delete from $C_1$ stays undeletable from every later $C_2\subseteq C_1$, since $V(C_2-x)\supseteq V(C_1-x)\neq\{d\}$.
+\end{proof}
+
+\subsection{When the cheap test is exact}\label{sec:exact}
+
+The abstract test treats the occurrences of an unread key as independent. The next condition says when this costs nothing.
+
+\begin{definition}[Occurrences, rich atoms, bag-free cuts]\label{def:bagfree}
+Let $C$ be a cut and $k$ an unread key. The occurrences of $k$ are (a) every occurrence of an atom that reads $k$ in a target or condition of an opened page, repetitions counted; (b) every assignment of an opened page that can fail on $k$; and (c) every constraint on $k$ in the $\own$ or $\lift$ set of a sealed slot. A one-key atom is \emph{rich} when every value of its static set is its value on some bag, and a two-key atom when every such value is attained on some pair of bags. The cut is \emph{bag-free} when every two-key atom with an unread key satisfies (B1), and every unread key $k$ with a one-key occurrence of kind (a) or (b) satisfies (B2) or (B3):
+(B1) \emph{Pair}: the two keys of the atom differ, both are unread, and neither has another occurrence;
+(B2) \emph{Single}: $k$ has one occurrence of kind (a) or (b), a one-key atom or an assignment, and if it also has occurrences of kind (c), that occurrence is an existential atom (\texttt{match}, \texttt{is\_in} or \texttt{member} without MustBePresent) and every constraint set of kind (c) is non-empty;
+(B3) \emph{Free}: the occurrences of kind (a) are distinct existential one-key atoms $\alpha_1,\dots,\alpha_n$, $n\ge 2$, there is none of kind (b), every $\alpha_i$ has a private witness (a value that passes $\alpha_i$ and no other $\alpha_j$), and every constraint set of kind (c) contains, for every $i$, a value that passes no test other than possibly $\alpha_i$.
+\end{definition}
+
+\begin{theorem}[Bag-free exactness]\label{thm:exact}
+On an index built in mode (i) or (ii), if $C$ is bag-free and every atom occurrence on an unread key is rich, then $\EC=\VC$. In particular the linear-time test is exact on $C$: $\VC=\{d\}$ if and only if $\EC=\{d\}$.
+\end{theorem}
+
+\begin{proof}
+$\EC\subseteq\VC$ is Theorem~\ref{thm:sound}. Set evaluation chooses independently a value in the static set of every atom occurrence on an unread key, whether every fallible assignment fails, and an element of $m$ for every sealed slot not in (H1) or (H2), and evaluates. We show that every joint choice is the value of a world, key by key, which is enough because the bags of different keys are chosen independently and every occurrence belongs to one key or to the two keys of one pair. A key with occurrences of kind (c) only gets the empty bag, which violates no constraint. Under (B1) richness gives a pair of bags for each wanted value of the atom. Under (B2) richness gives a bag with the wanted value; when the occurrence is an existential atom wanted true and $k$ also has sealed constraints $S_1,\dots,S_q$, the bag holds a witness of the atom and one element of each $S_j$, and when it is wanted false the empty bag violates nothing. Under (B3), for wanted values $b_1,\dots,b_n$, not all false, fix $i_0$ with $b_{i_0}=\Tv$; the bag holds the private witness of every $\alpha_i$ with $b_i=\Tv$ and, for every sealed set $S$, a value of $S$ that passes no test other than possibly $\alpha_{i_0}$. No sealed constraint is then violated, so every sealed slot stays in (H3) and may take any element of its mask.
+\end{proof}
+
+The syntax of an atom decides richness: an equality match, every comparison of an integer with a constant, \texttt{is\_in}, a Boolean one-and-only test, membership in a non-empty constant set and every two-key atom are rich. The test \texttt{string-less-than}$(x,s)$ is rich exactly when $s$ is not the empty string, the least string. Richness, and the condition that both keys of a pair be unread, surfaced while mechanizing our first statement (Section~\ref{sec:lean}). For \texttt{string-less-than}$(\textit{one-and-only}(k),\texttt{""})$ the reference checker computes $\VC=\{\Dn,\IP,\Pm\}$ on a key-read-once cut whose exact value is $\{\Dn,\IP\}$. On the vectors built for pairs, ⟦pair_kro_nbf⟧ of ⟦pair_cuts⟧ cuts have a single occurrence per unread key through a half-read pair, and ⟦pair_kro_ne⟧ of them have $\EC\neq\VC$; such a cut is sound but may stop late.
+
+Outside the bag-free class the gap is unbounded: with a Permit rule whose condition is $\bigwedge_{i\le n}(g_i\vee\neg g_i)$ over $n$ distinct unread keys, followed by a Deny rule under first-applicable, $\EC=\{\Pm\}$ after two pages while $\VC$ needs $n+2$. On the traces of our provers this does not occur: ⟦exact_bf⟧ of ⟦exact_cuts⟧ cuts are bag-free against ⟦exact_ro⟧ that have a single occurrence per unread key. Enumeration of the completions, which finished on all but ⟦exact_noenum⟧ cuts, found no request on which an exact checker would have stopped earlier (Section~\ref{sec:pages}).

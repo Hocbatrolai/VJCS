@@ -1,0 +1,94 @@
+%% main.tex of the VJCS manuscript. build_latex.py writes this file from source_main/*.tex and fills every
+%% number from the result files of U1 to U5c; edit the sources and rebuild instead of this file.
+%% The file is plain ASCII and compiles with pdfLaTeX (Overleaf) and with Tectonic (XeTeX).
+\documentclass{ws-vjcs}
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11in}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{algpseudocode}
+\usepackage[super,sort,compress]{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Certifying Access Decisions from Partial Evidence in Hierarchical and Bitemporal Policy Stores},
+  pdfauthor={Duc-Hieu Nguyen}, pdfcreator={Duc-Hieu Nguyen}, pdfproducer={Duc-Hieu Nguyen},
+  pdfsubject={Vietnam Journal of Computer Science},
+  pdfkeywords={access control, XACML, authorization certificates, bitemporal policy stores, computational complexity, mechanized proofs}}
+
+% Results of one kind are numbered through the paper (Theorem 1, Theorem 2, ...).
+\counterwithout{theorem}{section}
+\counterwithout{lemma}{section}
+\counterwithout{proposition}{section}
+\counterwithout{corollary}{section}
+\counterwithout{definition}{section}
+\counterwithout{remark}{section}
+
+% Ruled algorithm boxes; the class keeps the name "algorithm" for a theorem-like environment.
+\floatstyle{ruled}
+\newfloat{algobox}{tbp}{loa}
+\floatname{algobox}{Algorithm}
+\algrenewcommand\algorithmiccomment[1]{\hfill{\footnotesize\itshape #1}}
+\algrenewcommand\alglinenumber[1]{\footnotesize #1:}
+
+\makeatletter
+\def\ccode#1{\par\vspace*{8pt}{\authorfont{\leftskip18pt\rightskip\leftskip\noindent #1\par}}\par}
+\makeatother
+\hfuzz=0.5pt
+
+% Notation
+\newcommand{\NA}{\mathsf{NA}}
+\newcommand{\Pm}{\mathsf{P}}
+\newcommand{\Dn}{\mathsf{D}}
+\newcommand{\IP}{\mathsf{IP}}
+\newcommand{\ID}{\mathsf{ID}}
+\newcommand{\IDP}{\mathsf{IDP}}
+\newcommand{\Tv}{\mathsf{T}}
+\newcommand{\Fv}{\mathsf{F}}
+\newcommand{\Uv}{\mathsf{U}}
+\newcommand{\Vsix}{V_6}
+\newcommand{\VC}{V(C)}
+\newcommand{\EC}{E(C)}
+\newcommand{\Con}{\mathrm{Con}}
+\newcommand{\own}{\mathit{own}}
+\newcommand{\lift}{\mathit{lift}}
+\newcommand{\lm}{\mathit{lm}}
+\newcommand{\fin}{\varphi}
+\newcommand{\comb}{\mathrm{comb}}
+\newcommand{\Tsev}{\mathrm{T7}}
+\newcommand{\Ffive}{\mathrm{F5}}
+\newcommand{\Ob}{\mathrm{Ob}}
+\newcommand{\sem}[1]{[\![#1]\!]}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\Leanus}{\textunderscore\allowbreak}
+\newcommand{\Lean}[1]{{\let\_\Leanus\texttt{#1}}}
+
+\begin{document}
+
+\markboth{D.-H. Nguyen {\it et al.}}{Certified Access Decisions from Partial Evidence}
+
+\catchline{0}{0}{0000}{}{}
+
+\title{Certifying Access Decisions from Partial Evidence\\in Hierarchical and Bitemporal Policy Stores}
+
+\author{Duc-Hieu Nguyen$^{*}$, Ba-Sang Nguyen, Quoc-Trung Bui,\\Van-Thanh Do, Anh-Vu Nguyen, and Nhu-Dat Do}
+
+\address{Academy of Cryptography Techniques, Hanoi 12510, Vietnam\\
+ndhieu@actvn.edu.vn, CT090338@actvn.edu.vn, CT080257@actvn.edu.vn,\\
+CT080251@actvn.edu.vn, CT090350@actvn.edu.vn, CT090111@actvn.edu.vn\\
+$^{*}$Corresponding author}
+
+\maketitle
+
+\pub{Received (Day Month Year)}{Revised (Day Month Year)}
+
+\begin{abstract}
+A decision point reading a large policy store page by page may stop once nothing unread can change its answer. We certify such stops for XACML 3.0 (six decision values, ten combining algorithms, obligations) and for AWS IAM and Cedar, over bitemporal stores published as signed epochs. Sealed headers bound what each unread subtree can contribute; a verifier accepts once one value remains. Exact stopping is coNP-complete and minimum certificates are NP-complete, yet the linear-time test is exact on bag-free cuts, ⟦abs_bagfree⟧ of all cuts in our traces. Lean 4 proofs cover all ⟦abs_main⟧ main results (hardness of the source problems cited) and refuted ⟦lean_cex_w⟧ earlier statements. With AWS IAM permissions boundaries, an earlier header rule certified false Permits for ⟦abs_boundary⟧ of requests. Over a real Vietnam to Hong Kong link, latency tracks round trips, so caching upper index levels helps more than reading fewer pages.
+
+\keywords{Access control; XACML; authorization certificates; bitemporal policy stores; computational complexity; mechanized proofs.}
+
+\ccode{AMS Subject Classification: 68P27, 68Q17, 68V15, 03B50}
+\end{abstract}
+

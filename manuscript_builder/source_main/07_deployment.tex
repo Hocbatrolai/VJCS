@@ -1,0 +1,104 @@
+\section{Deployment: Profiles, Wire Format, Epochs}\label{sec:deploy}
+
+\begin{figure}[t]
+\centerline{\includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}}
+\caption{Architecture. A publisher compiles policies and bitemporal facts into a $k$-ary index with sealed headers, signs one manifest per epoch and appends it to a transparency log whose leaf position is bound to the epoch. Three profiles reach the same verifier: a prover builds the cut (V), the enforcement point walks the index through private information retrieval (P), or it checks the log and witnesses once per epoch (T).}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Threat model and three profiles}
+
+The publisher, which owns the policy, is trusted to sign what it means; the store that serves pages, the prover that assembles certificates and the network are not (Figure~\ref{fig:arch}). Table~\ref{tab:threats} lists five threats and the defense against each. Profile V (verifiable) is the default: an untrusted prover builds the cut, either in one round trip (one-shot) or by letting the enforcement point fetch pages lazily, and the enforcement point checks it. Profile P (store-private) lets the enforcement point walk the index itself and fetch every page through single-server private information retrieval, a fixed number $c$ of queries per decision, each page padded to the largest page $B_{\max}$ of the epoch, so that the store learns nothing about the request. Profile T (transparent) adds an RFC~9162 log of manifests with witness cosignatures, checked once per epoch.\cite{rfc9162,syta16} The profiles differ in what they reveal: a one-shot request sends the raw request to the prover, whereas a lazy walk reveals only which page hashes are fetched.
+
+\begin{table}[t]
+\tbl{Threats and defenses. The bound of A1 is per query and counts what the size of a response can carry; the transfer time of a size class is not hidden by pacing.\label{tab:threats}}
+{\setlength{\tabcolsep}{3pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}L{2.3cm}L{2.3cm}L{4.5cm}L{2.9cm}@{}}\toprule
+Threat & Adversary & Defense & Guarantee\\\colrule
+A1 size and time & observer of the transport & page count padded to a power of $b$, pages to $B_{\max}$, fixed-width headers, paced answers & $\le\log_2 m$ bits per query (Theorem~\ref{thm:pad})\\
+A2 forged evidence & prover, store, network & hash chain to the signed root; bags derived from the raw request & standard decision (Theorem~\ref{thm:sound})\\
+A3 stale epoch & replaying server & epoch and watermark in the manifest, pinned checkpoint & append-only view of the log\\
+A4 split view & equivocating publisher & log position bound to the epoch; witness quorum $|\mathit{trusted}|+f<2t$ & one manifest per epoch (Theorem~\ref{thm:binding})\\
+A5 obligation suppression & prover & witness semantics pinned in the manifest & exact duties (Theorem~\ref{thm:obl})\\\botrule
+\end{tabular*}}
+\end{table}
+
+\subsection{The Cert-Hier Wire Format}\label{sec:wire}
+
+WIRE v2.2 fixes the bytes. Every SHA-256 input starts with a domain byte, \texttt{0x00} for a log leaf, \texttt{0x01} for an interior node of an RFC~9162 tree, \texttt{0x02} for a policy page and \texttt{0x03} for a key-table leaf, so no object can pass for another. The manifest binds the store, the epoch, the recorded-time watermark, the fan-out, the header mode, the pinned witness semantics and the root header, optionally with the root page itself (\texttt{root\_inline}) and the root of an append-only key table. A verifier receives the raw request and derives every bag itself, prefix and ancestor bags included (Lemma~\ref{lem:closure}); a bag supplied by a prover is compared, never trusted. Cedar leaf expressions are raw inputs that the enforcement point evaluates with its own Cedar evaluator. Padded transport messages have fixed-width headers (Theorem~\ref{thm:pad}). Algorithm~\ref{alg:verify} fixes the order of checks, and every refusal has a reason code.
+
+\begin{algobox}[t]
+\caption{Verify: an epoch bundle once per epoch, then a certificate per request.}\label{alg:verify}
+\begin{algorithmic}[1]
+\Require trust anchors (publisher key; log key, witness keys, threshold $t$, first epoch $e_0$, tolerated faults $f$), pinned checkpoint, bundle, raw request, certificate
+\State refuse the anchors if one witness key has two names or $|\mathit{trusted}|+f\ge 2t$ (rule 2.2-a)
+\State decode the bundle; check the Ed25519 signature on the manifest\cite{rfc8032} under one rule: canonical point encodings, $S<L$, and $[S]B=R+[k]A$ without cofactor
+\State with \texttt{root\_inline}, check that the hash of the inlined root page is the root hash
+\State Profile T: check the log signature of the checkpoint and at least $t$ valid cosignatures of trusted witnesses; check that the manifest of epoch $e$ is the leaf $e-e_0$ (rule 2.2-b), its inclusion, and consistency from the pinned checkpoint
+\State decode the request and the certificate; refuse a witness semantics other than the pinned one
+\State check that page hashes ascend, that every page decodes, that a first-applicable page is ordered, and that every page links to the signed root through disclosed pages
+\State check key-table proofs; derive the bags of $\xi$ and of the support keys from the raw request
+\State \textbf{if} $\VC\neq\{d\}$ \textbf{or} Algorithm~\ref{alg:ob} does not return the claimed list \textbf{then} refuse \textbf{else} accept $d$ and the list
+\end{algorithmic}
+\end{algobox}
+
+\subsection{Padding and pacing}\label{sec:padding}
+
+A certificate of $s$ pages is sent as $B_b(s)$ pages, the least power of $b$ not below $s$, each page padded to $B_{\max}$ bytes.
+
+\begin{theorem}[Padding]\label{thm:pad}
+Let $b\ge 2$. For certificates of at most $b^K$ pages, $B_b$ takes exactly $K+1$ values; the capped count $\min(N,B_b(s))$ of a cap of $N$ pages takes at most $\lceil\log_b N\rceil+1$; a padded frame with fixed-width headers has one of $K+1$ lengths, equal for equal padded counts; and over $q$ queries the sequence of lengths is one of $(K+1)^q$ words. Hence the length of a response carries at most $\log_2 m$ bits about the hidden state of the store, where $m$ is the number of lengths.
+\end{theorem}
+
+\begin{proof}
+$B_b(s)=b^{\lceil\log_b s\rceil}$ for $s\ge 1$ and $B_b(0)=1$, so its values are $b^0,\dots,b^K$, and the frame length is a function of $B_b(s)$ when every header has a fixed width. A random variable with $m$ outcomes has entropy at most $\log_2 m$, which bounds the mutual information with any hidden state.
+\end{proof}
+
+The fixed width is necessary: with $b=2$, certificates of nine and ten pages share the padded count $2^4$, yet a decimal page-count field gives their frames different lengths, so the frame takes more than $K+1$ lengths.
+
+\begin{corollary}[Paced answers]\label{cor:paced}
+If an answer leaves a fixed time $\Delta$ after its request whenever the computation takes at most $\Delta$, its release time is a function of the padded count, and the timing channel adds nothing to the bound of Theorem~\ref{thm:pad}.
+\end{corollary}
+
+\begin{corollary}[Cost of padding]\label{cor:overhead}
+For $b\ge 2$ and $s\ge 1$, $s\le B_b(s)\le b(s-1)+1<bs$: padding to a power of two at most doubles the pages.
+\end{corollary}
+
+\subsection{Cached index levels and the hybrid strategy}\label{sec:tiers}
+
+On a network a lazy walk pays one round trip per batch of pages it fetches, and its batches follow the index depth. An enforcement point can keep the upper levels of the index: the root page arrives with the manifest, and the next levels can be fetched once per epoch and checked against the hashes in their parent slots.
+
+\begin{proposition}[Tier law]\label{prop:tier}
+Fix a deterministic batch strategy and a collision-free hash check. With the first $L\ge 1$ index levels held locally, the round trips of a request are exactly its batches, in the run without cache, whose deepest page lies at level $L$ or below; with $L=0$ they are all its non-empty batches. Hence, for $L\ge 1$, and for $L=0$ when every batch is non-empty, $\mathrm{rt}(L)-\mathrm{rt}(L+1)=\mathrm{profile}(L)$, the mean number of batches whose deepest page is at level $L$; $\mathrm{rt}$ is non-increasing in $L$ and vanishes when every level is held.
+\end{proposition}
+
+\begin{proof}
+A cached page passes the same hash check and feeds the same selection logic as a fetched one, so the sequence of batches does not depend on $L$; a batch needs the network exactly when one of its pages is not held, that is, when its deepest page lies at level $L$ or below. The boundary case $L=0$ counts every batch, empty ones included, which is why the closed form needs $L\ge 1$ or non-empty batches.
+\end{proof}
+
+Caching level $l$ pays when $N\cdot\mathrm{RTT}\cdot\mathrm{profile}(l)>\mathrm{RTT}+\mathrm{bytes}(l)/\mathrm{bandwidth}$ for $N$ requests per epoch. The hybrid strategy HYB decides locally from the held levels when they certify the decision and sends a one-shot request otherwise.
+
+\begin{proposition}[HYB]\label{prop:hyb}
+HYB returns the standard decision, agrees with the one-shot strategy, needs at most one round trip, needs none exactly when the held levels certify the decision, and a local decision is stable under every larger cut.
+\end{proposition}
+
+\begin{proof}
+The local test is Theorem~\ref{thm:sound} on a cut of held pages, and stability is Proposition~\ref{prop:mono}; otherwise HYB is the one-shot strategy.
+\end{proof}
+
+\subsection{Epochs, logs and split views}\label{sec:epochs}
+
+A bitemporal store publishes one manifest per epoch, an interval of recorded time; valid time is the request attribute \texttt{vtime}, so a query \emph{as of} $(v,t)$ uses the last manifest published by $t$ with $\mathit{vtime}=v$. The facts are kept in a canonical ⟦trie_k⟧-ary radix trie whose leaves are content-addressed, so the store is a function of its set of facts.
+
+\begin{proposition}[Epoch maintenance]\label{prop:epoch}
+On a canonical $k$-ary trie of depth $D$, updating the pages of a batch of $\Delta$ changed keys gives at every node the hash of a full rebuild; maintained epoch after epoch it ends at the full rebuild of the final store, whatever the grouping of the events into epochs; and the rehashed nodes are among the $\Delta D+1$ on the changed paths, exactly that many when the changed keys start with different digits.
+\end{proposition}
+
+\begin{theorem}[End-to-end binding]\label{thm:binding}
+Assume a collision-free hash with the four domain bytes, injective encodings of pages and manifests, and unforgeable signatures. Then (a) RFC~9162 inclusion and consistency proofs are sound and complete, and an enforcement point that pins checkpoints sees an append-only log; (b) if the leaf index of every manifest of epoch $e$ is $e-e_0$ and the witness threshold $t$ satisfies $|\mathit{trusted}|+f<2t$, counting distinct trusted witnesses of which at most $f$ are corrupt, then two enforcement points with the same anchors never accept different manifests of one epoch; (c) every certificate accepted under such a manifest carries the decision, obligations and advice of the store that the publisher signed (Theorems~\ref{thm:sound} and~\ref{thm:obl}).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(a) follows from the recursive definitions of the RFC by induction on tree size, with collision freedom making the hash of a tree injective. For (b), two accepted checkpoints carry $t$ valid cosignatures each among $|\mathit{trusted}|$ witnesses, so they share more than $f$ witnesses when $|\mathit{trusted}|+f<2t$, hence an honest one, who cosigns only consistent heads; consistency puts both manifests in one log, and the position rule puts both at leaf $e-e_0$. (c) composes the hash chain of Algorithm~\ref{alg:verify} with the two theorems.
+\end{proof}
+
+Without the position rule the theorem is false for any hash function. A log that holds two manifests of epoch ⟦sv_epoch⟧ at leaves ⟦sv_leaf_a⟧ and ⟦sv_leaf_b⟧ under one checkpoint cosigned by ⟦sv_witnesses_w⟧ of ⟦sv_witnesses_w⟧ witnesses (threshold ⟦sv_threshold_w⟧) lets two enforcement points accept different manifests. All ⟦sv_configs_w⟧ verifier configurations of WIRE v2.0 and v2.1 that we ran (Python, Java and Rust, the binaries first shipped, and two pinned runs) accept both. WIRE v2.2 puts both conditions into the three verifiers. The anchors carry $e_0$ and $f$; rule 2.2-a refuses anchors that break the quorum condition or give one key two names, so ⟦sv_witnesses_w⟧ witnesses with threshold ⟦sv_threshold_w⟧ tolerate $f=0$ only, and rule 2.2-b refuses a manifest of epoch $e$ that is not the leaf $e-e_0$. On the log above all three accept leaf ⟦sv_leaf_a⟧ and refuse leaf ⟦sv_leaf_b⟧. A second manifest of an epoch logged one to three leaves after the first is refused in ⟦v22_family⟧ of ⟦v22_family⟧ bundles that v2.1 accepts, and of each of ⟦v22_pairs⟧ pairs of manifests of one epoch exactly one is accepted; elsewhere v2.2 agrees with v2.1 (ESM, Section~S4).

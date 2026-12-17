@@ -1,0 +1,114 @@
+{
+ "bundle": {
+  "built_utc": "2026-12-13T06:08:32Z",
+  "javac": "--release 21 -encoding UTF-8",
+  "class_file_major_version": 65,
+  "classes": 41,
+  "stores": [
+   "cedar_photoapp_k16",
+   "cedar_photoapp_k2",
+   "cedar_streaming_service_k16",
+   "cedar_streaming_service_k2",
+   "cedar_tax_preparer_k16",
+   "cedar_tax_preparer_k2",
+   "conference3_k16",
+   "conference3_k2",
+   "continue-a_k16",
+   "continue-a_k2",
+   "gpms_k16",
+   "gpms_k2",
+   "iam_bundle_k16",
+   "iam_bundle_k2",
+   "iam_corpus_1729_identities_k16",
+   "iam_corpus_1729_identities_k2",
+   "iam_identity_3_policies_k16",
+   "iam_identity_3_policies_k2",
+   "itrust3-10_k16",
+   "itrust3-10_k2",
+   "kmarket-hier_k16",
+   "kmarket-hier_k2",
+   "uci_asof_first_150000_events_k16",
+   "uci_asof_first_150000_events_k2",
+   "xacml_itrust3_40_k16",
+   "xacml_itrust3_40_k2"
+  ],
+  "stores_tar_gz_bytes": 27354976,
+  "e6_tar_gz_bytes": 675745,
+  "scenario_a": {
+   "verdict_lines": 29213,
+   "frames_bytes": 51639094,
+   "accepted": 9920,
+   "expected_sha256": "45e9ebf6423bf509323254e392ffcb91d45cfc4ceb8cb2033293be35a0b39223"
+  },
+  "test_keys": "derived from public labels (experiment data only); the TLS keystore is generated on the VM",
+  "files": 24,
+  "bytes": 83480963
+ },
+ "shell": "Git for Windows bash",
+ "platform": "win32",
+ "absolute_paths_in_bundle": [],
+ "scenario_a": {
+  "exit": 0,
+  "pass": true,
+  "output": [
+   "java version \"24.0.2\" 2025-07-15",
+   "== Scenario A: bit-for-bit against the Windows record",
+   "bundle files: SHA256SUMS OK",
+   "Java verifier: 29213 verdict lines identical",
+   "rustc -O: 2.5 s, 0 crates",
+   "Rust verifier: 29213 verdict lines identical",
+   "Java provers: certificates identical on 26 stores (S0, S1, S1D, S2, B0)",
+   "SCENARIO_A PASS"
+  ],
+  "stderr": ""
+ },
+ "scenario_b": {
+  "server_started": true,
+  "client_exit": 0,
+  "pass": true,
+  "cells": 72,
+  "errors": 0,
+  "wrong_or_failed": 0,
+  "round_trip_us_p50": 348,
+  "server_output": [
+   "server certificate SHA-256 (give it to the client as --pin): 9ffc1a3c707d0491be2c9ddb070de458eb938a9e81e7900afb178eea23e83116",
+   "READY port=59483 stores=26 pin=9ffc1a3c707d0491be2c9ddb070de458eb938a9e81e7900afb178eea23e83116",
+   "sysmon logs/sysmon_b.csv: samples=55 cpu_busy=7.8% steal=0.00% mem_available_kb=8450592",
+   "SCENARIO_B server stopped"
+  ],
+  "client_output": [
+   "TCP connect p50 ms 15.611 | HTTPS round trip p50 ms 0.348\r",
+   "cells 72 errors 0 wrong or failed decisions 0 -> wan_127.0.0.1_20261213_131435.json\r",
+   "WAN_CLIENT PASS"
+  ],
+  "client_stderr": ""
+ },
+ "scenario_c": {
+  "exit": 0,
+  "pass": true,
+  "runs": 4,
+  "systems": [
+   "balana-rwlock",
+   "cert-hier"
+  ],
+  "rejected": 0,
+  "output": [
+   "java version \"24.0.2\" 2025-07-15",
+   "== Scenario C: readers with a live epoch publisher (16 CPUs)",
+   "sysmon logs/sysmon_c.csv: samples=19 cpu_busy=22.1% steal=0.00% mem_available_kb=8050896",
+   "  cert-hier      period=  1000 ms readers= 1 throughput=   10916.8/s rejected=0",
+   "  balana-rwlock  period=  1000 ms readers= 1 throughput=    1330.3/s rejected=0",
+   "  cert-hier      period=  1000 ms readers= 4 throughput=   31856.5/s rejected=0",
+   "  balana-rwlock  period=  1000 ms readers= 4 throughput=    4528.3/s rejected=0",
+   "SCENARIO_C PASS (4 runs)"
+  ],
+  "stderr": ""
+ },
+ "sysmon_summary": [
+  "sysmon logs/sysmon_b.csv: samples=55 cpu_busy=7.8% steal=0.00% mem_available_kb=8450592",
+  "sysmon logs/sysmon_c.csv: samples=19 cpu_busy=22.1% steal=0.00% mem_available_kb=8050896"
+ ],
+ "gc_logs": 3,
+ "pass": true,
+ "seconds": 130.9
+}

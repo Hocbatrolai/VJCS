@@ -1,0 +1,1242 @@
+{
+ "tool": "src/u7_v22_verify.py",
+ "seed": 20261214,
+ "quick": true,
+ "provenance": {
+  "sources_sha256": {
+   "java_v20": "6ab853ef092b55eaa6cda6fbfebc4d72cddcbcea38ebdbf4219f60c7c46af752",
+   "rust_v20": "8f2e9e3fdd2a6b24dc90b43690d736034b6a29faaa4551a98331cb4647e4ee6f",
+   "java_v21": "e73b77a29562d4321f470cd593bbef0494a296abba9215a834992b50aa9bb259",
+   "rust_v21": "69bead8bc5735ab4f0e04ad477b3f31deeee7fcc602cfce8feacb268ee71fd9c",
+   "java_v22": "5e8f12460b851c5b5a180d376b65c1d01ed81f51a2818d2f08ce211681626fb2",
+   "rust_v22": "d46f8d5b1583c5611c5fabe65af7b0bc51b9e2fa1c032500bce7e125d93c28c2"
+  },
+  "compiler_output": {
+   "java_v20": "",
+   "rust_v20": "",
+   "java_v21": "",
+   "rust_v21": "",
+   "java_v22": "",
+   "rust_v22": ""
+  },
+  "rust_v20_shipped_exe_sha256": "fc1913bf880a1e8dcc0d0793549de50c764c3dc08c63189e40ddc5ff5c8538e1",
+  "java": "java version \"24.0.2\" 2025-07-15",
+  "javac_release": 21,
+  "rustc": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+ },
+ "v22_manifest": {
+  "generated_by": "src/u7_make_v22.py",
+  "base": "WIRE v2.1, 05_u5_lean_core/v21_verifiers",
+  "files": {
+   "StandaloneVerifier.java": {
+    "source": "05_u5_lean_core/v21_verifiers/StandaloneVerifier.java",
+    "source_sha256": "e73b77a29562d4321f470cd593bbef0494a296abba9215a834992b50aa9bb259",
+    "sha256": "5e8f12460b851c5b5a180d376b65c1d01ed81f51a2818d2f08ce211681626fb2",
+    "lines": 1941,
+    "source_lines": 1917,
+    "lines_added": 25,
+    "lines_removed": 1
+   },
+   "verifier.rs": {
+    "source": "05_u5_lean_core/v21_verifiers/verifier.rs",
+    "source_sha256": "69bead8bc5735ab4f0e04ad477b3f31deeee7fcc602cfce8feacb268ee71fd9c",
+    "sha256": "d46f8d5b1583c5611c5fabe65af7b0bc51b9e2fa1c032500bce7e125d93c28c2",
+    "lines": 2998,
+    "source_lines": 2961,
+    "lines_added": 40,
+    "lines_removed": 3
+   },
+   "u3_ref_v22.py": {
+    "source": "05_u5_lean_core/v21_verifiers/u3_ref_v21.py",
+    "source_sha256": "26fd4adb4bd682ab8e361e91856cfaa392375e2de90f059172d713b579ce92db",
+    "sha256": "b987dc7a0a20c6fd115c65669fef4aa9167b5dfbf53c9ca337d066a023af85aa",
+    "lines": 560,
+    "source_lines": 505,
+    "lines_added": 56,
+    "lines_removed": 1
+   }
+  }
+ },
+ "A_split_view_replay": {
+  "epoch": 7,
+  "leaf_index_A": 7,
+  "leaf_index_B": 8,
+  "log_size": 9,
+  "witnesses": 3,
+  "threshold": 2,
+  "epoch0": 0,
+  "max_faulty": 0,
+  "manifest_A_sha256": "3c6ac87c476d59915a06ce9e5141dcd2cc7e08d9b62fbad531122bee5f890c7a",
+  "manifest_B_sha256": "eb49039a700ae4ff1c0bd478d25f036c4b7130cfa49bd93dd050ef97fdce0abf",
+  "verdicts_v20_v21": {
+   "java_v20, no pin": [
+    0,
+    0
+   ],
+   "rust_v20, no pin": [
+    0,
+    0
+   ],
+   "java_v21, no pin": [
+    0,
+    0
+   ],
+   "rust_v21, no pin": [
+    0,
+    0
+   ],
+   "java_v20_as_shipped_by_U3, no pin": [
+    0,
+    0
+   ],
+   "rust_v20_as_shipped_by_U3, no pin": [
+    0,
+    0
+   ],
+   "python_v20, no pin": [
+    0,
+    0
+   ],
+   "python_v21, no pin": [
+    0,
+    0
+   ],
+   "java_v20, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "rust_v20, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "java_v21, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "rust_v21, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "java_v20_as_shipped_by_U3, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "rust_v20_as_shipped_by_U3, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "python_v20, pinned at the older checkpoint": [
+    0,
+    0
+   ],
+   "python_v21, pinned at the older checkpoint": [
+    0,
+    0
+   ]
+  },
+  "verdicts_v22": {
+   "java_v22, no pin": [
+    0,
+    30
+   ],
+   "rust_v22, no pin": [
+    0,
+    30
+   ],
+   "python_v22, no pin": [
+    0,
+    30
+   ],
+   "java_v22, pinned at the older checkpoint": [
+    0,
+    30
+   ],
+   "rust_v22, pinned at the older checkpoint": [
+    0,
+    30
+   ],
+   "python_v22, pinned at the older checkpoint": [
+    0,
+    30
+   ]
+  },
+  "configurations_of_u5c": 10,
+  "configurations_old_total": 16,
+  "configurations_v22": 6,
+  "old_accept_both_everywhere": true,
+  "v22_accept_A_reject_B_everywhere": true,
+  "swapped_order": {
+   "java_v20": [
+    0,
+    0
+   ],
+   "rust_v20": [
+    0,
+    0
+   ],
+   "java_v21": [
+    0,
+    0
+   ],
+   "rust_v21": [
+    0,
+    0
+   ],
+   "java_v22": [
+    30,
+    0
+   ],
+   "rust_v22": [
+    30,
+    0
+   ],
+   "java_v20_as_shipped_by_U3": [
+    0,
+    0
+   ],
+   "rust_v20_as_shipped_by_U3": [
+    0,
+    0
+   ],
+   "python_v20": [
+    0,
+    0
+   ],
+   "python_v21": [
+    0,
+    0
+   ],
+   "python_v22": [
+    30,
+    0
+   ]
+  },
+  "swapped_v22_accepts_leaf7_only": true,
+  "wrong_epoch0": {
+   "java_v22": [
+    30,
+    30
+   ],
+   "rust_v22": [
+    30,
+    30
+   ],
+   "python_v22": [
+    30,
+    30
+   ]
+  },
+  "wrong_epoch0_v22_rejects_both": true,
+  "v22_anchors_given_to_older_verifiers": {
+   "java_v20": [
+    29
+   ],
+   "rust_v20": [
+    29
+   ],
+   "java_v21": [
+    29
+   ],
+   "rust_v21": [
+    29
+   ],
+   "java_v22": [
+    0
+   ],
+   "rust_v22": [
+    0
+   ],
+   "java_v20_as_shipped_by_U3": [
+    29
+   ],
+   "rust_v20_as_shipped_by_U3": [
+    29
+   ],
+   "python_v20": [
+    29
+   ],
+   "python_v21": [
+    29
+   ],
+   "python_v22": [
+    0
+   ]
+  },
+  "older_verifiers_refuse_v22_anchors": true,
+  "v22_reason_code_on_leaf_8": [
+   30
+  ]
+ },
+ "B_a4_campaign": {
+  "stores": 14,
+  "stores_fixed_cases": 12,
+  "stores_real_sets": 2,
+  "sets_missing": [],
+  "epoch0_values": [
+   0,
+   1,
+   7,
+   1000,
+   8589934592
+  ],
+  "bundles": 1415,
+  "families": {
+   "honest": {
+    "bundles": 14,
+    "v21_accepted": 14,
+    "v22_accepted": 14,
+    "v22_codes": {
+     "0": 14
+    },
+    "v21_codes": {
+     "0": 14
+    },
+    "as_expected_v21": 14,
+    "as_expected_v22": 14
+   },
+   "u3 bundle_bitflip": {
+    "bundles": 54,
+    "v21_accepted": 16,
+    "v22_accepted": 16,
+    "v22_codes": {
+     "0": 16,
+     "21": 16,
+     "24": 20,
+     "26": 2
+    },
+    "v21_codes": {
+     "0": 16,
+     "21": 16,
+     "24": 20,
+     "26": 2
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 bundle_insert": {
+    "bundles": 4,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "20": 4
+    },
+    "v21_codes": {
+     "20": 4
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 bundle_truncate": {
+    "bundles": 8,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "20": 8
+    },
+    "v21_codes": {
+     "20": 8
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 resign_root_mask": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 swap_manifest_root_mask": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 resign_root_lm_or_hasob": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 swap_manifest_root_lm_or_hasob": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 resign_ob_mode": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 swap_manifest_ob_mode": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 resign_rule_flag": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 swap_manifest_rule_flag": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 resign_epoch": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 swap_manifest_epoch": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 14
+    },
+    "v21_codes": {
+     "21": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 no_evidence": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "23": 14
+    },
+    "v21_codes": {
+     "23": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 index": {
+    "bundles": 42,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "30": 42
+    },
+    "v21_codes": {
+     "26": 42
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 proof_flip": {
+    "bundles": 29,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "26": 29
+    },
+    "v21_codes": {
+     "26": 29
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 proof_short": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "26": 14
+    },
+    "v21_codes": {
+     "26": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 proof_long": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "26": 14
+    },
+    "v21_codes": {
+     "26": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 one_witness": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "25": 14
+    },
+    "v21_codes": {
+     "25": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 no_witness": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "25": 14
+    },
+    "v21_codes": {
+     "25": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 unknown_witness_key": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "25": 14
+    },
+    "v21_codes": {
+     "25": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 duplicate_witness_line": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "24": 14
+    },
+    "v21_codes": {
+     "24": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 foreign_log_key": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "24": 14
+    },
+    "v21_codes": {
+     "24": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 other_origin": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "24": 14
+    },
+    "v21_codes": {
+     "24": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 checkpoint_other_root": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "26": 14
+    },
+    "v21_codes": {
+     "26": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 split_view_root_mask": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "26": 14
+    },
+    "v21_codes": {
+     "26": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 split_view_root_lm_or_hasob": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "26": 14
+    },
+    "v21_codes": {
+     "26": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 split_view_ob_mode": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "26": 14
+    },
+    "v21_codes": {
+     "26": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 split_view_rule_flag": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "26": 14
+    },
+    "v21_codes": {
+     "26": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 split_view_epoch": {
+    "bundles": 14,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "30": 14
+    },
+    "v21_codes": {
+     "26": 14
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "split view: second manifest logged at a shifted leaf": {
+    "bundles": 336,
+    "v21_accepted": 336,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "30": 336
+    },
+    "v21_codes": {
+     "0": 336
+    },
+    "as_expected_v21": 336,
+    "as_expected_v22": 336
+   },
+   "split view: the first manifest under the same checkpoint": {
+    "bundles": 336,
+    "v21_accepted": 336,
+    "v22_accepted": 336,
+    "v22_codes": {
+     "0": 336
+    },
+    "v21_codes": {
+     "0": 336
+    },
+    "as_expected_v21": 336,
+    "as_expected_v22": 336
+   },
+   "split view mirrored: second manifest logged first": {
+    "bundles": 112,
+    "v21_accepted": 112,
+    "v22_accepted": 112,
+    "v22_codes": {
+     "0": 112
+    },
+    "v21_codes": {
+     "0": 112
+    },
+    "as_expected_v21": 112,
+    "as_expected_v22": 112
+   },
+   "split view mirrored: first manifest logged one leaf later": {
+    "bundles": 112,
+    "v21_accepted": 112,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "30": 112
+    },
+    "v21_codes": {
+     "0": 112
+    },
+    "as_expected_v21": 112,
+    "as_expected_v22": 112
+   },
+   "u3 bundle_byteset": {
+    "bundles": 11,
+    "v21_accepted": 2,
+    "v22_accepted": 2,
+    "v22_codes": {
+     "0": 2,
+     "21": 5,
+     "24": 4
+    },
+    "v21_codes": {
+     "0": 2,
+     "21": 5,
+     "24": 4
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   },
+   "u3 bundle_overwrite_ff": {
+    "bundles": 7,
+    "v21_accepted": 0,
+    "v22_accepted": 0,
+    "v22_codes": {
+     "21": 1,
+     "24": 6
+    },
+    "v21_codes": {
+     "21": 1,
+     "24": 6
+    },
+    "as_expected_v21": 0,
+    "as_expected_v22": 0
+   }
+  },
+  "new_family": "split view: second manifest logged at a shifted leaf",
+  "new_family_bundles": 336,
+  "new_family_v21_accepted": 336,
+  "new_family_v22_rejected": 336,
+  "new_family_v22_codes": {
+   "30": 336
+  },
+  "mirrored_family_v22_rejected": 112,
+  "mirrored_family_bundles": 112,
+  "pairs_of_one_epoch": 448,
+  "pairs_where_v22_accepts_exactly_one": 448,
+  "v21_to_v22_code_changes": {
+   "26->30": 56,
+   "0->30": 448
+  },
+  "accepted_by_v21_refused_by_v22": 448,
+  "refused_by_v21_accepted_by_v22": 0,
+  "regressions": [],
+  "regression_count": 0,
+  "disagreements_v22_three_languages": 0,
+  "disagreements_v20_v21_three_languages": 0
+ },
+ "C_quorum": {
+  "grid_configurations": 168,
+  "grid": "n = 0..5 trusted witnesses (all cosign), t = 0..6, f = 0..3",
+  "refused_by_rule_2_2a": 66,
+  "accepted_by_v21_refused_by_v22": 63,
+  "v22_as_expected_all": true,
+  "v21_as_expected_all": true,
+  "v22_three_languages_agree": true,
+  "special_cases": [
+   {
+    "case": "one key under two names, cosigned by that key alone",
+    "expect21": 0,
+    "expect22": 31,
+    "kind": "bundle",
+    "verdicts": {
+     "java_v20": 0,
+     "rust_v20": 0,
+     "java_v21": 0,
+     "rust_v21": 0,
+     "java_v22": 31,
+     "rust_v22": 31,
+     "java_v20_as_shipped_by_U3": 0,
+     "rust_v20_as_shipped_by_U3": 0,
+     "python_v20": 0,
+     "python_v21": 0,
+     "python_v22": 31
+    }
+   },
+   {
+    "case": "an entry listed twice counts once",
+    "expect21": 0,
+    "expect22": 0,
+    "kind": "bundle",
+    "verdicts": {
+     "java_v20": 0,
+     "rust_v20": 0,
+     "java_v21": 0,
+     "rust_v21": 0,
+     "java_v22": 0,
+     "rust_v22": 0,
+     "java_v20_as_shipped_by_U3": 0,
+     "rust_v20_as_shipped_by_U3": 0,
+     "python_v20": 0,
+     "python_v21": 0,
+     "python_v22": 0
+    }
+   }
+  ],
+  "checks": 170
+ },
+ "D_fork_corrupt_witness": {
+  "description": "two branches of the log hold different manifests of epoch 5 at leaf 5; witness 2 cosigns both, witness 1 only branch A, witness 3 only branch B (3 trusted witnesses)",
+  "cases": [
+   {
+    "threshold": 2,
+    "max_faulty": 0,
+    "quorum_rule_holds": true,
+    "verdicts": {
+     "java_v20": [
+      0,
+      0
+     ],
+     "rust_v20": [
+      0,
+      0
+     ],
+     "java_v21": [
+      0,
+      0
+     ],
+     "rust_v21": [
+      0,
+      0
+     ],
+     "java_v22": [
+      0,
+      0
+     ],
+     "rust_v22": [
+      0,
+      0
+     ],
+     "java_v20_as_shipped_by_U3": [
+      0,
+      0
+     ],
+     "rust_v20_as_shipped_by_U3": [
+      0,
+      0
+     ],
+     "python_v20": [
+      0,
+      0
+     ],
+     "python_v21": [
+      0,
+      0
+     ],
+     "python_v22": [
+      0,
+      0
+     ]
+    },
+    "v22_agree": true,
+    "v22": [
+     0,
+     0
+    ],
+    "v21": [
+     0,
+     0
+    ]
+   },
+   {
+    "threshold": 2,
+    "max_faulty": 1,
+    "quorum_rule_holds": false,
+    "verdicts": {
+     "java_v20": [
+      0,
+      0
+     ],
+     "rust_v20": [
+      0,
+      0
+     ],
+     "java_v21": [
+      0,
+      0
+     ],
+     "rust_v21": [
+      0,
+      0
+     ],
+     "java_v22": [
+      31,
+      31
+     ],
+     "rust_v22": [
+      31,
+      31
+     ],
+     "java_v20_as_shipped_by_U3": [
+      0,
+      0
+     ],
+     "rust_v20_as_shipped_by_U3": [
+      0,
+      0
+     ],
+     "python_v20": [
+      0,
+      0
+     ],
+     "python_v21": [
+      0,
+      0
+     ],
+     "python_v22": [
+      31,
+      31
+     ]
+    },
+    "v22_agree": true,
+    "v22": [
+     31,
+     31
+    ],
+    "v21": [
+     0,
+     0
+    ]
+   },
+   {
+    "threshold": 3,
+    "max_faulty": 0,
+    "quorum_rule_holds": true,
+    "verdicts": {
+     "java_v20": [
+      25,
+      25
+     ],
+     "rust_v20": [
+      25,
+      25
+     ],
+     "java_v21": [
+      25,
+      25
+     ],
+     "rust_v21": [
+      25,
+      25
+     ],
+     "java_v22": [
+      25,
+      25
+     ],
+     "rust_v22": [
+      25,
+      25
+     ],
+     "java_v20_as_shipped_by_U3": [
+      25,
+      25
+     ],
+     "rust_v20_as_shipped_by_U3": [
+      25,
+      25
+     ],
+     "python_v20": [
+      25,
+      25
+     ],
+     "python_v21": [
+      25,
+      25
+     ],
+     "python_v22": [
+      25,
+      25
+     ]
+    },
+    "v22_agree": true,
+    "v22": [
+     25,
+     25
+    ],
+    "v21": [
+     25,
+     25
+    ]
+   },
+   {
+    "threshold": 3,
+    "max_faulty": 1,
+    "quorum_rule_holds": true,
+    "verdicts": {
+     "java_v20": [
+      25,
+      25
+     ],
+     "rust_v20": [
+      25,
+      25
+     ],
+     "java_v21": [
+      25,
+      25
+     ],
+     "rust_v21": [
+      25,
+      25
+     ],
+     "java_v22": [
+      25,
+      25
+     ],
+     "rust_v22": [
+      25,
+      25
+     ],
+     "java_v20_as_shipped_by_U3": [
+      25,
+      25
+     ],
+     "rust_v20_as_shipped_by_U3": [
+      25,
+      25
+     ],
+     "python_v20": [
+      25,
+      25
+     ],
+     "python_v21": [
+      25,
+      25
+     ],
+     "python_v22": [
+      25,
+      25
+     ]
+    },
+    "v22_agree": true,
+    "v22": [
+     25,
+     25
+    ],
+    "v21": [
+     25,
+     25
+    ]
+   }
+  ]
+ },
+ "E_four_way": {
+  "certificates": 2422,
+  "bundles": 477,
+  "lean_exit": 0,
+  "lean_seconds": 2.1,
+  "stream_sha256": "5c5c7340e034cb24573641fc2fcf03fc300770dd91f8235eeb61b459aa177ed5",
+  "cases_sha256": "0471c41d7a0b0087a5a4d7a396e548d7b1c8f5f7fcc4ad0c87c60f4b228d5c35",
+  "source": "05_u5_lean_core/work/u5b (read-only copies)",
+  "u5b_stream": {
+   "four_way_disagreements": 0,
+   "disagreement_examples": [],
+   "v22_lines_equal_v21_lines_every_implementation": true,
+   "bundles_accepted_everywhere": true,
+   "accepted_certificates": 916,
+   "rejected_certificates": 1506,
+   "stream_bytes_v22": 2493557
+  },
+  "profile_T": {
+   "four_way_disagreements": 0,
+   "disagreement_examples": [],
+   "v22_lines_equal_v21_lines_every_implementation": true,
+   "bundles_accepted_everywhere": true,
+   "accepted_certificates": 916,
+   "rejected_certificates": 1506,
+   "stream_bytes_v22": 2789041
+  },
+  "equal_to_u5b_record": true,
+  "u5b_record_certificates": 2422
+ },
+ "F_transparency": {
+  "cases": 393,
+  "families": {
+   "inclusion_honest": {
+    "cases": 33,
+    "expected_code_v21": 0,
+    "v21_as_expected": 33,
+    "v22_equal_v21": 33,
+    "v22_three_languages_agree": 33,
+    "v22_codes": {
+     "0": 33
+    }
+   },
+   "consistency_honest": {
+    "cases": 78,
+    "expected_code_v21": 0,
+    "v21_as_expected": 78,
+    "v22_equal_v21": 78,
+    "v22_three_languages_agree": 78,
+    "v22_codes": {
+     "0": 78
+    }
+   },
+   "consistency_proof_missing": {
+    "cases": 78,
+    "expected_code_v21": 27,
+    "v21_as_expected": 78,
+    "v22_equal_v21": 78,
+    "v22_three_languages_agree": 78,
+    "v22_codes": {
+     "27": 78
+    }
+   },
+   "consistency_proof_for_another_size": {
+    "cases": 66,
+    "expected_code_v21": 27,
+    "v21_as_expected": 66,
+    "v22_equal_v21": 66,
+    "v22_three_languages_agree": 66,
+    "v22_codes": {
+     "27": 66
+    }
+   },
+   "rollback_to_a_smaller_tree": {
+    "cases": 66,
+    "expected_code_v21": 27,
+    "v21_as_expected": 66,
+    "v22_equal_v21": 66,
+    "v22_three_languages_agree": 66,
+    "v22_codes": {
+     "27": 66
+    }
+   },
+   "consistency_pin_from_a_forked_history": {
+    "cases": 45,
+    "expected_code_v21": 27,
+    "v21_as_expected": 45,
+    "v22_equal_v21": 45,
+    "v22_three_languages_agree": 45,
+    "v22_codes": {
+     "27": 45
+    }
+   },
+   "inclusion_in_a_forked_tree": {
+    "cases": 9,
+    "expected_code_v21": 26,
+    "v21_as_expected": 9,
+    "v22_equal_v21": 9,
+    "v22_three_languages_agree": 9,
+    "v22_codes": {
+     "26": 9
+    }
+   },
+   "fork_with_one_witness": {
+    "cases": 9,
+    "expected_code_v21": 25,
+    "v21_as_expected": 9,
+    "v22_equal_v21": 9,
+    "v22_three_languages_agree": 9,
+    "v22_codes": {
+     "25": 9
+    }
+   },
+   "manifest_of_another_epoch_at_this_leaf": {
+    "cases": 9,
+    "expected_code_v21": null,
+    "v21_as_expected": 9,
+    "v22_equal_v21": 0,
+    "v22_three_languages_agree": 9,
+    "v22_codes": {
+     "30": 9
+    }
+   }
+  },
+  "epoch0": 1,
+  "honest_accepted_by_v22": true,
+  "v22_equal_v21_outside_the_new_family": true,
+  "v22_three_languages_agree": true
+ },
+ "checks": {
+  "v22_verifiers/ is generated from the v2.1 sources": true,
+  "A: every v2.0 / v2.1 configuration accepts both manifests of epoch 7 (finding K reproduced)": true,
+  "A: every v2.2 configuration accepts leaf 7 and refuses leaf 8 with R_POSITION (30)": true,
+  "A: order swapped, v2.2 accepts the manifest at leaf 7 only": true,
+  "A: v2.0 / v2.1 verifiers refuse the anchors of v2.2 (R_TRUST, fail closed)": true,
+  "B: the new family is refused by v2.2 in every bundle (R_POSITION), accepted by v2.1": true,
+  "B: in every pair of manifests of one epoch, v2.2 accepts exactly one (three languages)": true,
+  "B: no regression (v2.1 -> v2.2 changes only R_INCLUSION -> R_POSITION and the split-view acceptances)": true,
+  "B: the three languages agree (v2.2, and v2.0 / v2.1)": true,
+  "C: rule 2.2-a refuses exactly the anchors with |trusted| + f >= 2t, in three languages": true,
+  "D: one corrupt witness splits the view under f = 0, rule 2.2-a refuses f = 1 with t = 2, t = 3 needs all witnesses": true,
+  "E: four-way agreement (Lean, Python v2.2, Java v2.2, Rust v2.2) on the stream of U5b": true,
+  "E: four-way agreement with every bundle in Profile T (positional log, three cosignatures)": true,
+  "E: v2.2 prints the same lines as v2.1 on both streams (0 regression)": true,
+  "F: the transparency suite of U3 gives the same verdicts under v2.2 (epoch0 = 1), honest cases accepted": true
+ },
+ "verdict": "PASS",
+ "seconds": 88.3
+}

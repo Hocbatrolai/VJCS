@@ -1,0 +1,51 @@
+\section{Obligation-Complete Certificates}\label{sec:obligations}
+
+For a decision $d\in\{\Pm,\Dn\}$, Section~7.18 of the standard returns the obligations and advice of the rules, Policies and PolicySets ``whose effect equals the PDP's decision'' among those evaluated. An unordered algorithm may stop at any child that settles its result, so the standard admits several answers, and a certificate that carries only the decision lets a prover drop a duty without changing the decision. An instance of an expression is the triple (kind, identifier, sorted attribute assignments).
+
+\begin{definition}[Witness semantics]\label{def:witness}
+For a vertex $v$ with $\sem{v}(r)=d$, the multiset $W_\mu(v)$ holds the instances of the own expressions of $v$ with effect $d$ and $W_\mu(c)$ for every witness child $c$ of $v$. Under $\mu=$ \emph{first}, the children are walked in document order, every child of value $d$ is a witness, and the walk stops after the first child whose contribution is absorbing. Under \emph{all}, an ordered vertex is walked as under first and an unordered vertex takes every child of value $d$. Under \emph{fc} (first carrier), a vertex that combines rules by DO, PO, DUP or PUD and returns its overriding effect $d$ has as its only witness the first rule of value $d$ that carries an expression of effect $d$; other vertices are walked as under first.
+\end{definition}
+
+The three semantics come from deployed engines: Balana~1.2.29 computes first and AuthzForce~21.0.1 computes fc, up to the deviations of Section~\ref{sec:parity}; with rules $[R_1$: Permit, no obligation; $R_2$: Permit, obligation $B]$ under permit-overrides, AuthzForce returns $\{B\}$ and Balana nothing. The signed manifest pins $\mu$, and the verifier refuses a certificate under any other semantics.
+
+\begin{algobox}[t]
+\caption{$\Ob_\mu(s,d)$: the obligations of a slot whose vertex has value $d$ in every world.}\label{alg:ob}
+\begin{algorithmic}[1]
+\State \textbf{if} $\mathit{ob}_d(s)=0$ \textbf{then return} the empty multiset\label{ln:obzero}
+\State \textbf{if} $s$ is sealed \textbf{then fail} (open $s$)
+\State $L\gets$ instances of the own expressions of the page for $d$; \textbf{fail} if a key they read is unread
+\State \textbf{if} the page is a rule \textbf{then return} $L$
+\State $\mathit{first}\gets$ $\mu\neq$ all, or the vertex is ordered or first-applicable; $\mathit{fc}\gets$ $\mu=$ fc, the vertex combines rules by DO, PO, DUP or PUD, and $\gamma(d)$ is absorbing
+\For{each unit $u$ of the page in document order (an opened split page is replaced by its units)}
+\State $\mathit{maybe}\gets$ $u$ may have value $d$ and $\mathit{ob}_d(u)=1$; $\mathit{sure}\gets$ $u$ has value $d$ in every world
+\If{not $\mathit{maybe}$}
+\State \textbf{if} $\mathit{first}$, not $\mathit{fc}$, and some state of $u$ is absorbing \textbf{then} stop if all are, else \textbf{fail} (refine $u$)
+\ElsIf{not $\mathit{sure}$ or $u$ is a sealed split slot} \textbf{fail} (refine $u$)\label{ln:refine}
+\Else\ $L\gets L+\Ob_\mu(u,d)$; stop if $\mathit{fc}$, or if $\mathit{first}$ and every state of $u$ is absorbing
+\EndIf
+\EndFor
+\State \textbf{return} $L$
+\end{algorithmic}
+\end{algobox}
+
+The verifier accepts a certificate $(d,\text{pages},\text{support pages},\mu,L)$ when $\VC=\{d\}$ and Algorithm~\ref{alg:ob} returns $L$ at the root. The walk of a first-applicable vertex needs care. Its fold is not commutative, so the header of a sealed split page gives the state of its first applicable member and hides a later member of another value. In the first version of our wire format (WIRE v2.0) the walk had a stop under the semantics all only when the page carried the flag \emph{ordered}, which the compiler always sets on a first-applicable page but the format did not enforce. The \emph{Cert-Hier Wire Format}, WIRE v2.1, adds two rules: a first-applicable page without the flag does not decode (rule 2.1-a), and the walk treats every first-applicable vertex as ordered (rule 2.1-b).
+
+\begin{theorem}[Obligation-complete certificates]\label{thm:obl}
+Under WIRE v2.1 and later, let the signed store have exact obligation bits, and let every vertex flagged as rule-combining have only rules as children. For every cut $C$ with $\VC=\{d\}$, $d\in\{\Pm,\Dn\}$, and every $\mu\in\{\text{first},\text{all},\text{fc}\}$: (1) if Algorithm~\ref{alg:ob} returns $L$, then $W_\mu(\mathrm{root})=L$ on every request that agrees with $r$ on the known keys; (2) every request with decision $d$ has an extension of the cut on which the algorithm returns, and each failure names the page or key to add; (3) a subtree with $\mathit{ob}_d=0$ is never opened for obligations; (4) every own expression met by the algorithm succeeds in every world, and an assignment that can fail on an unread key keeps $\psi(d)$ in $\VC$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By induction on the recursion, with the invariant that the vertex of the current slot has value $d$ in every world; it holds at the root because $\VC=\{d\}$ and at a recursive call because the unit is sure. Line~\ref{ln:obzero} is correct because $\mathit{ob}_d=0$ says the subtree holds no expression of effect $d$. The walk visits the children in document order, since a split page is not a vertex and its units are children of the same vertex. By Theorem~\ref{thm:sound} the true contribution of every unit lies in its header set in every world. A unit that is not maybe adds nothing, and whether Definition~\ref{def:witness} stops at it is the same in every world when all its states are absorbing or none is; the algorithm fails in the mixed case. A unit that is maybe and sure is a witness in every world. Under fc the walk skips rules without an expression for $d$ and ends at the first sure carrier. Rule 2.1-b supplies the stop at a first-applicable vertex whatever the flag says; document order is used for first-applicable and nowhere else. For (2), each failure asks for a page or key outside the cut, and on the full cut every set is a singleton. Item (3) is line~\ref{ln:obzero}, and (4) holds because a vertex met by the algorithm is sure, so neither $\Ffive$ effect can occur.
+\end{proof}
+
+Our compiler meets both conditions. WIRE v2.0 needed a third, that every first-applicable page carry the flag, and the mechanized proof (Section~\ref{sec:lean}) would not close without it. On a five-rule first-applicable store without the flag, under the semantics all, the v2.0 verifiers in Python, Java and Rust, including the binaries shipped before the patch, accept the list $(\textit{ob-R1},\textit{ob-R3})$, which is neither the list of the policy, $(\textit{ob-R1})$, nor that of the page as written. Each rule of v2.1 alone restores the theorem, and no compiled store changes. The patch adds ⟦v21_java_add⟧ lines and removes ⟦v21_java_del⟧ in the Java verifier, and adds ⟦v21_rust_add⟧ and removes ⟦v21_rust_del⟧ in the Rust one.
+
+Two refinements reduce the cost. A suffix look-ahead (rule L) settles a unit that cannot contribute for $d$ by scanning the later units: if none can contribute, or one surely ends the walk, the outcome is fixed without refinement.
+
+\begin{proposition}[Suffix look-ahead]\label{prop:rulel}
+Algorithm~\ref{alg:ob} with rule L is sound for the three semantics, and it accepts every cut that the algorithm without it accepts, with the same list.
+\end{proposition}
+
+Rule L saves no page on our real policy sets (Section~\ref{sec:oblcost}), so the manifest keeps it behind a flag. The second refinement is a convention: an attribute of the request that an obligation only quotes is not part of the cut, because the verifier holds the raw request and derives every bag itself. On GPMS with role-consistent requests the obligation-complete certificate then costs ⟦gpms_rulea_pct⟧ more pages than the decision-only one, instead of ⟦gpms_u1_pct⟧.
+
+{\it Obligation suppression.} A prover can try to drop a duty in three ways, each closed by one part of the construction. A decision-only certificate authenticates no duty: ⟦a5_decision_only⟧ such certificates were accepted under an unpinned manifest, ⟦a5_unauth⟧ of them with duties that nothing authenticated, and pinning $\mu$ refuses all of them, as it refuses a claim of another witness semantics. A witness page kept sealed under a claim of the empty list fails at line~\ref{ln:refine}. Over all forgeries, ⟦a5_invalid⟧ of ⟦a5_invalid⟧ false claims are rejected and ⟦a5_honest⟧ honest certificates accepted.

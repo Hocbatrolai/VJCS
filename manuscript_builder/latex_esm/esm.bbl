@@ -1,0 +1,19 @@
+\begin{thebibliography}{1}
+
+\bibitem{tovey84}
+C.~A. Tovey, A simplified {NP}-complete satisfiability problem, {\em Discrete
+  Appl. Math.} {\bf 8}(1)  (1984)  85--89.
+
+\bibitem{alimonti00}
+P.~Alimonti and V.~Kann, Some {APX}-completeness results for cubic graphs, {\em
+  Theor. Comput. Sci.} {\bf 237}(1--2)  (2000)  123--134.
+
+\bibitem{stockmeyer76}
+L.~J. Stockmeyer, The polynomial-time hierarchy, {\em Theor. Comput. Sci.} {\bf
+  3}(1)  (1976)  1--22.
+
+\bibitem{wrathall76}
+C.~Wrathall, Complete sets and the polynomial-time hierarchy, {\em Theor.
+  Comput. Sci.} {\bf 3}(1)  (1976)  23--33.
+
+\end{thebibliography}

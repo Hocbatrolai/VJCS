@@ -1,0 +1,45 @@
+\section{The Lean 4 Mechanization}\label{s2}
+
+\subsection{The development}
+
+The development has ⟦lean_theorems⟧ theorems and ⟦lean_defs⟧ definitions in ⟦lean_modules⟧ theorem modules of ⟦lean_lines⟧ lines (Table~\ref{tab:modules}), built with Lean~⟦lean_version⟧ and its core library alone: the Lake manifest lists no package, so neither Mathlib nor any other library is trusted. A text scan of the theorem modules, comments removed, finds no \texttt{sorry}, \texttt{admit}, declared axiom, \texttt{unsafe}, \texttt{partial} or \texttt{native\_decide}. A generated file issues one \texttt{\#print axioms} per theorem; every theorem depends on a subset of \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}, and ⟦lean_axfree⟧ depend on none (Table~\ref{tab:axioms}). The build produces no warning.
+
+The model follows the manuscript. The values, the fourteen slot states of the wire format and the ten families are a finite algebra with a unit, a product, a contribution map and a finalization per family. Requests assign bags of typed values; atoms of the six kinds, with MustBePresent, and strong Kleene formulas are evaluated on partial knowledge. Pages and slots form a mutual inductive type, a split page being an ordinary vertex; a cut marks opened pages and a knowledge function. The abstract value implements rules (H1)--(H4), and the exact value is taken in its second description, the union of $V(C[\rho])$ over completions $\rho$. Headers are checked by four invariants, and a compiler builds the canonical headers of modes (i) and (ii). Obligations are the witness semantics of the manuscript with the walk of WIRE~v2.1, the walk of v2.0 being kept for the comparison. The complexity gadgets are page trees given to the same header compiler; padding, pacing, the epoch trie and the RFC~9162 trees are defined over byte lists, with collision freedom, digest width and unforgeability as hypotheses.
+
+⟦tab_modules()⟧
+
+⟦tab_axioms()⟧
+
+Table~\ref{tab:catalog} maps the results of the manuscript to the ⟦lean_groups⟧ groups of the catalogue (⟦lean_main⟧ main results, the table of values and the IAM boundary instance) and their ⟦lean_entries⟧ entries. The project files name the groups by the numbering of the theory notes that preceded the manuscript; the first column gives the numbering of the manuscript.
+
+⟦tab_catalog()⟧
+
+\subsection{Conformance and the four-way comparison}
+
+The executable compiled from the verified functions reads the golden vectors of the Python reference and reproduces them (Table~\ref{tab:leanparity}). There are ⟦parity_golden⟧ checks of the folds, lifted masks, header modes, cuts, obligation lists, rule L, closure bags and the tier law, and ⟦parity_u5c⟧ checks of the three reductions, the tree program, the padding rule, the RFC~9162 trees under real SHA-256 and the epoch trie, with no mismatch. The RFC~9162 section compares the recursive definitions proved in Lean with the iterative verifiers on honest and mutated proofs. In the four-way comparison (Table~\ref{tab:fourway}) the Lean executable and the Python, Java and Rust verifiers print one verdict line per certificate for the same ⟦fourway_certs⟧ certificates. The lines agree everywhere, under WIRE~v2.1 and again under v2.2 with a Lean executable rebuilt from a copy of the sources. The Lean executable checks the trusted core (links between pages, the value set, the obligations and the page rule of v2.1); signatures, transparency evidence and the binary decoders are compared among Python, Java and Rust.
+
+⟦tab_parity_lean()⟧
+
+⟦tab_fourway()⟧
+
+\subsection{Five statements that the proof checker refuted}
+
+Mechanizing the statements of an earlier version of the paper refuted ⟦lean_cex_w⟧ of them. Each refutation is a theorem that builds the counterexample, and each was confirmed on the executable code.
+
+\res{1. Satisfiable tests (⟦paper('thm:exact')⟧).} The domain assumption of the earlier version (every bag is admissible, and every finite set of constants misses some value) gives a value that fails a test, but the proof also needs one that passes it. \Lean{theorem4\_needs\_satisfiable\_tests} builds a cut with one one-key atom occurrence, bag-free and key-read-once, with $\EC\neq\VC$. On the reference implementation the XACML test \texttt{string-less-than}$(\textit{one-and-only}(k),\texttt{""})$ gives $\VC=\{\Dn,\IP,\Pm\}$ and $\EC=\{\Dn,\IP\}$. The theorem now asks that every static value of an atom be attained (rich atoms), which holds for an equality match, every comparison with an integer constant, \texttt{is\_in}, a Boolean one-and-only test, membership in a non-empty set (\Lean{rich1\_member\_iff}) and every two-key atom (\Lean{rich2\_any\_of\_any}). The test \texttt{string-less-than}$(x,s)$ is rich exactly when $s$ is not the empty string (\Lean{rich1\_str\_lt\_iff}).
+
+\res{2. Half-read pairs (⟦paper('thm:exact')⟧).} The earlier version remarked that a cut in which every unread key has one occurrence is bag-free. When a two-key atom has one key read and one unread, the unread key has one occurrence but condition (B1) fails, and the cut may be inexact (\Lean{theorem4\_pair\_needs\_both\_keys\_unread}). On the pair vectors ⟦pair_kro_nbf⟧ of ⟦pair_cuts⟧ cuts are of this kind, all through a half-read pair, and ⟦pair_kro_ne⟧ of them have $\EC\neq\VC$; no bag-free cut has $\EC\neq\VC$.
+
+\res{3. The flag \emph{ordered} (⟦paper('thm:obl')⟧).} Under WIRE~v2.0 the obligation walk had a stop under the semantics \emph{all} only at a page with the flag \emph{ordered}. On the five-rule first-applicable store $[R_1$: Deny with obligation, $R_2$: Permit, $R_3$: Deny with obligation, $R_4$: Permit, $R_5$: Deny with obligation$]$ at fan-out two, with the split page of $R_4,R_5$ sealed and the flag removed, the walk returns $(\textit{ob-R1},\textit{ob-R3})$, the page as written prescribes $(\textit{ob-R1},\textit{ob-R3},\textit{ob-R5})$ and the policy $(\textit{ob-R1})$ (\Lean{theorem7\_v20\_needs\_ordered\_FA}). The verifiers of v2.0 in Python, Java and Rust, the binaries shipped before the patch included, accept the wrong certificate; the four verifiers of v2.1 refuse it with code~3. Between v2.0 and v2.1 ⟦v21_lines_changed⟧ verdict lines of the four-way stream change, all on this store (\Lean{v21\_no\_regression}).
+
+\res{4. Empty clauses (⟦paper('thm:complexity')⟧(a)).} The tree form of the coNP reduction is wrong for a formula with an empty clause: an empty permit-overrides set is $\NA$ and deny-overrides skips it (\Lean{theorem3a\_tree\_needs\_nonempty\_clauses}). On the gadget of the reference implementation, formulas with an empty clause get ⟦sv_cex_tree_kinds⟧, never $\{\Dn\}$, while the condition form is right on all of them and the control $x_1\wedge\neg x_1$ gets $\{\Dn\}$ in both forms (Section~\ref{s1}).
+
+\res{5. Split view (⟦paper('thm:binding')⟧).} A transparency log and a witness threshold do not by themselves prevent two enforcement points from accepting different manifests of one epoch. With two manifests of epoch ⟦sv_epoch⟧ logged at leaves ⟦sv_leaf_a⟧ and ⟦sv_leaf_b⟧ of a log of size ⟦sv_log_size⟧, under a checkpoint cosigned by ⟦sv_witnesses_w⟧ of ⟦sv_witnesses_w⟧ witnesses with threshold ⟦sv_threshold_w⟧, all ⟦sv_configs_w⟧ verifier configurations accept both, whatever the hash function. They are the Python, Java and Rust verifiers of v2.0 and v2.1, the Java and Rust binaries of v2.0 as first shipped, and the two Python verifiers with a checkpoint pinned at the older size (\Lean{split\_view\_without\_binding}). The mutation tests of the transparency profile had never logged the second manifest, so they missed the case. The position rule (leaf index $e-e_0$) accepts exactly one of the two, and with the quorum condition $|\mathit{trusted}|+f<2t$ the theorem holds (\Lean{no\_split\_view}, \Lean{pep\_agreement}). WIRE v2.2 implements both conditions in the three verifiers (Section~\ref{s4}).
+
+Smaller precisions came the same way. The four legacy families agree with Appendix~C on the reported decision, not value for value, and the closure-bag lemma needs no antisymmetry. The tier law needs $L\ge 1$ or non-empty batches; the padded count takes $K+1$ values, not $K+2$, with the convention $B_b(0)=1$; and the rehashed nodes of an epoch, counted with the leaves, are at most $\Delta D+1$.
+
+\subsection{What is not mechanized}
+
+Table~\ref{tab:notmech} lists what the development leaves outside the proofs, item by item as recorded with the catalogue. Each item is a modeling choice, a hypothesis, a cited result, a paper argument given in this supplement, or executable code that is tested and not proved.
+
+⟦tab_notmech()⟧

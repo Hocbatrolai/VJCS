@@ -1,0 +1,542 @@
+{
+ "meta": {
+  "quick": false,
+  "k": 16,
+  "index": "canonical 16-ary radix trie, header (ii), one-token prefix targets",
+  "dirty": "pages whose SHA-256 is new after the epoch (every page really rebuilt and hashed)"
+ },
+ "uci": {
+  "cleaning": {
+   "lines": 716064,
+   "header": 1,
+   "dropped": 412,
+   "events": 715651
+  },
+  "statistics": {
+   "events": 715651,
+   "add": 704743,
+   "remove": 10908,
+   "users": 17607,
+   "targets": 6442,
+   "pairs": 144244,
+   "recorded_time_range": [
+    1111748021,
+    1283277798
+   ],
+   "lag_seconds": {
+    "p50": 0,
+    "p90": 3,
+    "p99": 316636,
+    "max": 161202598,
+    "mean": 13944.6786,
+    "n": 715651
+   },
+   "lag_negative": 0,
+   "retroactive_share_by_epoch": {
+    "1min": 0.09795,
+    "1h": 0.08711,
+    "1d": 0.03293,
+    "7d": 0.00271
+   },
+   "events_per_recorded_day": {
+    "p50": 71,
+    "p90": 1131,
+    "p99": 2711,
+    "max": 13797,
+    "mean": 380.868,
+    "n": 1879,
+    "days": 1879
+   },
+   "events_per_target_zipf_slope_top100": 0.537
+  },
+  "epochs": {
+   "7d": {
+    "epochs": 284,
+    "epochs_with_changes": 284,
+    "events": 715651,
+    "facts_changed": 153737,
+    "pages_rebuilt_with_a_new_hash": 366418,
+    "final_pages": 180446,
+    "full_republication_pages": 15069229,
+    "saving_factor_vs_full_republication": 41.1,
+    "dirty_share_of_store_percent": {
+     "p50": 2.3986,
+     "p90": 5.0725,
+     "p99": 40.1493,
+     "max": 100.0,
+     "mean": 3.96,
+     "n": 284
+    },
+    "dirty_pages_per_changed_fact": {
+     "p50": 2.6,
+     "p90": 2.918085106382979,
+     "p99": 3.235294117647059,
+     "max": 3.2884615384615383,
+     "mean": 2.5311,
+     "n": 284
+    },
+    "fit_dirty_equals_beta_changed_log16_pages": {
+     "beta": 0.5245,
+     "r2": 0.8995
+    },
+    "by_store_size": {
+     "1e1..1e2 pages": {
+      "epochs": 1,
+      "mean_dirty_per_changed_fact": 1.647,
+      "mean_log16_pages": 1.2,
+      "mean_dirty_share_percent": 100.0
+     },
+     "1e2..1e3 pages": {
+      "epochs": 1,
+      "mean_dirty_per_changed_fact": 1.252,
+      "mean_log16_pages": 2.42,
+      "mean_dirty_share_percent": 97.593
+     },
+     "1e3..1e4 pages": {
+      "epochs": 38,
+      "mean_dirty_per_changed_fact": 1.728,
+      "mean_log16_pages": 2.98,
+      "mean_dirty_share_percent": 8.586
+     },
+     "1e4..1e5 pages": {
+      "epochs": 192,
+      "mean_dirty_per_changed_fact": 2.372,
+      "mean_log16_pages": 3.73,
+      "mean_dirty_share_percent": 2.496
+     },
+     "1e5..1e6 pages": {
+      "epochs": 52,
+      "mean_dirty_per_changed_fact": 2.482,
+      "mean_log16_pages": 4.27,
+      "mean_dirty_share_percent": 2.336
+     }
+    },
+    "median_epoch": {
+     "epoch_end": 1198713600,
+     "events": 1312,
+     "changed": 112,
+     "dirty": 325,
+     "pages": 32493,
+     "seconds": 0.0379,
+     "dirty_share_percent": 1.0
+    },
+    "peak_epoch": {
+     "epoch_end": 1131580800,
+     "events": 26773,
+     "changed": 2294,
+     "dirty": 3122,
+     "pages": 8830,
+     "seconds": 0.2715,
+     "dirty_share_percent": 35.357
+    },
+    "publish_seconds": {
+     "total": 58.1,
+     "per_epoch": {
+      "p50": 0.09569,
+      "p90": 0.38854,
+      "p99": 2.56424,
+      "max": 3.11513,
+      "mean": 0.2045,
+      "n": 284
+     },
+     "pages_per_second": 6309
+    },
+    "rules": 144092,
+    "containers": 6441,
+    "manifest_root_header_bytes": 114,
+    "index_bytes": 56691128
+   },
+   "1d": {
+    "epochs": 1879,
+    "epochs_with_changes": 1864,
+    "events": 715651,
+    "facts_changed": 154457,
+    "pages_rebuilt_with_a_new_hash": 441732,
+    "final_pages": 180446,
+    "full_republication_pages": 103093586,
+    "saving_factor_vs_full_republication": 233.4,
+    "dirty_share_of_store_percent": {
+     "p50": 0.4822,
+     "p90": 0.9405,
+     "p99": 6.2041,
+     "max": 100.0,
+     "mean": 0.83,
+     "n": 1864
+    },
+    "dirty_pages_per_changed_fact": {
+     "p50": 3.3923076923076922,
+     "p90": 5.0,
+     "p99": 7.0,
+     "max": 12.0,
+     "mean": 3.5708,
+     "n": 1864
+    },
+    "fit_dirty_equals_beta_changed_log16_pages": {
+     "beta": 0.5128,
+     "r2": 0.8105
+    },
+    "by_store_size": {
+     "1e1..1e2 pages": {
+      "epochs": 6,
+      "mean_dirty_per_changed_fact": 2.211,
+      "mean_log16_pages": 1.11,
+      "mean_dirty_share_percent": 37.295
+     },
+     "1e2..1e3 pages": {
+      "epochs": 3,
+      "mean_dirty_per_changed_fact": 1.269,
+      "mean_log16_pages": 2.1,
+      "mean_dirty_share_percent": 60.027
+     },
+     "1e3..1e4 pages": {
+      "epochs": 225,
+      "mean_dirty_per_changed_fact": 2.027,
+      "mean_log16_pages": 2.99,
+      "mean_dirty_share_percent": 1.791
+     },
+     "1e4..1e5 pages": {
+      "epochs": 1272,
+      "mean_dirty_per_changed_fact": 2.86,
+      "mean_log16_pages": 3.75,
+      "mean_dirty_share_percent": 0.462
+     },
+     "1e5..1e6 pages": {
+      "epochs": 358,
+      "mean_dirty_per_changed_fact": 2.971,
+      "mean_log16_pages": 4.27,
+      "mean_dirty_share_percent": 0.406
+     }
+    },
+    "median_epoch": {
+     "epoch_end": 1259452800,
+     "events": 72,
+     "changed": 38,
+     "dirty": 160,
+     "pages": 122806,
+     "seconds": 0.042,
+     "dirty_share_percent": 0.13
+    },
+    "peak_epoch": {
+     "epoch_end": 1131408000,
+     "events": 13797,
+     "changed": 22,
+     "dirty": 76,
+     "pages": 8472,
+     "seconds": 0.0098,
+     "dirty_share_percent": 0.897
+    },
+    "publish_seconds": {
+     "total": 86.8,
+     "per_epoch": {
+      "p50": 0.01981,
+      "p90": 0.09868,
+      "p99": 0.22524,
+      "max": 5.73821,
+      "mean": 0.0466,
+      "n": 1864
+     },
+     "pages_per_second": 5089
+    },
+    "rules": 144092,
+    "containers": 6441,
+    "manifest_root_header_bytes": 114,
+    "index_bytes": 56691128
+   },
+   "1h": {
+    "epochs": 22483,
+    "epochs_with_changes": 20494,
+    "events": 715651,
+    "facts_changed": 155198,
+    "pages_rebuilt_with_a_new_hash": 559416,
+    "final_pages": 180446,
+    "full_republication_pages": 1415407984,
+    "saving_factor_vs_full_republication": 2530.2,
+    "dirty_share_of_store_percent": {
+     "p50": 0.0387,
+     "p90": 0.1311,
+     "p99": 0.5993,
+     "max": 100.0,
+     "mean": 0.11,
+     "n": 20494
+    },
+    "dirty_pages_per_changed_fact": {
+     "p50": 5.142857142857143,
+     "p90": 7.0,
+     "p99": 9.0,
+     "max": 15.0,
+     "mean": 5.216,
+     "n": 20494
+    },
+    "fit_dirty_equals_beta_changed_log16_pages": {
+     "beta": 0.3996,
+     "r2": 0.8093
+    },
+    "by_store_size": {
+     "1e0..1e1 pages": {
+      "epochs": 2,
+      "mean_dirty_per_changed_fact": 3.0,
+      "mean_log16_pages": 0.6,
+      "mean_dirty_share_percent": 85.714
+     },
+     "1e1..1e2 pages": {
+      "epochs": 14,
+      "mean_dirty_per_changed_fact": 1.828,
+      "mean_log16_pages": 1.25,
+      "mean_dirty_share_percent": 22.922
+     },
+     "1e2..1e3 pages": {
+      "epochs": 25,
+      "mean_dirty_per_changed_fact": 1.374,
+      "mean_log16_pages": 2.1,
+      "mean_dirty_share_percent": 10.004
+     },
+     "1e3..1e4 pages": {
+      "epochs": 1487,
+      "mean_dirty_per_changed_fact": 2.552,
+      "mean_log16_pages": 3.03,
+      "mean_dirty_share_percent": 0.34
+     },
+     "1e4..1e5 pages": {
+      "epochs": 13364,
+      "mean_dirty_per_changed_fact": 3.654,
+      "mean_log16_pages": 3.8,
+      "mean_dirty_share_percent": 0.057
+     },
+     "1e5..1e6 pages": {
+      "epochs": 5602,
+      "mean_dirty_per_changed_fact": 3.693,
+      "mean_log16_pages": 4.27,
+      "mean_dirty_share_percent": 0.032
+     }
+    },
+    "median_epoch": {
+     "epoch_end": 1168250400,
+     "events": 5,
+     "changed": 5,
+     "dirty": 21,
+     "pages": 17892,
+     "seconds": 0.0038,
+     "dirty_share_percent": 0.117
+    },
+    "peak_epoch": {
+     "epoch_end": 1131382800,
+     "events": 13779,
+     "changed": 7,
+     "dirty": 29,
+     "pages": 8466,
+     "seconds": 0.0045,
+     "dirty_share_percent": 0.343
+    },
+    "publish_seconds": {
+     "total": 315.8,
+     "per_epoch": {
+      "p50": 0.0105,
+      "p90": 0.0321,
+      "p99": 0.05505,
+      "max": 7.597,
+      "mean": 0.0144,
+      "n": 20494
+     },
+     "pages_per_second": 1772
+    },
+    "rules": 144092,
+    "containers": 6441,
+    "manifest_root_header_bytes": 114,
+    "index_bytes": 56691128
+   }
+  },
+  "history_independence": {
+   "root_hashes": {
+    "7d": "300c79cca360b679267db96bf767c338338f09a272ddd5ee91f90b39e1e7e4e4",
+    "1d": "300c79cca360b679267db96bf767c338338f09a272ddd5ee91f90b39e1e7e4e4",
+    "1h": "300c79cca360b679267db96bf767c338338f09a272ddd5ee91f90b39e1e7e4e4"
+   },
+   "all_equal": true
+  },
+  "incremental_equals_full_rebuild": true
+ },
+ "iamtrail": {
+  "history": {
+   "head": "4476be5aa604719b69e644459ff1135f9c753cc0",
+   "commits": 8602,
+   "commits_touching_policies": 6082,
+   "file_events": {
+    "A": 1731,
+    "M": 11428
+   },
+   "distinct_blobs": 9806,
+   "blobs_fetched_by_this_run": 0,
+   "blob_bytes": 93596349,
+   "objects_held_by_the_borrowing_repository": 8075,
+   "aws_managed_policies_commits": 140,
+   "aws_managed_policies_commits_shared": 105,
+   "recorded_versions": 6259,
+   "policies": 1731,
+   "deprecations_recorded": 82,
+   "records_per_policy": {
+    "p50": 2,
+    "p90": 8,
+    "p99": 26,
+    "max": 110,
+    "mean": 3.6158,
+    "n": 1731
+   },
+   "version_sequence": {
+    "commits_with_100plus_policy_files": 8,
+    "first_records": 1731,
+    "version_step_1": 4155,
+    "version_skipped": 361,
+    "versions_never_recorded": 861,
+    "version_number_went_back": 10,
+    "same_version_number_new_CreateDate": 2,
+    "create_date_before_previous": 10,
+    "statements_added": 8874,
+    "statements_removed": 5912,
+    "statements_kept": 48361,
+    "updates_without_statement_change": 754,
+    "file_rewritten_same_version_same_document": 6881,
+    "unparsable_or_undated": 19
+   },
+   "statement_change_share_per_update": {
+    "p50": 0.3333333333333333,
+    "p90": 1.0,
+    "p99": 1.0,
+    "max": 1.0,
+    "mean": 0.4082,
+    "n": 4528
+   },
+   "lag_seconds_commit_minus_CreateDate": {
+    "p50": 4092,
+    "p90": 14762,
+    "p99": 871450,
+    "max": 284690088,
+    "mean": 115735.7851,
+    "n": 5766
+   },
+   "lag_negative": 0,
+   "median_lag_hours_by_commit_year": {
+    "2019": 3.86,
+    "2020": 1.76,
+    "2021": 1.14,
+    "2022": 0.99,
+    "2023": 0.7,
+    "2024": 1.09,
+    "2025": 1.45,
+    "2026": 1.82
+   },
+   "records_by_commit_year": {
+    "2019": 460,
+    "2020": 616,
+    "2021": 452,
+    "2022": 493,
+    "2023": 599,
+    "2024": 611,
+    "2025": 705,
+    "2026": 1830
+   },
+   "retroactive_share_by_epoch": {
+    "1h": 0.54145,
+    "1d": 0.04301,
+    "7d": 0.01405
+   },
+   "bootstrap_commit_files": 493
+  },
+  "epochs": {
+   "1d": {
+    "epochs": 1547,
+    "epochs_with_changes": 1542,
+    "events": 6341,
+    "facts_changed": 22175,
+    "pages_rebuilt_with_a_new_hash": 46261,
+    "final_pages": 20120,
+    "full_republication_pages": 13653357,
+    "saving_factor_vs_full_republication": 306.7,
+    "dirty_share_of_store_percent": {
+     "p50": 0.2409,
+     "p90": 0.8389,
+     "p99": 2.2552,
+     "max": 7.3544,
+     "mean": 0.4,
+     "n": 1542
+    },
+    "dirty_pages_per_changed_fact": {
+     "p50": 2.8333333333333335,
+     "p90": 4.5,
+     "p99": 6.0,
+     "max": 7.0,
+     "mean": 2.9856,
+     "n": 1542
+    },
+    "fit_dirty_equals_beta_changed_log16_pages": {
+     "beta": 0.4829,
+     "r2": 0.9224
+    },
+    "by_store_size": {
+     "1e3..1e4 pages": {
+      "epochs": 969,
+      "mean_dirty_per_changed_fact": 2.206,
+      "mean_log16_pages": 3.07,
+      "mean_dirty_share_percent": 0.461
+     },
+     "1e4..1e5 pages": {
+      "epochs": 573,
+      "mean_dirty_per_changed_fact": 2.032,
+      "mean_log16_pages": 3.45,
+      "mean_dirty_share_percent": 0.283
+     }
+    },
+    "median_epoch": {
+     "epoch_end": 1770163200,
+     "events": 2,
+     "changed": 5,
+     "dirty": 15,
+     "pages": 15847,
+     "seconds": 0.0039,
+     "dirty_share_percent": 0.095
+    },
+    "peak_epoch": {
+     "epoch_end": 1770940800,
+     "events": 738,
+     "changed": 8,
+     "dirty": 13,
+     "pages": 15926,
+     "seconds": 0.0037,
+     "dirty_share_percent": 0.082
+    },
+    "publish_seconds": {
+     "total": 10.0,
+     "per_epoch": {
+      "p50": 0.00346,
+      "p90": 0.01299,
+      "p99": 0.03955,
+      "max": 0.30433,
+      "mean": 0.0063,
+      "n": 1542
+     },
+     "pages_per_second": 4624
+    },
+    "bootstrap_epoch": {
+     "epoch_end": 1549843200,
+     "events": 493,
+     "pairs": 493,
+     "changed": 1073,
+     "dirty": 1745,
+     "rebuilt": 1745,
+     "removed": 2,
+     "pages": 1745,
+     "seconds": 0.2184508999926038
+    },
+    "statement_rules": 15893,
+    "policies": 1731,
+    "keys": 5114,
+    "index_bytes": 32575824
+   }
+  },
+  "full_recomputation": {
+   "pages_recomputed": 20120,
+   "pages_with_a_new_hash": 0,
+   "root_unchanged": true,
+   "seconds": 3.7
+  }
+ }
+}

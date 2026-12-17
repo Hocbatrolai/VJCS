@@ -1,0 +1,329 @@
+{
+ "audit": "a1",
+ "target": "u6",
+ "checks": 31,
+ "passed": 15,
+ "findings": [
+  {
+   "key": "B-thm1-invariants",
+   "audit": "a1",
+   "severity": "minor",
+   "where": "main, Theorem 1 (thm:sound)",
+   "title": "Theorem 1 names its hypothesis as the four header invariants that the Lean theorem assumes (Index.Valid), not only \"built in mode (i) or (ii)\"",
+   "detail": "theorem1 assumes ix.Valid: SlotValid = {mask (Lemma 3a), own (Lemma 2), lift (Lemma 4, last claim), lsub (Lemma 3c)} and a non-split root; the build of modes (i)/(ii) establishes them (Header.lean, SlotValid from Canon).",
+   "evidence": "Index.lean:246 structure SlotValid; Soundness.lean:282 theorem theorem1",
+   "fix": "state the four invariants once"
+  },
+  {
+   "key": "B-cor1-existential",
+   "audit": "a1",
+   "severity": "major",
+   "where": "main, Corollary 1 (cor:trap)",
+   "title": "Corollary 1 claims what Lean proves: an existential (some store with a DUP / PUD vertex, a request and a cut on which the naive rule certifies a wrong value), not unsoundness \"as soon as\" a DUP / PUD vertex has lifted constraints",
+   "detail": "The universal wording is false: a DUP vertex whose own constraint set is contained in its lifted one (target role = a over rules role = a, role = b) is sealed only by requests that also violate its own constraint, which make it NotApplicable, so the naive rule certifies the standard value there.  Lean corollary5_1 is the existential statement.",
+   "evidence": "Refine.lean:451 corollary5_1 (∃ root r c, ...)",
+   "fix": "state the corollary existentially"
+  },
+  {
+   "key": "B-lem5-finite",
+   "audit": "a1",
+   "severity": "minor",
+   "where": "main, Lemma 5 (lem:closure)",
+   "title": "Lemma 5 states that the closure bags are finite (Lean IsDownBag: a finite list holding exactly the elements below x)",
+   "detail": "B(x) = {c : c <= x} is a bag (a finite multiset) only when the down-sets are finite; the Lean encoding assumes a finite list.",
+   "evidence": "Closure.lean:23 IsDownBag",
+   "fix": "add \"with finite down-sets\""
+  },
+  {
+   "key": "B-def5-two-key",
+   "audit": "a1",
+   "severity": "major",
+   "where": "main, Definition 5 (def:bagfree) and Theorem 2",
+   "title": "Definition 5 requires (B1) of every two-key atom on an unread key and applies (B2) / (B3) to one-key occurrences, as Lean BagFreeCut does; otherwise a half-read pair satisfies (B2) and Theorem 2 fails",
+   "detail": "As written, an unread key whose only occurrence is a two-key atom with its other key read has one occurrence of kind (a) and satisfies (B2) Single; the cut is then \"bag-free\" and Theorem 2 claims E(C) = V(C).  U5b found 36 such cuts with E(C) != V(C) (pair vectors), and the paper itself says (B1) must fail there.",
+   "evidence": "Exactness.lean:1296 BagFreeCut (two-key atoms: PairOK; one-key occurrences: KeyBagFree); theorem4_pair_needs_both_keys_unread",
+   "fix": "make (B1) mandatory for two-key atoms, (B2)/(B3) one-key"
+  },
+  {
+   "key": "B-def5-nonempty-sets",
+   "audit": "a1",
+   "severity": "minor",
+   "where": "main, Definition 5 (B2)",
+   "title": "Definition 5 (B2) with sealed constraints asks for non-empty constraint sets (Lean Free.conNe), which the proof of Theorem 2 uses (one element of each S_j)",
+   "detail": "",
+   "evidence": "Exactness.lean Free.conNe : c.vals ≠ []",
+   "fix": "add \"non-empty\""
+  },
+  {
+   "key": "B-thm4-conditions",
+   "audit": "a1",
+   "severity": "minor",
+   "where": "main, Theorem 4 (thm:obl)",
+   "title": "Theorem 4 states its two store conditions as Lean ObReady does: exact obligation bits, and every vertex flagged rule-combining has only rules as children",
+   "detail": "The paper writes \"let every rule-combining vertex combine rules\", a tautology on its face; the condition is that a vertex carrying the rule-combining flag has rules as its only children (Page.ObWF).",
+   "evidence": "ObligationsProof.lean:1158 Index.ObReady",
+   "fix": "reword"
+  },
+  {
+   "key": "B-thm5-cap",
+   "audit": "a1",
+   "severity": "minor",
+   "where": "main, Theorem 5 (thm:pad)",
+   "title": "Theorem 5 defines the capped padded count it bounds (Lean padCap b N s = min N (B_b s))",
+   "detail": "The statement bounds the values \"with a cap of N pages\" but never defines the capped count.",
+   "evidence": "Padding.lean:31 padCap",
+   "fix": "define min(N, B_b(s))"
+  },
+  {
+   "key": "B-prop6-boundary",
+   "audit": "a1",
+   "severity": "moderate",
+   "where": "main, Proposition 6 (prop:tier)",
+   "title": "Proposition 6 (tier law) states the boundary condition of Lean tier_law (L >= 1, or every batch non-empty) in the statement, not only in the proof",
+   "detail": "The statement says that with L = 0 the round trips are all batches and derives rt(L) - rt(L+1) = profile(L) for every L; with an empty batch at L = 0 the left side counts a batch that needs no round trip.",
+   "evidence": "Tiers.lean:177 tier_law (h : 1 ≤ L ∨ ∀ b ∈ runTrace σ store fuel s, b ≠ [])",
+   "fix": "move the condition into the statement"
+  },
+  {
+   "key": "B-thm6-distinct",
+   "audit": "a1",
+   "severity": "moderate",
+   "where": "main, Theorem 6 (thm:binding)",
+   "title": "Theorem 6 counts distinct trusted witnesses (Lean: a quorum is a Nodup list of witness identities); the verifiers must identify a witness by its key",
+   "detail": "Lean PepAccepts.quorum asks for t DISTINCT trusted witnesses.  The verifiers of v2.0 / v2.1 count distinct (name, key) entries, so one key listed under two names counts twice (U7: v2.1 accepts a bundle cosigned by that single key under threshold two).  Rule 2.2-a of WIRE v2.2 refuses such anchors.",
+   "evidence": "EpochCrypto.lean:851 PepAccepts; results/u7_v22_verification.json C_quorum",
+   "fix": "say \"distinct\" and refer to rule 2.2-a"
+  },
+  {
+   "key": "C-main-results-count",
+   "audit": "a1",
+   "severity": "moderate",
+   "where": "main, abstract, contributions (vi), Section 7",
+   "title": "the number of \"main results\" said to be mechanized matches the numbered results of the paper, or the text says which unnumbered statements complete the count",
+   "detail": "the paper has 22 numbered results (lemmas, propositions, corollaries, theorems) and claims 24 main results; the Lean catalogue counts two corollaries of the padding theorem that the paper states in running text.",
+   "evidence": "catalogue: 24 main groups",
+   "fix": "number the two corollaries or explain the count"
+  },
+  {
+   "key": "C-theorem-count",
+   "audit": "a1",
+   "severity": "moderate",
+   "where": "main Section 7; ESM S2, Tables S1-S2",
+   "title": "the theorem count of the paper equals the complete inventory and kernel audit of the development",
+   "detail": "paper: 872; complete inventory: 875; U5 inventory regex: 872; theorems missing from the U5 audit: ['CertHier.mem_dedup', 'CertHier.mem_prod2', 'CertHier.mem_img']",
+   "evidence": "results/u7_lean_rebuild.json (lake build of a byte-exact copy; #print axioms for every declaration)",
+   "fix": "report the complete count and the complete axiom table"
+  },
+  {
+   "key": "C-esm-table-modules",
+   "audit": "a1",
+   "severity": "moderate",
+   "where": "ESM Table S1",
+   "title": "ESM Table S1 (theorems per module) equals the complete inventory",
+   "detail": "differences: [('Basic', '14', 17)]",
+   "evidence": "",
+   "fix": ""
+  },
+  {
+   "key": "C-esm-table-axioms",
+   "audit": "a1",
+   "severity": "moderate",
+   "where": "ESM Table S2",
+   "title": "ESM Table S2 (axiom sets) equals the complete kernel audit",
+   "detail": "paper {'{Classical.choice, Quot.sound, propext}': 479, '{propext}': 184, '{Quot.sound, propext}': 167, '{}': 39, '{Quot.sound}': 3} vs audit {'{Classical.choice, Quot.sound, propext}': 479, '{propext}': 185, '{Quot.sound, propext}': 169, '{}': 39, '{Quot.sound}': 3}",
+   "evidence": "",
+   "fix": ""
+  },
+  {
+   "key": "D-scope-EC-equivalence",
+   "audit": "a1",
+   "severity": "minor",
+   "where": "main, Definition 4 and Section 7",
+   "title": "Section 7 lists, among what is not mechanized, the equivalence of the two descriptions of E(C) that Definition 4 asserts (\"equivalently\"): Lean takes the second as the definition (catalogue, not mechanised item 7; ESM Table S6)",
+   "detail": "",
+   "evidence": "U5_LEAN_CATALOG_EN.md section 5 item 7",
+   "fix": "add it to the list"
+  },
+  {
+   "key": "D-abstract-scope",
+   "audit": "a1",
+   "severity": "moderate",
+   "where": "abstract",
+   "title": "the abstract does not claim more mechanization than the scope table grants (cited hardness, a paper step in Lemma 6, the entropy step of Theorem 5, the flat layout of Theorem 3(b))",
+   "detail": "l cuts in our traces. All 24 main results are mechanized in Lean 4, which corrected five paper statements. With AWS IAM permissions boundari",
+   "evidence": "Table 4 scope column",
+   "fix": "qualify the sentence"
+  },
+  {
+   "key": "D-esm-lemma6-bits",
+   "audit": "a1",
+   "severity": "minor",
+   "where": "ESM S1, proof of Lemma 6 (values)",
+   "title": "ESM S1 bounds the bit size of the re-chosen values correctly: a string c.0x00^i grows by i bytes, not by log2 m bits",
+   "detail": "The proof says \"every new value has bit size bounded by the size of the cut plus log2 m\"; for strings the i-th value above c is c followed by i zero bytes, 8i bits longer (still polynomial).",
+   "evidence": "",
+   "fix": "state 8m bits for strings, log2 m + 1 for integers and dates"
+  }
+ ],
+ "check_list": [
+  {
+   "key": "A-esm-case-names",
+   "ok": true,
+   "title": "every case name of ESM Table S8 is a fixed case of experiment E1"
+  },
+  {
+   "key": "A-lean-names",
+   "ok": true,
+   "title": "every \\Lean{} name of the manuscript and the ESM exists in the Lean sources"
+  },
+  {
+   "key": "lean_names_cited",
+   "ok": true,
+   "title": "info",
+   "value": 48
+  },
+  {
+   "key": "B-thm1-invariants",
+   "ok": false,
+   "title": "Theorem 1 names its hypothesis as the four header invariants that the Lean theorem assumes (Index.Valid), not only \"built in mode (i) or (ii)\""
+  },
+  {
+   "key": "B-lem1-legacy",
+   "ok": true,
+   "title": "Lemma 1 separates the six XACML 3.0 families (value for value) from the four legacy ones (reported decision)"
+  },
+  {
+   "key": "B-lem4-modes",
+   "ok": true,
+   "title": "Lemma 4 is stated for modes (i)/(ii) and NA-strict families, as Lean lemma5"
+  },
+  {
+   "key": "B-cor1-existential",
+   "ok": false,
+   "title": "Corollary 1 claims what Lean proves: an existential (some store with a DUP / PUD vertex, a request and a cut on which the naive rule certifies a wrong value), not unsoundness \"as soon as\" a DUP / PUD vertex has lifted constraints"
+  },
+  {
+   "key": "B-prop2-fixed-target",
+   "ok": true,
+   "title": "Proposition 2(2) keeps the fixed-target condition of Lean proposition6_2 and its counterexample"
+  },
+  {
+   "key": "B-lem5-transitive",
+   "ok": true,
+   "title": "Lemma 5 needs transitivity only (Lean closure_bag_coarsening)"
+  },
+  {
+   "key": "B-lem5-finite",
+   "ok": false,
+   "title": "Lemma 5 states that the closure bags are finite (Lean IsDownBag: a finite list holding exactly the elements below x)"
+  },
+  {
+   "key": "B-def5-two-key",
+   "ok": false,
+   "title": "Definition 5 requires (B1) of every two-key atom on an unread key and applies (B2) / (B3) to one-key occurrences, as Lean BagFreeCut does; otherwise a half-read pair satisfies (B2) and Theorem 2 fails"
+  },
+  {
+   "key": "B-def5-nonempty-sets",
+   "ok": false,
+   "title": "Definition 5 (B2) with sealed constraints asks for non-empty constraint sets (Lean Free.conNe), which the proof of Theorem 2 uses (one element of each S_j)"
+  },
+  {
+   "key": "B-thm2-rich",
+   "ok": true,
+   "title": "Theorem 2 carries bag-freeness, richness and the build mode (Lean theorem4: Canon, BagFreeCut with Rich1/Rich2)"
+  },
+  {
+   "key": "B-thm3a-nonempty",
+   "ok": true,
+   "title": "Theorem 3(a) states the tree form for non-empty clauses (Lean theorem3a_tree)"
+  },
+  {
+   "key": "B-lem6",
+   "ok": true,
+   "title": "Lemma 6 keeps the bound 2n_k+2 and the build mode (Lean lemma4_small_worlds: Canon m)"
+  },
+  {
+   "key": "B-thm4-conditions",
+   "ok": false,
+   "title": "Theorem 4 states its two store conditions as Lean ObReady does: exact obligation bits, and every vertex flagged rule-combining has only rules as children"
+  },
+  {
+   "key": "B-thm5-b0",
+   "ok": true,
+   "title": "Theorem 5 uses B_b(0) = 1 and fixed-width headers (Lean theorem2_support, decimal_header_leaks)"
+  },
+  {
+   "key": "B-thm5-cap",
+   "ok": false,
+   "title": "Theorem 5 defines the capped padded count it bounds (Lean padCap b N s = min N (B_b s))"
+  },
+  {
+   "key": "B-prop6-boundary",
+   "ok": false,
+   "title": "Proposition 6 (tier law) states the boundary condition of Lean tier_law (L >= 1, or every batch non-empty) in the statement, not only in the proof"
+  },
+  {
+   "key": "B-thm6-position-quorum",
+   "ok": true,
+   "title": "Theorem 6 carries the position rule and |trusted| + f < 2t (Lean no_split_view)"
+  },
+  {
+   "key": "B-thm6-distinct",
+   "ok": false,
+   "title": "Theorem 6 counts distinct trusted witnesses (Lean: a quorum is a Nodup list of witness identities); the verifiers must identify a witness by its key"
+  },
+  {
+   "key": "C-main-results-count",
+   "ok": false,
+   "title": "the number of \"main results\" said to be mechanized matches the numbered results of the paper, or the text says which unnumbered statements complete the count"
+  },
+  {
+   "key": "numbered_results",
+   "ok": true,
+   "title": "info",
+   "value": 22
+  },
+  {
+   "key": "C-theorem-count",
+   "ok": false,
+   "title": "the theorem count of the paper equals the complete inventory and kernel audit of the development"
+  },
+  {
+   "key": "C-defs-modules-lines",
+   "ok": true,
+   "title": "definitions, modules and lines of the paper equal the rebuild"
+  },
+  {
+   "key": "C-axiom-free",
+   "ok": true,
+   "title": "the number of axiom-free theorems equals the complete kernel audit"
+  },
+  {
+   "key": "C-esm-table-modules",
+   "ok": false,
+   "title": "ESM Table S1 (theorems per module) equals the complete inventory"
+  },
+  {
+   "key": "C-esm-table-axioms",
+   "ok": false,
+   "title": "ESM Table S2 (axiom sets) equals the complete kernel audit"
+  },
+  {
+   "key": "D-scope-EC-equivalence",
+   "ok": false,
+   "title": "Section 7 lists, among what is not mechanized, the equivalence of the two descriptions of E(C) that Definition 4 asserts (\"equivalently\"): Lean takes the second as the definition (catalogue, not mechanised item 7; ESM Table S6)"
+  },
+  {
+   "key": "D-abstract-scope",
+   "ok": false,
+   "title": "the abstract does not claim more mechanization than the scope table grants (cited hardness, a paper step in Lemma 6, the entropy step of Theorem 5, the flat layout of Theorem 3(b))"
+  },
+  {
+   "key": "D-esm-lemma6-bits",
+   "ok": false,
+   "title": "ESM S1 bounds the bit size of the re-chosen values correctly: a string c.0x00^i grows by i bytes, not by log2 m bits"
+  }
+ ],
+ "numbered_results": 22,
+ "lean_names_cited": 48
+}

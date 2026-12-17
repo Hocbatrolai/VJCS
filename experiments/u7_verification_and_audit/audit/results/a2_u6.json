@@ -1,0 +1,233 @@
+{
+ "audit": "a2",
+ "target": "u6",
+ "checks": 17,
+ "passed": 9,
+ "findings": [
+  {
+   "key": "1-alg1-stop",
+   "audit": "a2",
+   "severity": "major",
+   "where": "main, Algorithm 1, the line that adds Ob(u, d)",
+   "title": "Algorithm 1 stops after a witness only when the walk is ordered at the vertex (mu != all, or the vertex is ordered or first-applicable) and gamma(d) is absorbing, or at a first-carrier vertex; never at an unordered vertex under all",
+   "detail": "The box says \"stop if gamma(d) is absorbing or mu = fc\".  Code and Lean stop when fc || (first && allAbs): under all at an unordered vertex the walk takes every child of value d (Definition 6), and under fc at a vertex that is not a rule-combining DO/PO/DUP/PUD vertex it is walked as under first.  Example: mu = fc, d = P, a policy-combining deny-overrides vertex; gamma(P) is not absorbing, so the code collects every Permit child while the box stops after the first.",
+   "evidence": "Obligations.lean walkUnits/obProc; u3_ref walk (first, fc)",
+   "fix": "define first and fc in the box and use them on the stop and the failure lines"
+  },
+  {
+   "key": "1-alg1-mixed",
+   "audit": "a2",
+   "severity": "moderate",
+   "where": "main, Algorithm 1, the \"not maybe\" line",
+   "title": "Algorithm 1 says when a unit that cannot contribute ends the walk: only on an ordered walk that is not first-carrier (stop when every state of the unit is absorbing, fail when only some are)",
+   "detail": "The box writes \"if the walk may stop at u then stop when every state of u is absorbing, else fail\" without saying when the walk may stop.",
+   "evidence": "walkUnits: if first && !fc && anyAbs",
+   "fix": "name the condition"
+  },
+  {
+   "key": "2-alg2-position-in-code",
+   "audit": "a2",
+   "severity": "major",
+   "where": "main, Algorithm 2 line 3; ESM S4",
+   "title": "every check that Algorithm 2 names exists in the verifiers: the box checks the manifest \"at leaf e - e0\"",
+   "detail": "The box and S4 state the position rule, but the WIRE v2.1 verifiers in Python, Java and Rust take the leaf index from the bundle and never compare it with the epoch (U5c finding K).",
+   "evidence": "verify_bundle / verifyBundle / verify_bundle",
+   "fix": "implement rule 2.2-b (U7 phase 7A) and say WIRE v2.2"
+  },
+  {
+   "key": "2-alg2-quorum",
+   "audit": "a2",
+   "severity": "major",
+   "where": "main, Algorithm 2 (Require line and Profile T line)",
+   "title": "Algorithm 2 checks the quorum condition |trusted| + f < 2t of Theorem 6 on the trust anchors, and the verifiers do",
+   "detail": "Theorem 6 needs |trusted| + f < 2t, but neither the box nor the v2.1 verifiers check it: a 1-of-3 configuration, or one key listed under two names, is accepted.",
+   "evidence": "u7_v22_verification.json C_quorum",
+   "fix": "rule 2.2-a, R_QUORUM"
+  },
+  {
+   "key": "2-alg2-anchors",
+   "audit": "a2",
+   "severity": "moderate",
+   "where": "main, Algorithm 2",
+   "title": "the Require line of Algorithm 2 lists the anchor fields the checks use (epoch0 and f)",
+   "detail": "",
+   "evidence": "",
+   "fix": ""
+  },
+  {
+   "key": "4-s4-v22",
+   "audit": "a2",
+   "severity": "moderate",
+   "where": "ESM S4",
+   "title": "ESM S4 describes the wire format the verifiers implement: WIRE v2.2 with the anchor fields epoch0 and max_faulty and rules 2.2-a / 2.2-b",
+   "detail": "S4 is titled v2.1 and states the position rule as a check of the verifier, which v2.1 does not have.",
+   "evidence": "",
+   "fix": "retitle and add"
+  },
+  {
+   "key": "5-verifier-lines",
+   "audit": "a2",
+   "severity": "moderate",
+   "where": "main Section 8 (Code)",
+   "title": "the line counts of the verifiers are those of the version the sentence names",
+   "detail": "paper: 1914, 2956 lines for v2.1; files of v2.1: (1917, 2961) lines; the paper's counts are those of the v2.0 sources of U3 (newline count + 1)",
+   "evidence": "03_u3_systems/results/u3_verifiers_and_transparency.json meta.sources",
+   "fix": "give the counts of the delivered version"
+  },
+  {
+   "key": "5-campaign-version",
+   "audit": "a2",
+   "severity": "moderate",
+   "where": "main Section 8 (Agreement of the verifiers)",
+   "title": "the agreement campaign (honest frames, adversarial mutants, Ed25519 and RFC 9162 cases) is attributed to the version it measured (v2.0, U3)",
+   "detail": "The paragraph follows \"Three verifiers decode WIRE v2.1\" but its numbers come from the v2.0 verifiers of U3; the patched versions were re-checked by the four-way comparison and, in U7, by the v2.2 campaign.",
+   "evidence": "",
+   "fix": "say v2.0"
+  }
+ ],
+ "check_list": [
+  {
+   "key": "1-code-agrees",
+   "ok": true,
+   "title": "the walk of Lean (obProc / walkUnits) and of the Python reference share one stop rule: ordered walk (mu != all, or ordered, or first-applicable) and first-carrier vertices (mu = fc, rule-combining DO/PO/DUP/PUD, gamma(d) absorbing)"
+  },
+  {
+   "key": "1-alg1-stop",
+   "ok": false,
+   "title": "Algorithm 1 stops after a witness only when the walk is ordered at the vertex (mu != all, or the vertex is ordered or first-applicable) and gamma(d) is absorbing, or at a first-carrier vertex; never at an unordered vertex under all"
+  },
+  {
+   "key": "1-alg1-mixed",
+   "ok": false,
+   "title": "Algorithm 1 says when a unit that cannot contribute ends the walk: only on an ordered walk that is not first-carrier (stop when every state of the unit is absorbing, fail when only some are)"
+  },
+  {
+   "key": "2-bundle-order-code",
+   "ok": true,
+   "title": "the three verifiers check a bundle in the same order"
+  },
+  {
+   "key": "2-alg2-position-in-code",
+   "ok": false,
+   "title": "every check that Algorithm 2 names exists in the verifiers: the box checks the manifest \"at leaf e - e0\""
+  },
+  {
+   "key": "2-alg2-quorum",
+   "ok": false,
+   "title": "Algorithm 2 checks the quorum condition |trusted| + f < 2t of Theorem 6 on the trust anchors, and the verifiers do"
+  },
+  {
+   "key": "2-alg2-anchors",
+   "ok": false,
+   "title": "the Require line of Algorithm 2 lists the anchor fields the checks use (epoch0 and f)"
+  },
+  {
+   "key": "2-alg2-order-text",
+   "ok": true,
+   "title": "the Profile T checks of Algorithm 2 come in the order of the code"
+  },
+  {
+   "key": "2-cert-order",
+   "ok": true,
+   "title": "the certificate checks of Algorithm 2 (lines 4-6) follow the code order (request, certificate, semantics, page order, page decoding, links, kinds, keys)"
+  },
+  {
+   "key": "3-codes-languages",
+   "ok": true,
+   "title": "the three verifiers number the reason codes alike"
+  },
+  {
+   "key": "3-codes-table",
+   "ok": true,
+   "title": "the reason-code table of the ESM lists exactly the codes of the verifiers"
+  },
+  {
+   "key": "4-domain-bytes",
+   "ok": true,
+   "title": "the four hash domain bytes of the paper are those of the code"
+  },
+  {
+   "key": "4-rules-21",
+   "ok": true,
+   "title": "rules 2.1-a and 2.1-b are in the three verifiers"
+  },
+  {
+   "key": "4-s4-v22",
+   "ok": false,
+   "title": "ESM S4 describes the wire format the verifiers implement: WIRE v2.2 with the anchor fields epoch0 and max_faulty and rules 2.2-a / 2.2-b"
+  },
+  {
+   "key": "5-verifier-lines",
+   "ok": false,
+   "title": "the line counts of the verifiers are those of the version the sentence names"
+  },
+  {
+   "key": "5-campaign-version",
+   "ok": false,
+   "title": "the agreement campaign (honest frames, adversarial mutants, Ed25519 and RFC 9162 cases) is attributed to the version it measured (v2.0, U3)"
+  },
+  {
+   "key": "5-tcb",
+   "ok": true,
+   "title": "the trusted base stays below the bound the paper states"
+  }
+ ],
+ "bundle_order_code": {
+  "python": [
+   "R_TRUST",
+   "R_BUNDLE_PARSE",
+   "R_SIG",
+   "R_MANIFEST",
+   "R_TRANSPARENCY_MISSING",
+   "R_CHECKPOINT",
+   "R_WITNESS",
+   "R_INCLUSION",
+   "R_CONSISTENCY"
+  ],
+  "java": [
+   "R_TRUST",
+   "R_BUNDLE_PARSE",
+   "R_SIG",
+   "R_MANIFEST",
+   "R_TRANSPARENCY_MISSING",
+   "R_CHECKPOINT",
+   "R_WITNESS",
+   "R_INCLUSION",
+   "R_CONSISTENCY"
+  ],
+  "rust": [
+   "R_TRUST",
+   "R_BUNDLE_PARSE",
+   "R_SIG",
+   "R_MANIFEST",
+   "R_TRANSPARENCY_MISSING",
+   "R_CHECKPOINT",
+   "R_WITNESS",
+   "R_INCLUSION",
+   "R_CONSISTENCY"
+  ]
+ },
+ "cert_order_code": [
+  "R_NO_EPOCH",
+  "R_REQUEST",
+  "R_PARSE",
+  "R_OBMODE",
+  "R_PAGE_ORDER",
+  "R_PAGE_PARSE",
+  "R_UNLINKED",
+  "R_KIND",
+  "R_KEY",
+  "R_KEYPROOF",
+  "R_BAG",
+  "R_UNSUPPORTED",
+  "R_VALUE",
+  "R_OB_CLAIM",
+  "R_ILLTYPED",
+  "R_OB_OPEN",
+  "R_OB_DIFF"
+ ],
+ "verifier_lines": [
+  1917,
+  2961
+ ]
+}

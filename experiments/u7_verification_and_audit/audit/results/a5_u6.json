@@ -1,0 +1,1039 @@
+{
+ "audit": "a5",
+ "target": "u6",
+ "checks": 23,
+ "passed": 14,
+ "findings": [
+  {
+   "key": "V-tiny-fonts",
+   "audit": "a5",
+   "severity": "moderate",
+   "where": "all pages",
+   "title": "no text smaller than 5 pt on any page (figure labels included)",
+   "detail": "[('esm', 6, 4.27)]",
+   "evidence": "",
+   "fix": ""
+  },
+  {
+   "key": "V-note-main_18",
+   "audit": "a5",
+   "severity": "moderate",
+   "where": "main_18",
+   "title": "visual inspection, main_18: Figure 1 labels the verifier \"WIRE v2.1\", whose verifiers do not check the leaf position and the quorum that the transparency box of the same figure states (leaf index = e - e0, |trusted| + f < 2t); \"B_max\" is set with a literal underscore.",
+   "detail": "Figure 1 labels the verifier \"WIRE v2.1\", whose verifiers do not check the leaf position and the quorum that the transparency box of the same figure states (leaf index = e - e0, |trusted| + f < 2t); \"B_max\" is set with a literal underscore.",
+   "evidence": "",
+   "fix": "WIRE v2.2 in the verifier box; B_max as a subscript"
+  },
+  {
+   "key": "V-note-main_26",
+   "audit": "a5",
+   "severity": "moderate",
+   "where": "main_26",
+   "title": "visual inspection, main_26: Figure 3(b) is titled \"exact cuts (Theorem 4)\", the numbering of the earlier theory notes; in the manuscript bag-free exactness is Theorem 2 (the caption of the same figure says Theorem 2). Figure 2 is clean.",
+   "detail": "Figure 3(b) is titled \"exact cuts (Theorem 4)\", the numbering of the earlier theory notes; in the manuscript bag-free exactness is Theorem 2 (the caption of the same figure says Theorem 2). Figure 2 is clean.",
+   "evidence": "",
+   "fix": "title \"(b) exact cuts (Theorem 2)\""
+  },
+  {
+   "key": "V-note-main_30",
+   "audit": "a5",
+   "severity": "minor",
+   "where": "main_30",
+   "title": "visual inspection, main_30: Figure 7(b): the axis label reads \"largest page B_max (bytes)\" with a literal underscore, while the text sets B_max with a subscript.",
+   "detail": "Figure 7(b): the axis label reads \"largest page B_max (bytes)\" with a literal underscore, while the text sets B_max with a subscript.",
+   "evidence": "",
+   "fix": "mathtext subscript"
+  },
+  {
+   "key": "V-note-esm_06",
+   "audit": "a5",
+   "severity": "moderate",
+   "where": "esm_06",
+   "title": "visual inspection, esm_06: Figure S1: the exponents of the log-axis tick labels (10^-3 ... 10^2) are set at 4.3 pt, too small to read in print (the measured minimum of the package).",
+   "detail": "Figure S1: the exponents of the log-axis tick labels (10^-3 ... 10^2) are set at 4.3 pt, too small to read in print (the measured minimum of the package).",
+   "evidence": "",
+   "fix": "plain decimal tick labels as in Figure 5(a), or larger ticks"
+  },
+  {
+   "key": "V-note-letter_01",
+   "audit": "a5",
+   "severity": "moderate",
+   "where": "letter_01",
+   "title": "visual inspection, letter_01: The letter repeats \"872 theorems\" and \"all 24 main results\" without the scope qualifiers of the manuscript; it says nothing of the WIRE v2.2 closure. Layout: one A4 page, black text, list indents fine.",
+   "detail": "The letter repeats \"872 theorems\" and \"all 24 main results\" without the scope qualifiers of the manuscript; it says nothing of the WIRE v2.2 closure. Layout: one A4 page, black text, list indents fine.",
+   "evidence": "",
+   "fix": "update the counts and add one clause on v2.2"
+  },
+  {
+   "key": "P-verb-stronger-than-the-evidence",
+   "audit": "a5",
+   "severity": "moderate",
+   "where": "main",
+   "title": "prose: no verb stronger than the evidence (academic-humanizer)",
+   "detail": "[\"is the number of round trips times :: TLS 1.3, with zero wrong decisions and zero failed requests. Latency is the number of round trips times the ro\"]",
+   "evidence": "",
+   "fix": ""
+  },
+  {
+   "key": "P-colloquial-or-tautological-phrase",
+   "audit": "a5",
+   "severity": "minor",
+   "where": "main",
+   "title": "prose: no colloquial or tautological phrase (academic-humanizer)",
+   "detail": "[\"not a design taste :: are walked as under first. definition The three semantics are not a design taste. Balana 1.2.29 computes first\", \"the bound is a bound :: fig:leak (a)). The measured information never exceeds _2 m , but the bound is a bound: it is 0.000 bits on UCI\", \"nearly all of the cuts :: d for every combining family, and the test is exact on bag-free cuts, nearly all of the cuts we observed. Exac\"]",
+   "evidence": "",
+   "fix": ""
+  },
+  {
+   "key": "P-long-sentences",
+   "audit": "a5",
+   "severity": "minor",
+   "where": "main, esm",
+   "title": "prose: no sentence of more than 50 words outside formal statements (layer 2.11)",
+   "detail": "[[\"main\", 60, \"A semantics of XACML 3.0 policy trees with six values and the ten combining families of the standard as monoid folds (Lemma ); a repaired header rule \"], [\"main\", 52, \"A deployment with three trust profiles: verifiable, store-private through private information retrieval, and transparent through an RFC 9162 log whose\"], [\"main\", 55, \"A mechanization of all 24 main results in Lean 4 (872 theorems, no unproved step), three independent verifiers, and an evaluation on 13 XACML policy s\"], [\"main\", 51, \"With the prefix order, the IAM pattern s3:Get* matches an action exactly when the token of the prefix s3:get lies in the prefix bag of the action; wit\"], [\"main\", 51, \"The syntax of an atom decides richness: an equality match, every comparison of an integer with a constant, is\\\\_in, a Boolean one-and-only test, member\"], [\"main\", 57, \"First, the domain assumption of that version (every bag is admissible, and every finite set of constants misses some value) gives a value that fails a\"], [\"main\", 52, \"On the traces of our provers this does not occur: 4,109 of 4,125 cuts are bag-free against 3,085 that have a single occurrence per unread key, and enu\"], [\"main\", 61, \"A log that holds two manifests of epoch seven at leaves seven and eight under one checkpoint cosigned by three of three witnesses lets two enforcement\"]]",
+   "evidence": "",
+   "fix": ""
+  }
+ ],
+ "check_list": [
+  {
+   "key": "pages_rendered",
+   "ok": true,
+   "title": "info",
+   "value": 57
+  },
+  {
+   "key": "V-outside",
+   "ok": true,
+   "title": "no text outside the page margins"
+  },
+  {
+   "key": "V-overlaps",
+   "ok": true,
+   "title": "no overlapping text lines"
+  },
+  {
+   "key": "V-tiny-fonts",
+   "ok": false,
+   "title": "no text smaller than 5 pt on any page (figure labels included)"
+  },
+  {
+   "key": "V-looked-at",
+   "ok": true,
+   "title": "every page that must be looked at has a reviewer note (the pages with figures and the letter)"
+  },
+  {
+   "key": "V-note-main_18",
+   "ok": false,
+   "title": "visual inspection, main_18: Figure 1 labels the verifier \"WIRE v2.1\", whose verifiers do not check the leaf position and the quorum that the transparency box of the same figure states (leaf index = e - e0, |trusted| + f < 2t); \"B_max\" is set with a literal underscore."
+  },
+  {
+   "key": "V-note-main_26",
+   "ok": false,
+   "title": "visual inspection, main_26: Figure 3(b) is titled \"exact cuts (Theorem 4)\", the numbering of the earlier theory notes; in the manuscript bag-free exactness is Theorem 2 (the caption of the same figure says Theorem 2). Figure 2 is clean."
+  },
+  {
+   "key": "V-note-main_30",
+   "ok": false,
+   "title": "visual inspection, main_30: Figure 7(b): the axis label reads \"largest page B_max (bytes)\" with a literal underscore, while the text sets B_max with a subscript."
+  },
+  {
+   "key": "V-note-esm_06",
+   "ok": false,
+   "title": "visual inspection, esm_06: Figure S1: the exponents of the log-axis tick labels (10^-3 ... 10^2) are set at 4.3 pt, too small to read in print (the measured minimum of the package)."
+  },
+  {
+   "key": "V-note-letter_01",
+   "ok": false,
+   "title": "visual inspection, letter_01: The letter repeats \"872 theorems\" and \"all 24 main results\" without the scope qualifiers of the manuscript; it says nothing of the WIRE v2.2 closure. Layout: one A4 page, black text, list indents fine."
+  },
+  {
+   "key": "P-em-dash",
+   "ok": true,
+   "title": "prose: no em dash (academic-humanizer)"
+  },
+  {
+   "key": "P-AI-vocabulary",
+   "ok": true,
+   "title": "prose: no AI vocabulary (academic-humanizer)"
+  },
+  {
+   "key": "P-boilerplate-emphasis",
+   "ok": true,
+   "title": "prose: no boilerplate emphasis (academic-humanizer)"
+  },
+  {
+   "key": "P-formulaic-opener",
+   "ok": true,
+   "title": "prose: no formulaic opener (academic-humanizer)"
+  },
+  {
+   "key": "P-vague-hedge",
+   "ok": true,
+   "title": "prose: no vague hedge (academic-humanizer)"
+  },
+  {
+   "key": "P-empty-intensifier",
+   "ok": true,
+   "title": "prose: no empty intensifier (academic-humanizer)"
+  },
+  {
+   "key": "P-novelty-padding",
+   "ok": true,
+   "title": "prose: no novelty padding (academic-humanizer)"
+  },
+  {
+   "key": "P-significance-hype",
+   "ok": true,
+   "title": "prose: no significance hype (academic-humanizer)"
+  },
+  {
+   "key": "P-verb-stronger-than-the-evidence",
+   "ok": false,
+   "title": "prose: no verb stronger than the evidence (academic-humanizer)"
+  },
+  {
+   "key": "P-colloquial-or-tautological-phrase",
+   "ok": false,
+   "title": "prose: no colloquial or tautological phrase (academic-humanizer)"
+  },
+  {
+   "key": "P-consecutive-connectives",
+   "ok": true,
+   "title": "prose: no consecutive connectives (academic-humanizer)"
+  },
+  {
+   "key": "P-long-sentences",
+   "ok": false,
+   "title": "prose: no sentence of more than 50 words outside formal statements (layer 2.11)"
+  },
+  {
+   "key": "sentences_over_45_words",
+   "ok": true,
+   "title": "info",
+   "value": 100
+  }
+ ],
+ "metrics": [
+  {
+   "doc": "main",
+   "page": 1,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 2,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 3,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 4,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 5,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 6,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 7,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 8,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 9,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 10,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 11,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 12,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 13,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 14,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 15,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 16,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 17,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 18,
+   "spans": 39,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 5.74,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 19,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 20,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 21,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 22,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 23,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 24,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 25,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 26,
+   "spans": 63,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 5.79,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 27,
+   "spans": 24,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 5.89,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 28,
+   "spans": 32,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 5.89,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 29,
+   "spans": 28,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 6.09,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 30,
+   "spans": 24,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 6.09,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 31,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 32,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 33,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 34,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 1,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 2,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 3,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 4,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 5,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 6,
+   "spans": 41,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 4.27,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 7,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 8,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 9,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 10,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 11,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 12,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 13,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 14,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 15,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 16,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 17,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 18,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 19,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 20,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 21,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 22,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "letter",
+   "page": 1,
+   "spans": 84,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": 11.0,
+   "images_or_drawings": 0
+  }
+ ],
+ "prose_hits": [
+  {
+   "rule": "verb stronger than the evidence",
+   "where": "main",
+   "match": "is the number of round trips times",
+   "context": "TLS 1.3, with zero wrong decisions and zero failed requests. Latency is the number of round trips times the round-trip time (Figure (b)), and round trips follow"
+  },
+  {
+   "rule": "colloquial or tautological phrase",
+   "where": "main",
+   "match": "not a design taste",
+   "context": "are walked as under first. definition The three semantics are not a design taste. Balana 1.2.29 computes first and AuthzForce 21.0.1 computes fc, up t"
+  },
+  {
+   "rule": "colloquial or tautological phrase",
+   "where": "main",
+   "match": "the bound is a bound",
+   "context": "fig:leak (a)). The measured information never exceeds _2 m , but the bound is a bound: it is 0.000 bits on UCI, while on iTrust-40 the four padded sizes st"
+  },
+  {
+   "rule": "colloquial or tautological phrase",
+   "where": "main",
+   "match": "nearly all of the cuts",
+   "context": "d for every combining family, and the test is exact on bag-free cuts, nearly all of the cuts we observed. Exact stopping and minimum certificates are hard, which"
+  }
+ ],
+ "long_sentences": [
+  [
+   "main",
+   60,
+   "A semantics of XACML 3.0 policy trees with six values and the ten combining families of the standard as monoid folds (Lemma ); a repaired header rule "
+  ],
+  [
+   "main",
+   52,
+   "A deployment with three trust profiles: verifiable, store-private through private information retrieval, and transparent through an RFC 9162 log whose"
+  ],
+  [
+   "main",
+   55,
+   "A mechanization of all 24 main results in Lean 4 (872 theorems, no unproved step), three independent verifiers, and an evaluation on 13 XACML policy s"
+  ],
+  [
+   "main",
+   51,
+   "With the prefix order, the IAM pattern s3:Get* matches an action exactly when the token of the prefix s3:get lies in the prefix bag of the action; wit"
+  ],
+  [
+   "main",
+   51,
+   "The syntax of an atom decides richness: an equality match, every comparison of an integer with a constant, is\\_in, a Boolean one-and-only test, member"
+  ],
+  [
+   "main",
+   57,
+   "First, the domain assumption of that version (every bag is admissible, and every finite set of constants misses some value) gives a value that fails a"
+  ],
+  [
+   "main",
+   52,
+   "On the traces of our provers this does not occur: 4,109 of 4,125 cuts are bag-free against 3,085 that have a single occurrence per unread key, and enu"
+  ],
+  [
+   "main",
+   61,
+   "A log that holds two manifests of epoch seven at leaves seven and eight under one checkpoint cosigned by three of three witnesses lets two enforcement"
+  ],
+  [
+   "main",
+   59,
+   "A Python reference implements the folds, the headers in the three modes and the checker; provers in Python and Java implement the exhaustive baseline "
+  ],
+  [
+   "main",
+   57,
+   "The three verifiers print the same verdict line, reason code included, on 28,210 honest frames and 719,609 adversarial mutants; 56,791 of the mutants "
+  ],
+  [
+   "main",
+   60,
+   "The verified functions compile to a stand-alone executable, which reproduces the Python reference with no mismatch on 42,570 checks of golden vectors "
+  ],
+  [
+   "main",
+   59,
+   "The hardness of the source problems of Theorem and the polynomial running time of the reductions, the information-theoretic step of Theorem , the re-c"
+  ],
+  [
+   "main",
+   70,
+   "Evaluation The experiments ask whether certificates carry the decisions and obligations of real engines (E1), what they cost in pages and how far the "
+  ],
+  [
+   "main",
+   57,
+   "We use 13 XACML sets, 11 public ones (K-Market, Fedora, Conference and its first-applicable variant, Pluto, HL7, iTrust and its copies five and ten ti"
+  ],
+  [
+   "main",
+   58,
+   "The other stores are the 1,729 AWS managed policies (10,145 statements) of the IAMTrail archive, as single policies, as 400 identities of 5.2 policies"
+  ],
+  [
+   "main",
+   53,
+   "On AWS IAM, where the outer vertex is DUP by Corollary , the naive rule certifies NotApplicable instead of the implicit Deny for 25.5\\% of single-poli"
+  ],
+  [
+   "main",
+   60,
+   "Pages, fan-out and the distance to the optimum Figure (b) compares fan-out 2 and 16: the wide index needs fewer pages on every store, but the padded b"
+  ],
+  [
+   "main",
+   52,
+   "On the gadgets of Theorem (ESM, Figure S1) the optimum equals the index pages plus the vertex cover number on every graph; a generic exact search exha"
+  ],
+  [
+   "esm",
+   61,
+   "An empty permit-overrides set is , the unit, and deny-overrides skips it: the unsatisfiable formula with one empty clause gets =\\ \\ , and three unsati"
+  ],
+  [
+   "esm",
+   60,
+   "Placing the two tests in the target of _j instead gives the slot of _j the own constraints (k_u,\\ c\\ ) and (k_v,\\ c\\ ) ; a read key then violates one "
+  ],
+  [
+   "esm",
+   53,
+   "For the assignment y^ that a world gives to the y -atoms, (x^*,y^ ) holds, so some term has all its literals true: its x -literals are true under x^* "
+  ],
+  [
+   "esm",
+   52,
+   "For an opened inner page the offers of its slots are combined from left to right, taking the element-wise products of the sets and adding the costs; t"
+  ],
+  [
+   "esm",
+   72,
+   "Conformance and the four-way comparison The executable compiled from the verified functions reads the golden vectors of the Python reference and repro"
+  ],
+  [
+   "esm",
+   57,
+   "The theorem now asks that every static value of an atom be attained (rich atoms), which holds for an equality match, every comparison with an integer "
+  ],
+  [
+   "esm",
+   67,
+   "Smaller precisions came the same way: the four legacy families agree with Appendix C on the reported decision, not value for value; the closure-bag le"
+  ],
+  [
+   "esm",
+   54,
+   "Under D4-O a requester who withholds an attribute tested with MustBePresent in the target of an earlier sibling turns that sibling Indeterminate, and "
+  ],
+  [
+   "esm",
+   54,
+   "On 275 hand-written probe expressions over the extension types, the leaf evaluator of our compiler differs from the engine on 34, all in leaf evaluati"
+  ],
+  [
+   "esm",
+   57,
+   "Every hash input starts with a domain byte: 0x00 for a log leaf (a manifest), 0x01 for an interior node of an RFC 9162 tree (the log and the key table"
+  ],
+  [
+   "esm",
+   59,
+   "A slot carries the hash of the child page, its kind, its static mask as a 16-bit set of the fourteen states (the six values, the states N and E of onl"
+  ],
+  [
+   "esm",
+   60,
+   "The verifier receives the raw request (attribute names with their values, and the slice of the Cedar entity hierarchy above the entities of the reques"
+  ],
+  [
+   "esm",
+   57,
+   "The manifest names the store, the epoch, the recorded-time watermark, the fan-out, the header mode (repair .  or . ; the naive rule is refused), the p"
+  ],
+  [
+   "esm",
+   54,
+   "The verifier checks the signature under one rule (canonical point encodings, S below the group order, and the equation [S]B=R+[k]A without cofactor), "
+  ],
+  [
+   "esm",
+   54,
+   "The verifier refuses a semantics other than the pinned one, checks that every page decodes, links to the signed root through disclosed pages and has t"
+  ]
+ ]
+}

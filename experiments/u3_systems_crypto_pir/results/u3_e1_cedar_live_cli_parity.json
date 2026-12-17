@@ -1,0 +1,5036 @@
+{
+ "meta": {
+  "cedar": {
+   "cli": "cedar-policy-cli 4.15.0",
+   "language": "Cedar language version: 4.7"
+  },
+  "binary": "C:\\Users\\BA SANG\\.cargo\\bin\\cedar.exe",
+  "quick": false,
+  "grid_per_set": 1500,
+  "threads": 12,
+  "modes": {
+   "schema": "authorize -v --schema S (request validation on by default; the upstream test_utils.sh invocation)",
+   "schema_noval": "authorize -v --schema S --request-validation false",
+   "noschema_asis": "authorize -v, no schema, entities and requests as shipped",
+   "plain": "authorize -v, no schema, explicit __entity/__extn JSON, schema action hierarchy added as entities"
+  },
+  "exit_codes": {
+   "0": "ALLOW",
+   "2": "DENY",
+   "1": "failure: nothing was decided"
+  },
+  "inputs": "copies under work/cedar/<set>/ with LF line endings (the bytes of the git blobs); the request list is that of 02_u2_data/run_c2_iam_cedar.py part_cedar",
+  "u2_reference": "u2_cedar_oracle.authorize; Cert-Hier S1 with u2_cedar.engine, checked by u1_algebra.verify",
+  "checkout_line_endings": {
+   "files": 109,
+   "with_crlf": 109
+  },
+  "cli_observations": {
+   "request": {
+    "principal": "Taxpreparer::Professional::\"Alice\"",
+    "action": "Taxpreparer::Action::\"viewDocument\"",
+    "resource": "Taxpreparer::Document::\"ABC\"",
+    "context": {}
+   },
+   "plain_verbose": {
+    "exit": 0,
+    "stdout": [
+     "ALLOW",
+     "",
+     "error while evaluating policy `policy2`: record does not have the attribute `consent`",
+     "",
+     "note: this decision was due to the following policies:",
+     "  policy0"
+    ],
+    "stderr": []
+   },
+   "plain_quiet": {
+    "exit": 0,
+    "stdout": [
+     "ALLOW",
+     "",
+     "error while evaluating policy `policy2`: record does not have the attribute `consent`"
+    ],
+    "stderr": []
+   },
+   "schema_verbose": {
+    "exit": 1,
+    "stdout": [
+     "failed to parse request",
+     "    Diagnostic severity: error",
+     "    Caused by: failed to create a context from req/5.json",
+     "    Caused by: while parsing context, expected the record to have an attribute `consent`, but it does not"
+    ],
+    "stderr": []
+   },
+   "evaluation_errors_change_the_exit_code": false,
+   "evaluation_errors_shown_without_verbose": true,
+   "decision_stream": "stdout",
+   "failure_stream": "stdout"
+  },
+  "seconds": 79.9
+ },
+ "sets": {
+  "document_cloud": {
+   "policies": 15,
+   "permit": 12,
+   "forbid": 3,
+   "template_links": 0,
+   "entities": 22,
+   "requests": 203,
+   "shipped_requests": 5,
+   "grid_requests": 198,
+   "upstream_run_sh_passes_schema": false,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 31,
+    "Deny": 172,
+    "decided": 203,
+    "requests_with_a_policy_error": 114,
+    "requests_with_a_forbid_skipped_by_error": 102,
+    "allow_while_a_forbid_was_skipped": 14
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "1": 203
+     },
+     "decided": 0,
+     "Allow": 0,
+     "Deny": 0,
+     "refused": 203,
+     "refusals": {
+      "entities_do_not_conform_to_schema": 203
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 0,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 0
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "1": 203
+     },
+     "decided": 0,
+     "Allow": 0,
+     "Deny": 0,
+     "refused": 203,
+     "refusals": {
+      "entities_do_not_conform_to_schema": 203
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 0,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 0
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 31,
+      "2": 172
+     },
+     "decided": 203,
+     "Allow": 31,
+     "Deny": 172,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 203,
+      "requests_with_a_policy_error": 114,
+      "requests_with_a_forbid_skipped_by_error": 102,
+      "allow_while_a_forbid_was_skipped": 14
+     },
+     "shipped_matching_expected": 5
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 31,
+      "2": 172
+     },
+     "decided": 203,
+     "Allow": 31,
+     "Deny": 172,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 203,
+      "requests_with_a_policy_error": 114,
+      "requests_with_a_forbid_skipped_by_error": 102,
+      "allow_while_a_forbid_was_skipped": 14
+     },
+     "shipped_matching_expected": 5
+    }
+   },
+   "schema_request_check": {
+    "accepted": 53,
+    "refused": 150,
+    "refusals": {
+     "context_lacks_required_attribute": 60,
+     "resource_type_not_valid_for_action": 72,
+     "action_not_in_schema": 18
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 5,
+   "refused_only_by_request_validation": 0,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 114,
+     "schema": {
+      "refused:entities_do_not_conform_to_schema": 114
+     },
+     "schema_noval": {
+      "refused:entities_do_not_conform_to_schema": 114
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 60,
+      "refused:resource_type_not_valid_for_action": 48,
+      "refused:action_not_in_schema": 6
+     }
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 102,
+     "schema": {
+      "refused:entities_do_not_conform_to_schema": 102
+     },
+     "schema_noval": {
+      "refused:entities_do_not_conform_to_schema": 102
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 60,
+      "refused:resource_type_not_valid_for_action": 36,
+      "refused:action_not_in_schema": 6
+     }
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 14,
+     "schema": {
+      "refused:entities_do_not_conform_to_schema": 14
+     },
+     "schema_noval": {
+      "refused:entities_do_not_conform_to_schema": 14
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 14
+     }
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [
+    {
+     "request": {
+      "principal": "User::\"alice\"",
+      "action": "Action::\"AddToShareACL\"",
+      "resource": "Document::\"alice_public\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "policy13"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "policy8"
+      ],
+      "errors": {
+       "policy13": "record does not have the attribute `is_authenticated`"
+      }
+     },
+     "engine_schema": "refused: failed to parse entities from file entities.json / in attribute `_` on `_`, type mismatch: value was expected to have type `_`, but it actually has type (entity of type `_`): `_`",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    },
+    {
+     "request": {
+      "principal": "User::\"alice\"",
+      "action": "Action::\"CreateDocument\"",
+      "resource": "Drive::\"drive\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "policy13"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "policy0"
+      ],
+      "errors": {
+       "policy13": "record does not have the attribute `is_authenticated`"
+      }
+     },
+     "engine_schema": "refused: failed to parse entities from file entities.json / in attribute `_` on `_`, type mismatch: value was expected to have type `_`, but it actually has type (entity of type `_`): `_`",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    },
+    {
+     "request": {
+      "principal": "User::\"alice\"",
+      "action": "Action::\"CreateGroup\"",
+      "resource": "Drive::\"drive\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "policy13"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "policy10"
+      ],
+      "errors": {
+       "policy13": "record does not have the attribute `is_authenticated`"
+      }
+     },
+     "engine_schema": "refused: failed to parse entities from file entities.json / in attribute `_` on `_`, type mismatch: value was expected to have type `_`, but it actually has type (entity of type `_`): `_`",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    }
+   ],
+   "cert_k2": {
+    "index_pages": 30,
+    "mean_pages_S1": 11.502,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 203,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 0
+   },
+   "cert_k16": {
+    "index_pages": 17,
+    "mean_pages_S1": 5.739,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 203,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 0
+   },
+   "leaf": {
+    "leaf_keys": 14,
+    "pairs": 2842,
+    "mismatches": 0,
+    "u2_bags": {
+     "E": 1076,
+     "T": 783,
+     "F": 983
+    },
+    "engine": {
+     "error": 1076,
+     "true": 783,
+     "false": 983
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AAADDAADDDDDDDAADDDDAADDDDDDDAADDDDAADDDDAADDDDAADDDDAADDDDAADDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDDDDDDD",
+    "cert_k2": "AAADDAADDDDDDDAADDDDAADDDDDDDAADDDDAADDDDAADDDDAADDDDAADDDDAADDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDDDDDDD",
+    "cert_k16": "AAADDAADDDDDDDAADDDDAADDDDDDDAADDDDAADDDDAADDDDAADDDDAADDDDAADDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDDDDDDD",
+    "cli_schema": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "cli_schema_noval": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "cli_noschema_asis": "AAADDAADDDDDDDAADDDDAADDDDDDDAADDDDAADDDDAADDDDAADDDDAADDDDAADDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDDDDDDD",
+    "cli_plain": "AAADDAADDDDDDDAADDDDAADDDDDDDAADDDDAADDDDAADDDDAADDDDAADDDDAADDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAADDDDDDDDDD"
+   },
+   "seconds": 10.1
+  },
+  "github_example": {
+   "policies": 9,
+   "permit": 9,
+   "forbid": 0,
+   "template_links": 0,
+   "entities": 34,
+   "requests": 115,
+   "shipped_requests": 7,
+   "grid_requests": 108,
+   "upstream_run_sh_passes_schema": false,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 42,
+    "Deny": 73,
+    "decided": 115,
+    "requests_with_a_policy_error": 27,
+    "requests_with_a_forbid_skipped_by_error": 0,
+    "allow_while_a_forbid_was_skipped": 0
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "1": 115
+     },
+     "decided": 0,
+     "Allow": 0,
+     "Deny": 0,
+     "refused": 115,
+     "refusals": {
+      "entities_do_not_conform_to_schema": 115
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 0,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 0
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "1": 115
+     },
+     "decided": 0,
+     "Allow": 0,
+     "Deny": 0,
+     "refused": 115,
+     "refusals": {
+      "entities_do_not_conform_to_schema": 115
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 0,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 0
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 42,
+      "2": 73
+     },
+     "decided": 115,
+     "Allow": 42,
+     "Deny": 73,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 115,
+      "requests_with_a_policy_error": 27,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 7
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 42,
+      "2": 73
+     },
+     "decided": 115,
+     "Allow": 42,
+     "Deny": 73,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 115,
+      "requests_with_a_policy_error": 27,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 7
+    }
+   },
+   "schema_request_check": {
+    "accepted": 79,
+    "refused": 36,
+    "refusals": {
+     "resource_type_not_valid_for_action": 27,
+     "action_not_in_schema": 9
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 7,
+   "refused_only_by_request_validation": 0,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 27,
+     "schema": {
+      "refused:entities_do_not_conform_to_schema": 27
+     },
+     "schema_noval": {
+      "refused:entities_do_not_conform_to_schema": 27
+     },
+     "schema_request_check": {
+      "refused:resource_type_not_valid_for_action": 27
+     }
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [],
+   "cert_k2": {
+    "index_pages": 18,
+    "mean_pages_S1": 7.983,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 115,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 0
+   },
+   "cert_k16": {
+    "index_pages": 11,
+    "mean_pages_S1": 5.157,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 115,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 0
+   },
+   "leaf": {
+    "leaf_keys": 8,
+    "pairs": 920,
+    "mismatches": 0,
+    "u2_bags": {
+     "E": 575,
+     "F": 131,
+     "T": 214
+    },
+    "engine": {
+     "error": 575,
+     "false": 131,
+     "true": 214
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDADAADAADADDDAAAAAAAAAAAAAAADDDDDDDDDAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAADDDDD",
+    "cert_k2": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDADAADAADADDDAAAAAAAAAAAAAAADDDDDDDDDAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAADDDDD",
+    "cert_k16": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDADAADAADADDDAAAAAAAAAAAAAAADDDDDDDDDAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAADDDDD",
+    "cli_schema": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "cli_schema_noval": "RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "cli_noschema_asis": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDADAADAADADDDAAAAAAAAAAAAAAADDDDDDDDDAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAADDDDD",
+    "cli_plain": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDADAADAADADDDAAAAAAAAAAAAAAADDDDDDDDDAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAADDDDD"
+   },
+   "seconds": 5.2
+  },
+  "hotel_chains_static": {
+   "policies": 6,
+   "permit": 6,
+   "forbid": 0,
+   "template_links": 0,
+   "entities": 22,
+   "requests": 162,
+   "shipped_requests": 6,
+   "grid_requests": 156,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 64,
+    "Deny": 98,
+    "decided": 162,
+    "requests_with_a_policy_error": 0,
+    "requests_with_a_forbid_skipped_by_error": 0,
+    "allow_while_a_forbid_was_skipped": 0
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 25,
+      "1": 114,
+      "2": 23
+     },
+     "decided": 48,
+     "Allow": 25,
+     "Deny": 23,
+     "refused": 114,
+     "refusals": {
+      "resource_type_not_valid_for_action": 102,
+      "action_not_in_schema": 12
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 48,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 6
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 64,
+      "1": 12,
+      "2": 86
+     },
+     "decided": 150,
+     "Allow": 64,
+     "Deny": 86,
+     "refused": 12,
+     "refusals": {
+      "action_not_in_schema": 12
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 150,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 6
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "2": 162
+     },
+     "decided": 162,
+     "Allow": 0,
+     "Deny": 162,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 64,
+     "error_set_mismatch_vs_oracle": 120,
+     "determining_policies_mismatch_vs_oracle": 64,
+     "first_mismatches": [
+      0,
+      1,
+      2,
+      3,
+      7
+     ],
+     "errors": {
+      "decided": 162,
+      "requests_with_a_policy_error": 120,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 2
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 64,
+      "2": 98
+     },
+     "decided": 162,
+     "Allow": 64,
+     "Deny": 98,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 162,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 6
+    }
+   },
+   "schema_request_check": {
+    "accepted": 48,
+    "refused": 114,
+    "refusals": {
+     "resource_type_not_valid_for_action": 102,
+     "action_not_in_schema": 12
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 6,
+   "refused_only_by_request_validation": 102,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [],
+   "cert_k2": {
+    "index_pages": 12,
+    "mean_pages_S1": 7.84,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 162,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 48
+   },
+   "cert_k16": {
+    "index_pages": 8,
+    "mean_pages_S1": 6.21,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 162,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 48
+   },
+   "leaf": {
+    "leaf_keys": 7,
+    "pairs": 1134,
+    "mismatches": 0,
+    "u2_bags": {
+     "F": 918,
+     "T": 216
+    },
+    "engine": {
+     "false": 918,
+     "true": 216
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AAAADDDADDDDDADDDDDADDADDDDDDDDDDDDDDDDDDDDADDDDDADDDDDADDADAADAADAADAADAADAADDDDDDDDAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADDDDDD",
+    "cert_k2": "AAAADDDADDDDDADDDDDADDADDDDDDDDDDDDDDDDDDDDADDDDDADDDDDADDADAADAADAADAADAADAADDDDDDDDAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADDDDDD",
+    "cert_k16": "AAAADDDADDDDDADDDDDADDADDDDDDDDDDDDDDDDDDDDADDDDDADDDDDADDADAADAADAADAADAADAADDDDDDDDAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADDDDDD",
+    "cli_schema": "AAAADDRRRRRRRRRRRRDADRRRRRRRRRDDDRRRRRRDDDRRRRRRDADRRRRRRDADRRRRRRAADRRRRRRAADRRRRRRRRRRRRRRRRRRDAARRRRRRRRRDAARRRRRRDAARRRRRRDAARRRRRRDAARRRRRRDAARRRRRRDAARRRRRR",
+    "cli_schema_noval": "AAAADDDADDDDDADDDDDADDADDDDDDDDDDDDDDDDDDDDADDDDDADDDDDADDADAADAADAADAADAADAADRRRRRRDAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAARRRRRR",
+    "cli_noschema_asis": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "cli_plain": "AAAADDDADDDDDADDDDDADDADDDDDDDDDDDDDDDDDDDDADDDDDADDDDDADDADAADAADAADAADAADAADDDDDDDDAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADAADDADAADDADAADAADDDDDD"
+   },
+   "seconds": 4.6
+  },
+  "hotel_chains_templated": {
+   "policies": 6,
+   "permit": 6,
+   "forbid": 0,
+   "template_links": 6,
+   "entities": 22,
+   "requests": 162,
+   "shipped_requests": 6,
+   "grid_requests": 156,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 60,
+    "Deny": 102,
+    "decided": 162,
+    "requests_with_a_policy_error": 0,
+    "requests_with_a_forbid_skipped_by_error": 0,
+    "allow_while_a_forbid_was_skipped": 0
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 22,
+      "1": 114,
+      "2": 26
+     },
+     "decided": 48,
+     "Allow": 22,
+     "Deny": 26,
+     "refused": 114,
+     "refusals": {
+      "resource_type_not_valid_for_action": 102,
+      "action_not_in_schema": 12
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 48,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 6
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 60,
+      "1": 12,
+      "2": 90
+     },
+     "decided": 150,
+     "Allow": 60,
+     "Deny": 90,
+     "refused": 12,
+     "refusals": {
+      "action_not_in_schema": 12
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 150,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 6
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 60,
+      "2": 102
+     },
+     "decided": 162,
+     "Allow": 60,
+     "Deny": 102,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 162,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 6
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 60,
+      "2": 102
+     },
+     "decided": 162,
+     "Allow": 60,
+     "Deny": 102,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 162,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 6
+    }
+   },
+   "schema_request_check": {
+    "accepted": 48,
+    "refused": 114,
+    "refusals": {
+     "resource_type_not_valid_for_action": 102,
+     "action_not_in_schema": 12
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 6,
+   "refused_only_by_request_validation": 102,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [],
+   "cert_k2": {
+    "index_pages": 12,
+    "mean_pages_S1": 4.08,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 162,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 48
+   },
+   "cert_k16": {
+    "index_pages": 8,
+    "mean_pages_S1": 3.148,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 162,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 48
+   },
+   "leaf": {
+    "leaf_keys": 0,
+    "pairs": 0,
+    "mismatches": 0,
+    "u2_bags": {},
+    "engine": {},
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AAAADDDDDDDDDDDDDDDADDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADDADDDDDDDDDDDDDAADAADDDDDDDDAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADDDDDD",
+    "cert_k2": "AAAADDDDDDDDDDDDDDDADDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADDADDDDDDDDDDDDDAADAADDDDDDDDAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADDDDDD",
+    "cert_k16": "AAAADDDDDDDDDDDDDDDADDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADDADDDDDDDDDDDDDAADAADDDDDDDDAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADDDDDD",
+    "cli_schema": "AAAADDRRRRRRRRRRRRDADRRRRRRRRRDDDRRRRRRDDDRRRRRRDDDRRRRRRDADRRRRRRDDDRRRRRRAADRRRRRRRRRRRRRRRRRRDAARRRRRRRRRDAARRRRRRDAARRRRRRDAARRRRRRDAARRRRRRDAARRRRRRDAARRRRRR",
+    "cli_schema_noval": "AAAADDDDDDDDDDDDDDDADDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADDADDDDDDDDDDDDDAADAADRRRRRRDAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAARRRRRR",
+    "cli_noschema_asis": "AAAADDDDDDDDDDDDDDDADDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADDADDDDDDDDDDDDDAADAADDDDDDDDAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADDDDDD",
+    "cli_plain": "AAAADDDDDDDDDDDDDDDADDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADDADDDDDDDDDDDDDAADAADDDDDDDDAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADAADDDDDD"
+   },
+   "seconds": 2.3
+  },
+  "sales_orgs_static": {
+   "policies": 10,
+   "permit": 6,
+   "forbid": 4,
+   "template_links": 0,
+   "entities": 24,
+   "requests": 63,
+   "shipped_requests": 3,
+   "grid_requests": 60,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 20,
+    "Deny": 43,
+    "decided": 63,
+    "requests_with_a_policy_error": 27,
+    "requests_with_a_forbid_skipped_by_error": 6,
+    "allow_while_a_forbid_was_skipped": 2
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 8,
+      "1": 48,
+      "2": 7
+     },
+     "decided": 15,
+     "Allow": 8,
+     "Deny": 7,
+     "refused": 48,
+     "refusals": {
+      "principal_type_not_valid_for_action": 18,
+      "resource_type_not_valid_for_action": 21,
+      "context_lacks_required_attribute": 6,
+      "action_not_in_schema": 3
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 15,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 3
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 18,
+      "1": 9,
+      "2": 36
+     },
+     "decided": 54,
+     "Allow": 18,
+     "Deny": 36,
+     "refused": 9,
+     "refusals": {
+      "context_lacks_required_attribute": 6,
+      "action_not_in_schema": 3
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 54,
+      "requests_with_a_policy_error": 21,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 3
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "2": 63
+     },
+     "decided": 63,
+     "Allow": 0,
+     "Deny": 63,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 20,
+     "error_set_mismatch_vs_oracle": 20,
+     "determining_policies_mismatch_vs_oracle": 20,
+     "first_mismatches": [
+      0,
+      1,
+      7,
+      8,
+      9
+     ],
+     "errors": {
+      "decided": 63,
+      "requests_with_a_policy_error": 15,
+      "requests_with_a_forbid_skipped_by_error": 6,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 1
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 20,
+      "2": 43
+     },
+     "decided": 63,
+     "Allow": 20,
+     "Deny": 43,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 63,
+      "requests_with_a_policy_error": 27,
+      "requests_with_a_forbid_skipped_by_error": 6,
+      "allow_while_a_forbid_was_skipped": 2
+     },
+     "shipped_matching_expected": 3
+    }
+   },
+   "schema_request_check": {
+    "accepted": 15,
+    "refused": 48,
+    "refusals": {
+     "principal_type_not_valid_for_action": 18,
+     "resource_type_not_valid_for_action": 21,
+     "context_lacks_required_attribute": 6,
+     "action_not_in_schema": 3
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 3,
+   "refused_only_by_request_validation": 39,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 27,
+     "schema": {
+      "refused:principal_type_not_valid_for_action": 5,
+      "refused:resource_type_not_valid_for_action": 16,
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_noval": {
+      "Deny": 19,
+      "Allow": 2,
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_request_check": {
+      "refused:principal_type_not_valid_for_action": 5,
+      "refused:resource_type_not_valid_for_action": 16,
+      "refused:context_lacks_required_attribute": 6
+     }
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 6,
+     "schema": {
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 6
+     }
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 2,
+     "schema": {
+      "refused:context_lacks_required_attribute": 2
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 2
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 2
+     }
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [
+    {
+     "request": {
+      "principal": "User::\"Alice\"",
+      "action": "Action::\"grantEditAccessToPresentation\"",
+      "resource": "Presentation::\"proposal\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "limit-prez-edit-to-internal"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "prez-edit"
+      ],
+      "errors": {
+       "limit-prez-edit-to-internal": "record does not have the attribute `target`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    },
+    {
+     "request": {
+      "principal": "User::\"Alice\"",
+      "action": "Action::\"grantViewAccessToPresentation\"",
+      "resource": "Presentation::\"proposal\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "limit-prez-view-customer"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "prez-edit"
+      ],
+      "errors": {
+       "limit-prez-view-customer": "record does not have the attribute `target`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    }
+   ],
+   "cert_k2": {
+    "index_pages": 20,
+    "mean_pages_S1": 8.984,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 63,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 15
+   },
+   "cert_k16": {
+    "index_pages": 12,
+    "mean_pages_S1": 5.317,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 63,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 15
+   },
+   "leaf": {
+    "leaf_keys": 15,
+    "pairs": 945,
+    "mismatches": 0,
+    "u2_bags": {
+     "F": 315,
+     "E": 504,
+     "T": 126
+    },
+    "engine": {
+     "false": 315,
+     "error": 504,
+     "true": 126
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AADDDDDAAAAAAAAAAAAAAADADDDDDDDDDDDDDDADADDDDDDDDDDDDDDDDDDDDDD",
+    "cert_k2": "AADDDDDAAAAAAAAAAAAAAADADDDDDDDDDDDDDDADADDDDDDDDDDDDDDDDDDDDDD",
+    "cert_k16": "AADDDDDAAAAAAAAAAAAAAADADDDDDDDDDDDDDDADADDDDDDDDDDDDDDDDDDDDDD",
+    "cli_schema": "AADRRRRRRARARRRRRRARARRRRRRRRDRDRRRRRRARARRRRRRRRDRDRRRRRRDRDRR",
+    "cli_schema_noval": "AADDDDDAAAAAARARAAAAAARADDDDDDDDDRDRDDADADRDDDDDDDDDDRDRDDDDDDR",
+    "cli_noschema_asis": "DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "cli_plain": "AADDDDDAAAAAAAAAAAAAAADADDDDDDDDDDDDDDADADDDDDDDDDDDDDDDDDDDDDD"
+   },
+   "seconds": 3.4
+  },
+  "sales_orgs_templated": {
+   "policies": 8,
+   "permit": 4,
+   "forbid": 4,
+   "template_links": 2,
+   "entities": 24,
+   "requests": 63,
+   "shipped_requests": 3,
+   "grid_requests": 60,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": false,
+    "engine_parses_lf_bytes": true,
+    "refusal": "failed to parse policy set / the input `"
+   },
+   "oracle": {
+    "Allow": 20,
+    "Deny": 43,
+    "decided": 63,
+    "requests_with_a_policy_error": 6,
+    "requests_with_a_forbid_skipped_by_error": 6,
+    "allow_while_a_forbid_was_skipped": 2
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 8,
+      "1": 48,
+      "2": 7
+     },
+     "decided": 15,
+     "Allow": 8,
+     "Deny": 7,
+     "refused": 48,
+     "refusals": {
+      "principal_type_not_valid_for_action": 18,
+      "resource_type_not_valid_for_action": 21,
+      "context_lacks_required_attribute": 6,
+      "action_not_in_schema": 3
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 15,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 3
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 18,
+      "1": 9,
+      "2": 36
+     },
+     "decided": 54,
+     "Allow": 18,
+     "Deny": 36,
+     "refused": 9,
+     "refusals": {
+      "context_lacks_required_attribute": 6,
+      "action_not_in_schema": 3
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 54,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 3
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 1,
+      "2": 62
+     },
+     "decided": 63,
+     "Allow": 1,
+     "Deny": 62,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 19,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 19,
+     "first_mismatches": [
+      0,
+      1,
+      7,
+      8,
+      9
+     ],
+     "errors": {
+      "decided": 63,
+      "requests_with_a_policy_error": 6,
+      "requests_with_a_forbid_skipped_by_error": 6,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 1
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 20,
+      "2": 43
+     },
+     "decided": 63,
+     "Allow": 20,
+     "Deny": 43,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 63,
+      "requests_with_a_policy_error": 6,
+      "requests_with_a_forbid_skipped_by_error": 6,
+      "allow_while_a_forbid_was_skipped": 2
+     },
+     "shipped_matching_expected": 3
+    }
+   },
+   "schema_request_check": {
+    "accepted": 15,
+    "refused": 48,
+    "refusals": {
+     "principal_type_not_valid_for_action": 18,
+     "resource_type_not_valid_for_action": 21,
+     "context_lacks_required_attribute": 6,
+     "action_not_in_schema": 3
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 3,
+   "refused_only_by_request_validation": 39,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 6,
+     "schema": {
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 6
+     }
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 6,
+     "schema": {
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 6
+     }
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 2,
+     "schema": {
+      "refused:context_lacks_required_attribute": 2
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 2
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 2
+     }
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [
+    {
+     "request": {
+      "principal": "User::\"Alice\"",
+      "action": "Action::\"grantEditAccessToPresentation\"",
+      "resource": "Presentation::\"proposal\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "limit-prez-edit-to-internal"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "template-edit for owner"
+      ],
+      "errors": {
+       "limit-prez-edit-to-internal": "record does not have the attribute `target`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    },
+    {
+     "request": {
+      "principal": "User::\"Alice\"",
+      "action": "Action::\"grantViewAccessToPresentation\"",
+      "resource": "Presentation::\"proposal\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "limit-prez-view-customer"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "template-edit for owner"
+      ],
+      "errors": {
+       "limit-prez-view-customer": "record does not have the attribute `target`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    }
+   ],
+   "cert_k2": {
+    "index_pages": 16,
+    "mean_pages_S1": 8.0,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 63,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 15
+   },
+   "cert_k16": {
+    "index_pages": 10,
+    "mean_pages_S1": 3.81,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 63,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 15
+   },
+   "leaf": {
+    "leaf_keys": 13,
+    "pairs": 819,
+    "mismatches": 0,
+    "u2_bags": {
+     "F": 273,
+     "E": 378,
+     "T": 168
+    },
+    "engine": {
+     "false": 273,
+     "error": 378,
+     "true": 168
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AADDDDDAAAAAAAAAAAAAAADADDDDDDDDDDDDDDADADDDDDDDDDDDDDDDDDDDDDD",
+    "cert_k2": "AADDDDDAAAAAAAAAAAAAAADADDDDDDDDDDDDDDADADDDDDDDDDDDDDDDDDDDDDD",
+    "cert_k16": "AADDDDDAAAAAAAAAAAAAAADADDDDDDDDDDDDDDADADDDDDDDDDDDDDDDDDDDDDD",
+    "cli_schema": "AADRRRRRRARARRRRRRARARRRRRRRRDRDRRRRRRARARRRRRRRRDRDRRRRRRDRDRR",
+    "cli_schema_noval": "AADDDDDAAAAAARARAAAAAARADDDDDDDDDRDRDDADADRDDDDDDDDDDRDRDDDDDDR",
+    "cli_noschema_asis": "DDDDDDDDDDDDDDDDDDDDDDDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "cli_plain": "AADDDDDAAAAAAAAAAAAAAADADDDDDDDDDDDDDDADADDDDDDDDDDDDDDDDDDDDDD"
+   },
+   "seconds": 3.1
+  },
+  "streaming_service": {
+   "policies": 6,
+   "permit": 5,
+   "forbid": 1,
+   "template_links": 0,
+   "entities": 12,
+   "requests": 408,
+   "shipped_requests": 8,
+   "grid_requests": 400,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 107,
+    "Deny": 301,
+    "decided": 408,
+    "requests_with_a_policy_error": 24,
+    "requests_with_a_forbid_skipped_by_error": 10,
+    "allow_while_a_forbid_was_skipped": 6
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 50,
+      "1": 316,
+      "2": 42
+     },
+     "decided": 92,
+     "Allow": 50,
+     "Deny": 42,
+     "refused": 316,
+     "refusals": {
+      "context_lacks_required_attribute": 80,
+      "context_has_undeclared_attribute": 120,
+      "resource_type_not_valid_for_action": 16,
+      "action_not_in_schema": 100
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 92,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 8
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 50,
+      "1": 300,
+      "2": 58
+     },
+     "decided": 108,
+     "Allow": 50,
+     "Deny": 58,
+     "refused": 300,
+     "refusals": {
+      "context_lacks_required_attribute": 80,
+      "context_has_undeclared_attribute": 120,
+      "action_not_in_schema": 100
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 108,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 8
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 53,
+      "2": 355
+     },
+     "decided": 408,
+     "Allow": 53,
+     "Deny": 355,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 62,
+     "error_set_mismatch_vs_oracle": 77,
+     "determining_policies_mismatch_vs_oracle": 64,
+     "first_mismatches": [
+      0,
+      3,
+      4,
+      7,
+      109
+     ],
+     "errors": {
+      "decided": 408,
+      "requests_with_a_policy_error": 100,
+      "requests_with_a_forbid_skipped_by_error": 27,
+      "allow_while_a_forbid_was_skipped": 16
+     },
+     "shipped_matching_expected": 4
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 107,
+      "2": 301
+     },
+     "decided": 408,
+     "Allow": 107,
+     "Deny": 301,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 408,
+      "requests_with_a_policy_error": 24,
+      "requests_with_a_forbid_skipped_by_error": 10,
+      "allow_while_a_forbid_was_skipped": 6
+     },
+     "shipped_matching_expected": 8
+    }
+   },
+   "schema_request_check": {
+    "accepted": 92,
+    "refused": 316,
+    "refusals": {
+     "context_lacks_required_attribute": 80,
+     "context_has_undeclared_attribute": 120,
+     "resource_type_not_valid_for_action": 16,
+     "action_not_in_schema": 100
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 8,
+   "refused_only_by_request_validation": 16,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 24,
+     "schema": {
+      "refused:context_lacks_required_attribute": 24
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 24
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 24
+     }
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 10,
+     "schema": {
+      "refused:context_lacks_required_attribute": 10
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 10
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 10
+     }
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 6,
+     "schema": {
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 6
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 6
+     }
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [
+    {
+     "request": {
+      "principal": "Subscriber::\"Dave\"",
+      "action": "Action::\"watch\"",
+      "resource": "Movie::\"The Gleaming\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "forbid-bedtime-watch-kid-profile"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "subscriber-content-access/movie"
+      ],
+      "errors": {
+       "forbid-bedtime-watch-kid-profile": "record does not have the attribute `now`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    },
+    {
+     "request": {
+      "principal": "Subscriber::\"Dave\"",
+      "action": "Action::\"watch\"",
+      "resource": "Movie::\"The Gleaming\"",
+      "context": {
+       "now": {
+        "datetime": {
+         "fn": "datetime",
+         "arg": "2025-02-20T13:00:00-0500"
+        }
+       }
+      }
+     },
+     "skipped_forbid": [
+      "forbid-bedtime-watch-kid-profile"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "subscriber-content-access/movie"
+      ],
+      "errors": {
+       "forbid-bedtime-watch-kid-profile": "record does not have the attribute `localTimeOffset`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    },
+    {
+     "request": {
+      "principal": "Subscriber::\"Dave\"",
+      "action": "Action::\"watch\"",
+      "resource": "Movie::\"The Godparent\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "forbid-bedtime-watch-kid-profile"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "subscriber-content-access/movie"
+      ],
+      "errors": {
+       "forbid-bedtime-watch-kid-profile": "record does not have the attribute `now`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    }
+   ],
+   "cert_k2": {
+    "index_pages": 12,
+    "mean_pages_S1": 5.377,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 408,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 92
+   },
+   "cert_k16": {
+    "index_pages": 8,
+    "mean_pages_S1": 3.583,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 408,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 92
+   },
+   "leaf": {
+    "leaf_keys": 12,
+    "pairs": 4896,
+    "mismatches": 0,
+    "u2_bags": {
+     "T": 1846,
+     "E": 1809,
+     "F": 1241
+    },
+    "engine": {
+     "true": 1846,
+     "error": 1809,
+     "false": 1241
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAAAAAAAADDDAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAAAAAAAADAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAADAAAADDDDADAAAADDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "cert_k2": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAAAAAAAADDDAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAAAAAAAADAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAADAAAADDDDADAAAADDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "cert_k16": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAAAAAAAADDDAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAAAAAAAADAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAADAAAADDDDADAAAADDDDDDDDDDDDDDDDDDDDDDDDDD",
+    "cli_schema": "AAAAADDDRDRRRRDRRRRDRRRRRRRRRRRRRRDRRRRDRRRRDRRRRRRRRRRRRRRRDDDRRDDDRRAAARRDDDRRDDDRRRRRRRRRRRRRRRRRRRRRRRRRRARRRRDRRRRARRRRRRRRRRRRRRARRRRDRRRRARRRRRRRRRRRRRRRDDDRRAAARRAAARRDAARRAAARRRRRRRRRRRRRRRRRRRRRRRRRRARRRRDRRRRARRRRRRRRRRRRRRARRRRDRRRRARRRRRRRRRRRRRRRDDDRRAAARRAAARRAAARRAAARRRRRRRRRRRRRRRRRRRRRRRRRRARRRRDRRRRARRRRRRRRRRRRRRARRRRDRRRRARRRRRRRRRRRRRRRDDDRRAADRRAADRRDADRRAADRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "cli_schema_noval": "AAAAADDDRDRRRRDRRRRDRRRRDRRRRDRRRRDRRRRDRRRRDRRRRDRRRRDRRRRRDDDRRDDDRRAAARRDDDRRDDDRRRRRRRRRRRRRRRRRRRRRRRRRRARRRRDRRRRARRRRDRRRRDRRRRARRRRDRRRRARRRRDRRRRDRRRRRDDDRRAAARRAAARRDAARRAAARRRRRRRRRRRRRRRRRRRRRRRRRRARRRRDRRRRARRRRDRRRRDRRRRARRRRDRRRRARRRRDRRRRDRRRRRDDDRRAAARRAAARRAAARRAAARRRRRRRRRRRRRRRRRRRRRRRRRRARRRRDRRRRARRRRDRRRRDRRRRARRRRDRRRRARRRRDRRRRDRRRRRDDDRRAADRRAADRRDADRRAADRRRRRRRRRRRRRRRRRRRRRRRRR",
+    "cli_noschema_asis": "DAADDDDADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAADDDDDAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAADDDDDAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAADDDDDAAAAADDDDDDDDDDDDDDDDDDDDDDDDD",
+    "cli_plain": "AAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAAAAAAAADDDAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAAAAAAAADAAAAAAAAADDDDDDDDDDDDDDDDDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDAAAADDDDDDAAAADDDDDDDDDDDDDDDAAAADAAAADDDDADAAAADDDDDDDDDDDDDDDDDDDDDDDDDD"
+   },
+   "seconds": 14.8
+  },
+  "tags_n_roles": {
+   "policies": 2,
+   "permit": 2,
+   "forbid": 0,
+   "template_links": 0,
+   "entities": 10,
+   "requests": 15,
+   "shipped_requests": 3,
+   "grid_requests": 12,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 8,
+    "Deny": 7,
+    "decided": 15,
+    "requests_with_a_policy_error": 0,
+    "requests_with_a_forbid_skipped_by_error": 0,
+    "allow_while_a_forbid_was_skipped": 0
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 6,
+      "1": 6,
+      "2": 3
+     },
+     "decided": 9,
+     "Allow": 6,
+     "Deny": 3,
+     "refused": 6,
+     "refusals": {
+      "principal_type_not_valid_for_action": 4,
+      "action_not_in_schema": 2
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 9,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 3
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 8,
+      "1": 2,
+      "2": 5
+     },
+     "decided": 13,
+     "Allow": 8,
+     "Deny": 5,
+     "refused": 2,
+     "refusals": {
+      "action_not_in_schema": 2
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 13,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 3
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 2,
+      "2": 13
+     },
+     "decided": 15,
+     "Allow": 2,
+     "Deny": 13,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 6,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 6,
+     "first_mismatches": [
+      0,
+      1,
+      4,
+      9,
+      10
+     ],
+     "errors": {
+      "decided": 15,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 1
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 8,
+      "2": 7
+     },
+     "decided": 15,
+     "Allow": 8,
+     "Deny": 7,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 15,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 3
+    }
+   },
+   "schema_request_check": {
+    "accepted": 9,
+    "refused": 6,
+    "refusals": {
+     "principal_type_not_valid_for_action": 4,
+     "action_not_in_schema": 2
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 3,
+   "refused_only_by_request_validation": 4,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [],
+   "cert_k2": {
+    "index_pages": 4,
+    "mean_pages_S1": 5.6,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 15,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 9
+   },
+   "cert_k16": {
+    "index_pages": 4,
+    "mean_pages_S1": 5.6,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 15,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 9
+   },
+   "leaf": {
+    "leaf_keys": 26,
+    "pairs": 390,
+    "mismatches": 0,
+    "u2_bags": {
+     "F": 133,
+     "T": 148,
+     "E": 109
+    },
+    "engine": {
+     "false": 133,
+     "true": 148,
+     "error": 109
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AADDADADDAAADAD",
+    "cert_k2": "AADDADADDAAADAD",
+    "cert_k16": "AADDADADDAAADAD",
+    "cli_schema": "AADDARRDRAARRAR",
+    "cli_schema_noval": "AADDADADRAAADAR",
+    "cli_noschema_asis": "DDDDDDADDDDADDD",
+    "cli_plain": "AADDADADDAAADAD"
+   },
+   "seconds": 1.2
+  },
+  "tax_preparer": {
+   "policies": 3,
+   "permit": 2,
+   "forbid": 1,
+   "template_links": 1,
+   "entities": 6,
+   "requests": 29,
+   "shipped_requests": 5,
+   "grid_requests": 24,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 10,
+    "Deny": 19,
+    "decided": 29,
+    "requests_with_a_policy_error": 4,
+    "requests_with_a_forbid_skipped_by_error": 4,
+    "allow_while_a_forbid_was_skipped": 3
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 7,
+      "1": 16,
+      "2": 6
+     },
+     "decided": 13,
+     "Allow": 7,
+     "Deny": 6,
+     "refused": 16,
+     "refusals": {
+      "context_lacks_required_attribute": 4,
+      "action_not_in_schema": 12
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 13,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 5
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 7,
+      "1": 16,
+      "2": 6
+     },
+     "decided": 13,
+     "Allow": 7,
+     "Deny": 6,
+     "refused": 16,
+     "refusals": {
+      "context_lacks_required_attribute": 4,
+      "action_not_in_schema": 12
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 13,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 5
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 1,
+      "2": 28
+     },
+     "decided": 29,
+     "Allow": 1,
+     "Deny": 28,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 9,
+     "error_set_mismatch_vs_oracle": 17,
+     "determining_policies_mismatch_vs_oracle": 12,
+     "first_mismatches": [
+      0,
+      1,
+      2,
+      5,
+      6
+     ],
+     "errors": {
+      "decided": 29,
+      "requests_with_a_policy_error": 17,
+      "requests_with_a_forbid_skipped_by_error": 4,
+      "allow_while_a_forbid_was_skipped": 1
+     },
+     "shipped_matching_expected": 2
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 10,
+      "2": 19
+     },
+     "decided": 29,
+     "Allow": 10,
+     "Deny": 19,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 29,
+      "requests_with_a_policy_error": 4,
+      "requests_with_a_forbid_skipped_by_error": 4,
+      "allow_while_a_forbid_was_skipped": 3
+     },
+     "shipped_matching_expected": 5
+    }
+   },
+   "schema_request_check": {
+    "accepted": 13,
+    "refused": 16,
+    "refusals": {
+     "context_lacks_required_attribute": 4,
+     "action_not_in_schema": 12
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 5,
+   "refused_only_by_request_validation": 0,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 4,
+     "schema": {
+      "refused:context_lacks_required_attribute": 4
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 4
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 4
+     }
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 4,
+     "schema": {
+      "refused:context_lacks_required_attribute": 4
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 4
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 4
+     }
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 3,
+     "schema": {
+      "refused:context_lacks_required_attribute": 3
+     },
+     "schema_noval": {
+      "refused:context_lacks_required_attribute": 3
+     },
+     "schema_request_check": {
+      "refused:context_lacks_required_attribute": 3
+     }
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [
+    {
+     "request": {
+      "principal": "Taxpreparer::Professional::\"Alice\"",
+      "action": "Taxpreparer::Action::\"viewDocument\"",
+      "resource": "Taxpreparer::Document::\"ABC\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "policy2"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "policy0"
+      ],
+      "errors": {
+       "policy2": "record does not have the attribute `consent`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    },
+    {
+     "request": {
+      "principal": "Taxpreparer::Professional::\"Alice\"",
+      "action": "Taxpreparer::Action::\"viewDocument\"",
+      "resource": "Taxpreparer::Document::\"DEF\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "policy2"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "AliceView"
+      ],
+      "errors": {
+       "policy2": "record does not have the attribute `consent`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    },
+    {
+     "request": {
+      "principal": "Taxpreparer::Professional::\"Bob\"",
+      "action": "Taxpreparer::Action::\"viewDocument\"",
+      "resource": "Taxpreparer::Document::\"DEF\"",
+      "context": {}
+     },
+     "skipped_forbid": [
+      "policy2"
+     ],
+     "engine_plain": {
+      "decision": "Allow",
+      "due": [
+       "policy0"
+      ],
+      "errors": {
+       "policy2": "record does not have the attribute `consent`"
+      }
+     },
+     "engine_schema": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not",
+     "engine_schema_request_check": "refused: failed to parse request / while parsing context, expected the record to have an attribute `_`, but it does not"
+    }
+   ],
+   "cert_k2": {
+    "index_pages": 6,
+    "mean_pages_S1": 4.483,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 29,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 13
+   },
+   "cert_k16": {
+    "index_pages": 5,
+    "mean_pages_S1": 4.0,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 29,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 13
+   },
+   "leaf": {
+    "leaf_keys": 3,
+    "pairs": 87,
+    "mismatches": 0,
+    "u2_bags": {
+     "T": 52,
+     "F": 19,
+     "E": 16
+    },
+    "engine": {
+     "true": 52,
+     "false": 19,
+     "error": 16
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AAADDAADAADDDDDDDDDDAAADDDDDD",
+    "cert_k2": "AAADDAADAADDDDDDDDDDAAADDDDDD",
+    "cert_k16": "AAADDAADAADDDDDDDDDDAAADDDDDD",
+    "cli_schema": "AAADDRADRADRRRRRRRDDRAARRRRRR",
+    "cli_schema_noval": "AAADDRADRADRRRRRRRDDRAARRRRRR",
+    "cli_noschema_asis": "DDDDDDDDADDDDDDDDDDDDDDDDDDDD",
+    "cli_plain": "AAADDAADAADDDDDDDDDDAAADDDDDD"
+   },
+   "seconds": 0.7
+  },
+  "gitapp": {
+   "policies": 5,
+   "permit": 5,
+   "forbid": 0,
+   "template_links": 0,
+   "entities": 18,
+   "requests": 106,
+   "shipped_requests": 10,
+   "grid_requests": 96,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 51,
+    "Deny": 55,
+    "decided": 106,
+    "requests_with_a_policy_error": 0,
+    "requests_with_a_forbid_skipped_by_error": 0,
+    "allow_while_a_forbid_was_skipped": 0
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 51,
+      "1": 8,
+      "2": 47
+     },
+     "decided": 98,
+     "Allow": 51,
+     "Deny": 47,
+     "refused": 8,
+     "refusals": {
+      "action_not_in_schema": 8
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 98,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 10
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 51,
+      "1": 8,
+      "2": 47
+     },
+     "decided": 98,
+     "Allow": 51,
+     "Deny": 47,
+     "refused": 8,
+     "refusals": {
+      "action_not_in_schema": 8
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 98,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 10
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 51,
+      "2": 55
+     },
+     "decided": 106,
+     "Allow": 51,
+     "Deny": 55,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 106,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 10
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 51,
+      "2": 55
+     },
+     "decided": 106,
+     "Allow": 51,
+     "Deny": 55,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 106,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 10
+    }
+   },
+   "schema_request_check": {
+    "accepted": 98,
+    "refused": 8,
+    "refusals": {
+     "action_not_in_schema": 8
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 10,
+   "refused_only_by_request_validation": 0,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [],
+   "cert_k2": {
+    "index_pages": 10,
+    "mean_pages_S1": 7.264,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 106,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 98
+   },
+   "cert_k16": {
+    "index_pages": 7,
+    "mean_pages_S1": 5.094,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 106,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 98
+   },
+   "leaf": {
+    "leaf_keys": 5,
+    "pairs": 530,
+    "mismatches": 0,
+    "u2_bags": {
+     "T": 176,
+     "E": 106,
+     "F": 248
+    },
+    "engine": {
+     "true": 176,
+     "error": 106,
+     "false": 248
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AAAAAAAADDADADADADADADADADADADADDDADADADADADADADADADADADDDDADDDDDDDADADDDADADADADDAADADADADADADADAAAAADADD",
+    "cert_k2": "AAAAAAAADDADADADADADADADADADADADDDADADADADADADADADADADADDDDADDDDDDDADADDDADADADADDAADADADADADADADAAAAADADD",
+    "cert_k16": "AAAAAAAADDADADADADADADADADADADADDDADADADADADADADADADADADDDDADDDDDDDADADDDADADADADDAADADADADADADADAAAAADADD",
+    "cli_schema": "AAAAAAAADDADADADADADADADADADADADRRADADADADADADADADADADADRRDADDDDDDDADADDDADADADARRAADADADADADADADAAAAADARR",
+    "cli_schema_noval": "AAAAAAAADDADADADADADADADADADADADRRADADADADADADADADADADADRRDADDDDDDDADADDDADADADARRAADADADADADADADAAAAADARR",
+    "cli_noschema_asis": "AAAAAAAADDADADADADADADADADADADADDDADADADADADADADADADADADDDDADDDDDDDADADDDADADADADDAADADADADADADADAAAAADADD",
+    "cli_plain": "AAAAAAAADDADADADADADADADADADADADDDADADADADADADADADADADADDDDADDDDDDDADADDDADADADADDAADADADADADADADAAAAADADD"
+   },
+   "seconds": 2.6
+  },
+  "photoapp": {
+   "policies": 6,
+   "permit": 5,
+   "forbid": 1,
+   "template_links": 0,
+   "entities": 16,
+   "requests": 196,
+   "shipped_requests": 16,
+   "grid_requests": 180,
+   "upstream_run_sh_passes_schema": true,
+   "checkout": {
+    "policy_file_has_crlf": true,
+    "engine_parses_checked_out_bytes": true,
+    "engine_parses_lf_bytes": true,
+    "refusal": null
+   },
+   "oracle": {
+    "Allow": 69,
+    "Deny": 127,
+    "decided": 196,
+    "requests_with_a_policy_error": 0,
+    "requests_with_a_forbid_skipped_by_error": 0,
+    "allow_while_a_forbid_was_skipped": 0
+   },
+   "cli": {
+    "schema": {
+     "exit_codes": {
+      "0": 49,
+      "1": 105,
+      "2": 42
+     },
+     "decided": 91,
+     "Allow": 49,
+     "Deny": 42,
+     "refused": 105,
+     "refusals": {
+      "context_has_undeclared_attribute": 60,
+      "action_not_in_schema": 45
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 91,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 16
+    },
+    "schema_noval": {
+     "exit_codes": {
+      "0": 49,
+      "1": 105,
+      "2": 42
+     },
+     "decided": 91,
+     "Allow": 49,
+     "Deny": 42,
+     "refused": 105,
+     "refusals": {
+      "context_has_undeclared_attribute": 60,
+      "action_not_in_schema": 45
+     },
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 91,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 16
+    },
+    "noschema_asis": {
+     "exit_codes": {
+      "0": 69,
+      "2": 127
+     },
+     "decided": 196,
+     "Allow": 69,
+     "Deny": 127,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 196,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 16
+    },
+    "plain": {
+     "exit_codes": {
+      "0": 69,
+      "2": 127
+     },
+     "decided": 196,
+     "Allow": 69,
+     "Deny": 127,
+     "refused": 0,
+     "refusals": {},
+     "decision_mismatch_vs_oracle": 0,
+     "error_set_mismatch_vs_oracle": 0,
+     "determining_policies_mismatch_vs_oracle": 0,
+     "first_mismatches": [],
+     "errors": {
+      "decided": 196,
+      "requests_with_a_policy_error": 0,
+      "requests_with_a_forbid_skipped_by_error": 0,
+      "allow_while_a_forbid_was_skipped": 0
+     },
+     "shipped_matching_expected": 16
+    }
+   },
+   "schema_request_check": {
+    "accepted": 91,
+    "refused": 105,
+    "refusals": {
+     "context_has_undeclared_attribute": 60,
+     "action_not_in_schema": 45
+    }
+   },
+   "shipped_matching_expected_upstream_invocation": 16,
+   "refused_only_by_request_validation": 0,
+   "error_requests_under_schema": {
+    "requests_with_a_policy_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "requests_with_a_forbid_skipped_by_error": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    },
+    "allow_while_a_forbid_was_skipped": {
+     "requests": 0,
+     "schema": {},
+     "schema_noval": {},
+     "schema_request_check": {}
+    }
+   },
+   "allow_while_a_forbid_was_skipped_examples": [],
+   "cert_k2": {
+    "index_pages": 12,
+    "mean_pages_S1": 7.138,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 196,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 91
+   },
+   "cert_k16": {
+    "index_pages": 8,
+    "mean_pages_S1": 4.862,
+    "certificates_rejected": 0,
+    "mismatch_vs_oracle": 0,
+    "mismatch_vs_cli_plain": 0,
+    "compared_with_cli_plain": 196,
+    "mismatch_vs_cli_schema": 0,
+    "compared_with_cli_schema": 91
+   },
+   "leaf": {
+    "leaf_keys": 7,
+    "pairs": 1372,
+    "mismatches": 0,
+    "u2_bags": {
+     "F": 762,
+     "E": 233,
+     "T": 377
+    },
+    "engine": {
+     "false": 762,
+     "error": 233,
+     "true": 377
+    },
+    "first_mismatches": []
+   },
+   "vectors": {
+    "oracle": "AAAAAAAAAAADDDDDAAADDDDDDAAAAAAAAADDDDDDAAAAAAAAAAAADDDAAAAAADDDDDDDDDDDDDDDDDDAAAAAADDDDDDDDDAAAAAADDDDDDAAAAAAAAADDDAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAADDDDADDDDDDDDDDDDDDDD",
+    "cert_k2": "AAAAAAAAAAADDDDDAAADDDDDDAAAAAAAAADDDDDDAAAAAAAAAAAADDDAAAAAADDDDDDDDDDDDDDDDDDAAAAAADDDDDDDDDAAAAAADDDDDDAAAAAAAAADDDAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAADDDDADDDDDDDDDDDDDDDD",
+    "cert_k16": "AAAAAAAAAAADDDDDAAADDDDDDAAAAAAAAADDDDDDAAAAAAAAAAAADDDAAAAAADDDDDDDDDDDDDDDDDDAAAAAADDDDDDDDDAAAAAADDDDDDAAAAAAAAADDDAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAADDDDADDDDDDDDDDDDDDDD",
+    "cli_schema": "AAAAAAAAAAADDDDDARRDRRDRRARRARRARRDRRDRRARRARRAAAAAADDDAAAAAARRRRRRRRRRRRRRRDRRARRARRDRRDRRDRRARRARRDRRDRRAAAAAAAAADDDAAARRRRRRRRRRRRRRRDRRDRRDRRDRRDRRDRRDRRDRRDRRDRRDDDDDDAAADDDDADRRRRRRRRRRRRRRR",
+    "cli_schema_noval": "AAAAAAAAAAADDDDDARRDRRDRRARRARRARRDRRDRRARRARRAAAAAADDDAAAAAARRRRRRRRRRRRRRRDRRARRARRDRRDRRDRRARRARRDRRDRRAAAAAAAAADDDAAARRRRRRRRRRRRRRRDRRDRRDRRDRRDRRDRRDRRDRRDRRDRRDDDDDDAAADDDDADRRRRRRRRRRRRRRR",
+    "cli_noschema_asis": "AAAAAAAAAAADDDDDAAADDDDDDAAAAAAAAADDDDDDAAAAAAAAAAAADDDAAAAAADDDDDDDDDDDDDDDDDDAAAAAADDDDDDDDDAAAAAADDDDDDAAAAAAAAADDDAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAADDDDADDDDDDDDDDDDDDDD",
+    "cli_plain": "AAAAAAAAAAADDDDDAAADDDDDDAAAAAAAAADDDDDDAAAAAAAAAAAADDDAAAAAADDDDDDDDDDDDDDDDDDAAAAAADDDDDDDDDAAAAAADDDDDDAAAAAAAAADDDAAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAADDDDADDDDDDDDDDDDDDDD"
+   },
+   "seconds": 6.2
+  }
+ },
+ "total": {
+  "requests": 1522,
+  "shipped_requests": 72,
+  "grid_requests": 1450,
+  "policies": 76,
+  "refused_only_by_request_validation": 302,
+  "shipped_matching_expected_upstream_invocation": 72,
+  "schema_request_check_accepted": 561,
+  "schema_request_check_refused": 961,
+  "schema_request_check_refused:context_lacks_required_attribute": 156,
+  "schema_request_check_refused:resource_type_not_valid_for_action": 361,
+  "schema_request_check_refused:action_not_in_schema": 224,
+  "cli_schema_decided": 429,
+  "cli_schema_Allow": 226,
+  "cli_schema_Deny": 203,
+  "cli_schema_refused": 1093,
+  "cli_schema_decision_mismatch_vs_oracle": 0,
+  "cli_schema_error_set_mismatch_vs_oracle": 0,
+  "cli_schema_determining_policies_mismatch_vs_oracle": 0,
+  "cli_schema_shipped_matching_expected": 60,
+  "cli_schema_requests_with_a_policy_error": 0,
+  "cli_schema_requests_with_a_forbid_skipped_by_error": 0,
+  "cli_schema_allow_while_a_forbid_was_skipped": 0,
+  "cli_schema_refused:entities_do_not_conform_to_schema": 318,
+  "cli_schema_noval_decided": 731,
+  "cli_schema_noval_Allow": 325,
+  "cli_schema_noval_Deny": 406,
+  "cli_schema_noval_refused": 791,
+  "cli_schema_noval_decision_mismatch_vs_oracle": 0,
+  "cli_schema_noval_error_set_mismatch_vs_oracle": 0,
+  "cli_schema_noval_determining_policies_mismatch_vs_oracle": 0,
+  "cli_schema_noval_shipped_matching_expected": 60,
+  "cli_schema_noval_requests_with_a_policy_error": 21,
+  "cli_schema_noval_requests_with_a_forbid_skipped_by_error": 0,
+  "cli_schema_noval_allow_while_a_forbid_was_skipped": 0,
+  "cli_schema_noval_refused:entities_do_not_conform_to_schema": 318,
+  "cli_noschema_asis_decided": 1522,
+  "cli_noschema_asis_Allow": 310,
+  "cli_noschema_asis_Deny": 1212,
+  "cli_noschema_asis_refused": 0,
+  "cli_noschema_asis_decision_mismatch_vs_oracle": 180,
+  "cli_noschema_asis_error_set_mismatch_vs_oracle": 234,
+  "cli_noschema_asis_determining_policies_mismatch_vs_oracle": 185,
+  "cli_noschema_asis_shipped_matching_expected": 55,
+  "cli_noschema_asis_requests_with_a_policy_error": 399,
+  "cli_noschema_asis_requests_with_a_forbid_skipped_by_error": 145,
+  "cli_noschema_asis_allow_while_a_forbid_was_skipped": 31,
+  "cli_plain_decided": 1522,
+  "cli_plain_Allow": 482,
+  "cli_plain_Deny": 1040,
+  "cli_plain_refused": 0,
+  "cli_plain_decision_mismatch_vs_oracle": 0,
+  "cli_plain_error_set_mismatch_vs_oracle": 0,
+  "cli_plain_determining_policies_mismatch_vs_oracle": 0,
+  "cli_plain_shipped_matching_expected": 72,
+  "cli_plain_requests_with_a_policy_error": 202,
+  "cli_plain_requests_with_a_forbid_skipped_by_error": 128,
+  "cli_plain_allow_while_a_forbid_was_skipped": 27,
+  "cert_k2_certificates_rejected": 0,
+  "cert_k2_mismatch_vs_oracle": 0,
+  "cert_k2_mismatch_vs_cli_plain": 0,
+  "cert_k2_compared_with_cli_plain": 1522,
+  "cert_k2_mismatch_vs_cli_schema": 0,
+  "cert_k2_compared_with_cli_schema": 429,
+  "cert_k16_certificates_rejected": 0,
+  "cert_k16_mismatch_vs_oracle": 0,
+  "cert_k16_mismatch_vs_cli_plain": 0,
+  "cert_k16_compared_with_cli_plain": 1522,
+  "cert_k16_mismatch_vs_cli_schema": 0,
+  "cert_k16_compared_with_cli_schema": 429,
+  "oracle_requests_with_a_policy_error": 202,
+  "requests_with_a_policy_error__schema__refused:entities_do_not_conform_to_schema": 141,
+  "requests_with_a_policy_error__schema_noval__refused:entities_do_not_conform_to_schema": 141,
+  "requests_with_a_policy_error__schema_request_check__refused:context_lacks_required_attribute": 100,
+  "requests_with_a_policy_error__schema_request_check__refused:resource_type_not_valid_for_action": 91,
+  "requests_with_a_policy_error__schema_request_check__refused:action_not_in_schema": 6,
+  "oracle_requests_with_a_forbid_skipped_by_error": 128,
+  "requests_with_a_forbid_skipped_by_error__schema__refused:entities_do_not_conform_to_schema": 102,
+  "requests_with_a_forbid_skipped_by_error__schema_noval__refused:entities_do_not_conform_to_schema": 102,
+  "requests_with_a_forbid_skipped_by_error__schema_request_check__refused:context_lacks_required_attribute": 86,
+  "requests_with_a_forbid_skipped_by_error__schema_request_check__refused:resource_type_not_valid_for_action": 36,
+  "requests_with_a_forbid_skipped_by_error__schema_request_check__refused:action_not_in_schema": 6,
+  "oracle_allow_while_a_forbid_was_skipped": 27,
+  "allow_while_a_forbid_was_skipped__schema__refused:entities_do_not_conform_to_schema": 14,
+  "allow_while_a_forbid_was_skipped__schema_noval__refused:entities_do_not_conform_to_schema": 14,
+  "allow_while_a_forbid_was_skipped__schema_request_check__refused:context_lacks_required_attribute": 27,
+  "cli_schema_refused:resource_type_not_valid_for_action": 262,
+  "cli_schema_refused:action_not_in_schema": 197,
+  "cli_schema_noval_refused:action_not_in_schema": 197,
+  "schema_request_check_refused:principal_type_not_valid_for_action": 40,
+  "cli_schema_refused:principal_type_not_valid_for_action": 40,
+  "cli_schema_refused:context_lacks_required_attribute": 96,
+  "cli_schema_noval_refused:context_lacks_required_attribute": 96,
+  "requests_with_a_policy_error__schema__refused:principal_type_not_valid_for_action": 5,
+  "requests_with_a_policy_error__schema__refused:resource_type_not_valid_for_action": 16,
+  "requests_with_a_policy_error__schema__refused:context_lacks_required_attribute": 40,
+  "requests_with_a_policy_error__schema_noval__Deny": 19,
+  "requests_with_a_policy_error__schema_noval__Allow": 2,
+  "requests_with_a_policy_error__schema_noval__refused:context_lacks_required_attribute": 40,
+  "requests_with_a_policy_error__schema_request_check__refused:principal_type_not_valid_for_action": 5,
+  "requests_with_a_forbid_skipped_by_error__schema__refused:context_lacks_required_attribute": 26,
+  "requests_with_a_forbid_skipped_by_error__schema_noval__refused:context_lacks_required_attribute": 26,
+  "allow_while_a_forbid_was_skipped__schema__refused:context_lacks_required_attribute": 13,
+  "allow_while_a_forbid_was_skipped__schema_noval__refused:context_lacks_required_attribute": 13,
+  "schema_request_check_refused:context_has_undeclared_attribute": 180,
+  "cli_schema_refused:context_has_undeclared_attribute": 180,
+  "cli_schema_noval_refused:context_has_undeclared_attribute": 180,
+  "sets_whose_checked_out_policy_file_the_engine_refuses": [
+   "sales_orgs_templated"
+  ],
+  "sets_whose_shipped_entities_the_engine_refuses_under_the_shipped_schema": [
+   "document_cloud",
+   "github_example"
+  ]
+ },
+ "leaf_parity": {
+  "pairs": 13935,
+  "mismatches": 0,
+  "leaf_keys": 110,
+  "u2_E": 4806,
+  "u2_T": 4106,
+  "u2_F": 5023,
+  "engine_error": 4806,
+  "engine_true": 4106,
+  "engine_false": 5023,
+  "method": "`cedar evaluate` in mode plain on every (leaf, request) pair",
+  "official_features": {
+   "ip": {},
+   "decimal": {},
+   "datetime": {
+    "streaming_service": 5
+   },
+   "duration": {
+    "streaming_service": 3
+   },
+   "long arithmetic": {},
+   "like": {},
+   "has": {
+    "document_cloud": 3,
+    "sales_orgs_static": 1,
+    "sales_orgs_templated": 1,
+    "tags_n_roles": 11,
+    "gitapp": 2,
+    "photoapp": 2
+   },
+   "is": {
+    "hotel_chains_static": 1
+   },
+   "in": {
+    "document_cloud": 3,
+    "github_example": 7,
+    "hotel_chains_static": 6,
+    "sales_orgs_static": 4,
+    "gitapp": 3
+   },
+   "set methods": {
+    "document_cloud": 2,
+    "tags_n_roles": 15,
+    "tax_preparer": 2,
+    "photoapp": 3
+   },
+   "tags": {},
+   "if-then-else": {}
+  }
+ },
+ "extended": {
+  "probes": {
+   "probes": 275,
+   "divergences": 34,
+   "u2_non_cedar_exceptions": 7,
+   "by_topic": {
+    "ip": {
+     "probes": 56,
+     "engine_T": 23,
+     "divergences": 10,
+     "u2_crashes": 0,
+     "engine_F": 12,
+     "engine_X": 21
+    },
+    "decimal": {
+     "probes": 27,
+     "engine_T": 11,
+     "divergences": 5,
+     "u2_crashes": 0,
+     "engine_X": 16
+    },
+    "datetime": {
+     "probes": 42,
+     "engine_T": 21,
+     "divergences": 5,
+     "u2_crashes": 6,
+     "engine_X": 21
+    },
+    "duration": {
+     "probes": 31,
+     "engine_T": 16,
+     "divergences": 4,
+     "u2_crashes": 0,
+     "engine_X": 15
+    },
+    "long": {
+     "probes": 23,
+     "engine_X": 12,
+     "divergences": 9,
+     "u2_crashes": 0,
+     "engine_T": 11
+    },
+    "types": {
+     "probes": 67,
+     "engine_F": 16,
+     "divergences": 0,
+     "u2_crashes": 0,
+     "engine_X": 16,
+     "engine_T": 35
+    },
+    "like": {
+     "probes": 19,
+     "engine_T": 15,
+     "divergences": 1,
+     "u2_crashes": 1,
+     "engine_F": 3,
+     "engine_X": 1
+    },
+    "tags": {
+     "probes": 10,
+     "engine_T": 4,
+     "divergences": 0,
+     "u2_crashes": 0,
+     "engine_X": 3,
+     "engine_F": 3
+    }
+   },
+   "request": {
+    "principal": "User::\"a\"",
+    "action": "Action::\"view\"",
+    "resource": "Doc::\"d\"",
+    "context": {
+     "n": 5,
+     "s": "hello",
+     "big": 9223372036854775807,
+     "small": -9223372036854775808,
+     "ip4": {
+      "__extn": {
+       "fn": "ip",
+       "arg": "192.168.1.10"
+      }
+     },
+     "ip6": {
+      "__extn": {
+       "fn": "ip",
+       "arg": "2001:db8::1"
+      }
+     },
+     "dec": {
+      "__extn": {
+       "fn": "decimal",
+       "arg": "12.3400"
+      }
+     },
+     "t": {
+      "__extn": {
+       "fn": "datetime",
+       "arg": "2025-03-05T10:15:30.500Z"
+      }
+     },
+     "dur": {
+      "__extn": {
+       "fn": "duration",
+       "arg": "1d2h3m4s5ms"
+      }
+     },
+     "flag": true,
+     "lst": [
+      1,
+      2,
+      3
+     ],
+     "rec": {
+      "a": {
+       "b": 1
+      }
+     }
+    }
+   },
+   "entities": [
+    {
+     "uid": {
+      "type": "User",
+      "id": "a"
+     },
+     "attrs": {
+      "age": 30,
+      "name": "alice",
+      "limit": {
+       "__extn": {
+        "fn": "decimal",
+        "arg": "500.0"
+       }
+      },
+      "home": {
+       "__extn": {
+        "fn": "ip",
+        "arg": "10.1.2.3"
+       }
+      },
+      "boss": {
+       "__entity": {
+        "type": "User",
+        "id": "b"
+       }
+      },
+      "tags": [
+       "x",
+       "y"
+      ],
+      "rec": {
+       "k": 1
+      }
+     },
+     "parents": [
+      {
+       "type": "Group",
+       "id": "g"
+      }
+     ]
+    },
+    {
+     "uid": {
+      "type": "User",
+      "id": "b"
+     },
+     "attrs": {
+      "age": 41
+     },
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "Group",
+      "id": "g"
+     },
+     "attrs": {},
+     "parents": []
+    },
+    {
+     "uid": {
+      "type": "Doc",
+      "id": "d"
+     },
+     "attrs": {
+      "owner": {
+       "__entity": {
+        "type": "User",
+        "id": "a"
+       }
+      }
+     },
+     "parents": [],
+     "tags": {
+      "env": "prod",
+      "n": 3
+     }
+    }
+   ],
+   "list": [
+    {
+     "topic": "ip",
+     "expression": "ip(\"10.0.0.1/8\") == ip(\"10.0.0.0/8\")",
+     "engine": [
+      "F",
+      "false"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"::ffff:1.2.3.4\").isIpv6()",
+     "engine": [
+      "X",
+      "error: error while evaluating `ipaddr` extension function: error parsing IP address from string: We do not accept IPv4 embedded in IPv6 (e.g., ::ffff:127.0.0"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"::ffff:7f00:1\").isLoopback()",
+     "engine": [
+      "F",
+      "false"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"::ffff:e000:1\").isMulticast()",
+     "engine": [
+      "F",
+      "false"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"1.2.3.4/032\").isIpv4()",
+     "engine": [
+      "X",
+      "error: error while evaluating `ipaddr` extension function: error parsing prefix: string length 3 is too large"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"fe80::1%eth0\").isIpv6()",
+     "engine": [
+      "X",
+      "error: error while evaluating `ipaddr` extension function: invalid IP address: fe80::1%eth0"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"10.0.0.1/255.0.0.0\").isInRange(ip(\"10.0.0.0/8\"))",
+     "engine": [
+      "X",
+      "error: error while evaluating `ipaddr` extension function: error parsing prefix: string length 9 is too large"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"10.0.0.1/0.0.0.255\").isIpv4()",
+     "engine": [
+      "X",
+      "error: error while evaluating `ipaddr` extension function: error parsing prefix: string length 9 is too large"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"2001:db8::1/64\") == ip(\"2001:db8::/64\")",
+     "engine": [
+      "F",
+      "false"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "ip",
+     "expression": "ip(\"10.0.0.1\").isLoopback(1)",
+     "engine": [
+      "X",
+      "error: wrong number of arguments provided to extension function `isLoopback`: expected 1, got 2"
+     ],
+     "u2": [
+      "F",
+      "false"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "decimal",
+     "expression": "decimal(\"922337203685477.5808\").greaterThan(decimal(\"0.0\"))",
+     "engine": [
+      "X",
+      "error: error while evaluating `decimal` extension function: overflow when converting to decimal"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "decimal",
+     "expression": "decimal(\"-922337203685477.5809\").lessThan(decimal(\"0.0\"))",
+     "engine": [
+      "X",
+      "error: error while evaluating `decimal` extension function: overflow when converting to decimal"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "decimal",
+     "expression": "decimal(\"99999999999999999999.0\").greaterThan(decimal(\"0.0\"))",
+     "engine": [
+      "X",
+      "error: error while evaluating `decimal` extension function: overflow when converting to decimal"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "decimal",
+     "expression": "decimal(\"١.٥\").lessThan(decimal(\"2.0\"))",
+     "engine": [
+      "X",
+      "error: error while evaluating `decimal` extension function: overflow when converting to decimal"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "decimal",
+     "expression": "decimal(\"1.5\").lessThan(decimal(\"2.0\"), decimal(\"3.0\"))",
+     "engine": [
+      "X",
+      "error: wrong number of arguments provided to extension function `lessThan`: expected 2, got 3"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"2024-02-30\") < datetime(\"2024-03-01\")",
+     "engine": [
+      "X",
+      "error: error while evaluating `datetime` extension function: invalid date: 2024-02-30"
+     ],
+     "u2": [
+      "X",
+      "crash: ValueError: day is out of range for month"
+     ],
+     "kind": "u2 raises a non-Cedar exception (same class of outcome)"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"2023-02-29\") < datetime(\"2024-03-01\")",
+     "engine": [
+      "X",
+      "error: error while evaluating `datetime` extension function: invalid date: 2023-02-29"
+     ],
+     "u2": [
+      "X",
+      "crash: ValueError: day is out of range for month"
+     ],
+     "kind": "u2 raises a non-Cedar exception (same class of outcome)"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"2024-13-01\") < datetime(\"2025-01-01\")",
+     "engine": [
+      "X",
+      "error: error while evaluating `datetime` extension function: invalid date: 2024-13-01"
+     ],
+     "u2": [
+      "X",
+      "crash: ValueError: month must be in 1..12"
+     ],
+     "kind": "u2 raises a non-Cedar exception (same class of outcome)"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"2024-10-15T24:00:00Z\") > datetime(\"2024-10-15\")",
+     "engine": [
+      "X",
+      "error: error while evaluating `datetime` extension function: invalid hour/minute/second: 24:00:00"
+     ],
+     "u2": [
+      "X",
+      "crash: ValueError: hour must be in 0..23"
+     ],
+     "kind": "u2 raises a non-Cedar exception (same class of outcome)"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"2024-10-15T23:59:60Z\") > datetime(\"2024-10-15\")",
+     "engine": [
+      "X",
+      "error: error while evaluating `datetime` extension function: invalid hour/minute/second: 23:59:60"
+     ],
+     "u2": [
+      "X",
+      "crash: ValueError: second must be in 0..59"
+     ],
+     "kind": "u2 raises a non-Cedar exception (same class of outcome)"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"2024-10-15T11:35:00+2400\") < datetime(\"2024-10-15\")",
+     "engine": [
+      "X",
+      "error: error while evaluating `datetime` extension function: invalid offset range: 240"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"2024-10-15T11:35:00+0060\") < datetime(\"2024-10-16\")",
+     "engine": [
+      "X",
+      "error: error while evaluating `datetime` extension function: invalid offset range: 060"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"0000-01-01\") < datetime(\"0001-01-01\")",
+     "engine": [
+      "T",
+      "true"
+     ],
+     "u2": [
+      "X",
+      "crash: ValueError: year 0 is out of range"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"２０２４-10-15\") < datetime(\"2024-10-16\")",
+     "engine": [
+      "X",
+      "error: error while evaluating `datetime` extension function: invalid date pattern"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "datetime",
+     "expression": "datetime(\"9999-12-31T23:59:59.999Z\").offset(duration(\"300000000000d\")) > context.t",
+     "engine": [
+      "X",
+      "error: error while evaluating `duration` extension function: Duration overflows internal representation"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "duration",
+     "expression": "duration(\"9223372036854775808ms\").toMilliseconds() > 0",
+     "engine": [
+      "X",
+      "error: error while evaluating `duration` extension function: Duration overflows internal representation"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "duration",
+     "expression": "duration(\"106751991168d\").toDays() > 0",
+     "engine": [
+      "X",
+      "error: error while evaluating `duration` extension function: Duration overflows internal representation"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "duration",
+     "expression": "duration(\"١d\").toDays() == 1",
+     "engine": [
+      "X",
+      "error: error while evaluating `duration` extension function: invalid duration pattern"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "duration",
+     "expression": "duration(\"1s\").toDays(1) == 0",
+     "engine": [
+      "X",
+      "error: wrong number of arguments provided to extension function `toDays`: expected 1, got 2"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "9223372036854775807 + 1 > 0",
+     "engine": [
+      "X",
+      "error: integer overflow while attempting to add the values `9223372036854775807` and `1`"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "context.big + 1 > 0",
+     "engine": [
+      "X",
+      "error: integer overflow while attempting to add the values `9223372036854775807` and `1`"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "context.small - 1 < 0",
+     "engine": [
+      "X",
+      "error: integer overflow while attempting to subtract the values `-9223372036854775808` and `1`"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "context.big * 2 > 0",
+     "engine": [
+      "X",
+      "error: integer overflow while attempting to multiply the values `9223372036854775807` and `2`"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "-context.small > 0",
+     "engine": [
+      "X",
+      "error: integer overflow while attempting to negate the value `-9223372036854775808`"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "9223372036854775808 > 0",
+     "engine": [
+      "X",
+      "parse: integer literal `9223372036854775808` is too large"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "-9223372036854775809 < 0",
+     "engine": [
+      "X",
+      "parse: integer literal `9223372036854775809` is too large"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "context.big - context.small > 0",
+     "engine": [
+      "X",
+      "error: integer overflow while attempting to subtract the values `9223372036854775807` and `-9223372036854775808`"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "long",
+     "expression": "context.small * -1 > 0",
+     "engine": [
+      "X",
+      "error: integer overflow while attempting to multiply the values `-9223372036854775808` and `-1`"
+     ],
+     "u2": [
+      "T",
+      "true"
+     ],
+     "kind": "divergence"
+    },
+    {
+     "topic": "like",
+     "expression": "\"\\u{1F600}x\" like \"*x\"",
+     "engine": [
+      "T",
+      "true"
+     ],
+     "u2": [
+      "X",
+      "crash at parse: JSONDecodeError: Invalid \\uXXXX escape: line 1 column 3 (char 2)"
+     ],
+     "kind": "divergence"
+    }
+   ]
+  },
+  "sets": {
+   "deep_hierarchy": {
+    "policies": 7,
+    "forbid": 3,
+    "entities": 31,
+    "leaf_keys": 2,
+    "index_pages": {
+     "k2": 14,
+     "k16": 9
+    },
+    "requests": 252,
+    "engine_Allow": 65,
+    "u2_Allow": 65,
+    "compared": 252,
+    "decision_mismatch": 0,
+    "u2_allow_engine_deny": 0,
+    "u2_deny_engine_allow": 0,
+    "one_side_refuses_the_request": 0,
+    "u2_crash": 0,
+    "same_decision_other_skip_set": 0,
+    "engine_requests_with_a_policy_error": 36,
+    "engine_requests_with_a_forbid_skipped_by_error": 0,
+    "engine_allow_while_a_forbid_was_skipped": 0,
+    "cert_k2_rejected": 0,
+    "cert_k2_mismatch_vs_u2": 0,
+    "cert_k2_compared_with_engine": 252,
+    "cert_k2_mismatch_vs_engine": 0,
+    "cert_k2_allow_engine_deny": 0,
+    "cert_k2_deny_engine_allow": 0,
+    "cert_k16_rejected": 0,
+    "cert_k16_mismatch_vs_u2": 0,
+    "cert_k16_compared_with_engine": 252,
+    "cert_k16_mismatch_vs_engine": 0,
+    "cert_k16_allow_engine_deny": 0,
+    "cert_k16_deny_engine_allow": 0,
+    "cert_engine_leaves_k2_compared": 252,
+    "cert_engine_leaves_k2_rejected": 0,
+    "cert_engine_leaves_k2_mismatch_vs_engine": 0,
+    "cert_engine_leaves_k16_compared": 252,
+    "cert_engine_leaves_k16_rejected": 0,
+    "cert_engine_leaves_k16_mismatch_vs_engine": 0,
+    "engine_Deny": 187,
+    "u2_Deny": 187,
+    "leaf": {
+     "pairs": 504
+    },
+    "divergent_requests": 0,
+    "divergences": [],
+    "vectors": {
+     "engine": "AAAAAADDADAAADDADDAAAAAAAADADADDDDDDAADADAAADADAADDADDAADADAAADADADDDDDDAADADADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADADDDADADDDDDDDDDADADDDDDDDDDDDDDAADADAAADADADDDDDDAADADAAADADADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "u2": "AAAAAADDADAAADDADDAAAAAAAADADADDDDDDAADADAAADADAADDADDAADADAAADADADDDDDDAADADADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADADDDADADDDDDDDDDADADDDDDDDDDDDDDAADADAAADADADDDDDDAADADAAADADADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD",
+     "cert_k16": "AAAAAADDADAAADDADDAAAAAAAADADADDDDDDAADADAAADADAADDADDAADADAAADADADDDDDDAADADADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDADADDDADADDDDDDDDDADADDDDDDDDDDDDDAADADAAADADADDDDDDAADADAAADADADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"
+    },
+    "seconds": 2.6
+   },
+   "missing_context": {
+    "policies": 10,
+    "forbid": 4,
+    "entities": 4,
+    "leaf_keys": 12,
+    "index_pages": {
+     "k2": 20,
+     "k16": 12
+    },
+    "requests": 216,
+    "engine_Deny": 119,
+    "u2_Deny": 119,
+    "compared": 216,
+    "decision_mismatch": 0,
+    "u2_allow_engine_deny": 0,
+    "u2_deny_engine_allow": 0,
+    "one_side_refuses_the_request": 0,
+    "u2_crash": 0,
+    "same_decision_other_skip_set": 0,
+    "engine_requests_with_a_policy_error": 200,
+    "engine_requests_with_a_forbid_skipped_by_error": 200,
+    "engine_allow_while_a_forbid_was_skipped": 89,
+    "cert_k2_rejected": 0,
+    "cert_k2_mismatch_vs_u2": 0,
+    "cert_k2_compared_with_engine": 216,
+    "cert_k2_mismatch_vs_engine": 0,
+    "cert_k2_allow_engine_deny": 0,
+    "cert_k2_deny_engine_allow": 0,
+    "cert_k16_rejected": 0,
+    "cert_k16_mismatch_vs_u2": 0,
+    "cert_k16_compared_with_engine": 216,
+    "cert_k16_mismatch_vs_engine": 0,
+    "cert_k16_allow_engine_deny": 0,
+    "cert_k16_deny_engine_allow": 0,
+    "cert_engine_leaves_k2_compared": 216,
+    "cert_engine_leaves_k2_rejected": 0,
+    "cert_engine_leaves_k2_mismatch_vs_engine": 0,
+    "cert_engine_leaves_k16_compared": 216,
+    "cert_engine_leaves_k16_rejected": 0,
+    "cert_engine_leaves_k16_mismatch_vs_engine": 0,
+    "engine_Allow": 97,
+    "u2_Allow": 97,
+    "leaf": {
+     "pairs": 2592
+    },
+    "divergent_requests": 0,
+    "divergences": [],
+    "vectors": {
+     "engine": "DADDAAADAADDDDDDAADADDAAADAADDDDDDAAAAAAAAAAAADAAAADAADDDDDDDDDDDDDADDDDDADDDAADAADDDDDDAAAAAAAAADAAAAAAADAADADDAAADAADDDDDDAADADDAAADAADDDDDDAADDDDDDDDDDDDDADDDDDDDDDDDDDDDDDADDDDDADDDAADAADDDDDDAAAAAAAAADAAAAAAADAA",
+     "u2": "DADDAAADAADDDDDDAADADDAAADAADDDDDDAAAAAAAAAAAADAAAADAADDDDDDDDDDDDDADDDDDADDDAADAADDDDDDAAAAAAAAADAAAAAAADAADADDAAADAADDDDDDAADADDAAADAADDDDDDAADDDDDDDDDDDDDADDDDDDDDDDDDDDDDDADDDDDADDDAADAADDDDDDAAAAAAAAADAAAAAAADAA",
+     "cert_k16": "DADDAAADAADDDDDDAADADDAAADAADDDDDDAAAAAAAAAAAADAAAADAADDDDDDDDDDDDDADDDDDADDDAADAADDDDDDAAAAAAAAADAAAAAAADAADADDAAADAADDDDDDAADADDAAADAADDDDDDAADDDDDDDDDDDDDADDDDDDDDDDDDDDDDDADDDDDADDDAADAADDDDDDAAAAAAAAADAAAAAAADAA"
+    },
+    "seconds": 5.4
+   },
+   "ip_decimal": {
+    "policies": 11,
+    "forbid": 5,
+    "entities": 4,
+    "leaf_keys": 11,
+    "index_pages": {
+     "k2": 22,
+     "k16": 13
+    },
+    "requests": 138,
+    "engine_Allow": 25,
+    "u2_Allow": 28,
+    "compared": 129,
+    "decision_mismatch": 0,
+    "u2_allow_engine_deny": 0,
+    "u2_deny_engine_allow": 0,
+    "one_side_refuses_the_request": 5,
+    "u2_crash": 0,
+    "same_decision_other_skip_set": 0,
+    "engine_requests_with_a_policy_error": 40,
+    "engine_requests_with_a_forbid_skipped_by_error": 18,
+    "engine_allow_while_a_forbid_was_skipped": 0,
+    "cert_k2_rejected": 0,
+    "cert_k2_mismatch_vs_u2": 0,
+    "cert_k2_compared_with_engine": 129,
+    "cert_k2_mismatch_vs_engine": 0,
+    "cert_k2_allow_engine_deny": 0,
+    "cert_k2_deny_engine_allow": 0,
+    "cert_k16_rejected": 0,
+    "cert_k16_mismatch_vs_u2": 0,
+    "cert_k16_compared_with_engine": 129,
+    "cert_k16_mismatch_vs_engine": 0,
+    "cert_k16_allow_engine_deny": 0,
+    "cert_k16_deny_engine_allow": 0,
+    "cert_engine_leaves_k2_compared": 129,
+    "cert_engine_leaves_k2_rejected": 0,
+    "cert_engine_leaves_k2_mismatch_vs_engine": 0,
+    "cert_engine_leaves_k16_compared": 129,
+    "cert_engine_leaves_k16_rejected": 0,
+    "cert_engine_leaves_k16_mismatch_vs_engine": 0,
+    "engine_Deny": 104,
+    "u2_Deny": 106,
+    "engine_refused": 9,
+    "u2_refused": 4,
+    "leaf": {
+     "pairs": 1419,
+     "mismatches": 18
+    },
+    "divergent_requests": 23,
+    "divergences": [
+     {
+      "kind": "leaf",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"connect\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "192.168.1.7/24"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {},
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "(context[\"src\"] == ip(\"192.168.1.1/24\"))",
+        "u2": "T",
+        "engine": "F"
+       }
+      ],
+      "requests_with_this_cause": 12
+     },
+     {
+      "kind": "leaf",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"connect\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "::ffff:7f00:1"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {},
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "context[\"src\"].isLoopback()",
+        "u2": "T",
+        "engine": "F"
+       }
+      ],
+      "requests_with_this_cause": 6
+     },
+     {
+      "kind": "refusal",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"connect\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "::ffff:10.1.2.3"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": null,
+       "errors": {},
+       "due": [],
+       "refusal": "failed to parse request / error while evaluating `_` extension function: error parsing IP address from string: We do not accept IPv4 embedded in IPv6 (e.g., ::ffff:127.0.0.1). Found: `_`"
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "refusal",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"connect\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "10.1.2.3/255.0.0.0"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": null,
+       "errors": {},
+       "due": [],
+       "refusal": "failed to parse request / error while evaluating `_` extension function: error parsing prefix: string length 9 is too large"
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "refusal",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"connect\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "10.1.2.3/08"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": null,
+       "errors": {},
+       "due": [],
+       "refusal": "failed to parse request / error while evaluating `_` extension function: error parsing prefix `_`: leading zero(s)"
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "refusal",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"pay\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "amount": {
+         "__extn": {
+          "fn": "decimal",
+          "arg": "922337203685477.5808"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": null,
+       "errors": {},
+       "due": [],
+       "refusal": "failed to parse request / error while evaluating `_` extension function: overflow when converting to decimal"
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 2
+     }
+    ],
+    "vectors": {
+     "engine": "ADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDAADDDDADDDDDDDDADDDDDDDDDDDRRRRRRRRR",
+     "u2": "ADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDAADDDDADDDDDDDDADDDDDDDDDDDRDRAARDRA",
+     "cert_k16": "ADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDADDDDDADADDDDDDDDDDDDDDDDDDAAAADDDAADDDDADDDDDDDDADDDDDDDDDDDRDRAARDRA"
+    },
+    "seconds": 3.0
+   },
+   "datetime_duration": {
+    "policies": 6,
+    "forbid": 2,
+    "entities": 4,
+    "leaf_keys": 9,
+    "index_pages": {
+     "k2": 12,
+     "k16": 8
+    },
+    "requests": 124,
+    "engine_Deny": 73,
+    "u2_Deny": 74,
+    "compared": 114,
+    "decision_mismatch": 0,
+    "u2_allow_engine_deny": 0,
+    "u2_deny_engine_allow": 0,
+    "one_side_refuses_the_request": 4,
+    "u2_crash": 4,
+    "same_decision_other_skip_set": 0,
+    "engine_requests_with_a_policy_error": 49,
+    "engine_requests_with_a_forbid_skipped_by_error": 23,
+    "engine_allow_while_a_forbid_was_skipped": 8,
+    "cert_k2_rejected": 0,
+    "cert_k2_mismatch_vs_u2": 0,
+    "cert_k2_compared_with_engine": 114,
+    "cert_k2_mismatch_vs_engine": 0,
+    "cert_k2_allow_engine_deny": 0,
+    "cert_k2_deny_engine_allow": 0,
+    "cert_k16_rejected": 0,
+    "cert_k16_mismatch_vs_u2": 0,
+    "cert_k16_compared_with_engine": 114,
+    "cert_k16_mismatch_vs_engine": 0,
+    "cert_k16_allow_engine_deny": 0,
+    "cert_k16_deny_engine_allow": 0,
+    "cert_engine_leaves_k2_compared": 114,
+    "cert_engine_leaves_k2_rejected": 0,
+    "cert_engine_leaves_k2_mismatch_vs_engine": 0,
+    "cert_engine_leaves_k16_compared": 114,
+    "cert_engine_leaves_k16_rejected": 0,
+    "cert_engine_leaves_k16_mismatch_vs_engine": 0,
+    "engine_Allow": 42,
+    "u2_Allow": 43,
+    "engine_refused": 9,
+    "u2_refused": 5,
+    "leaf": {
+     "pairs": 1026
+    },
+    "divergent_requests": 5,
+    "divergences": [
+     {
+      "kind": "crash",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"watch\"",
+       "resource": "Movie::\"m\"",
+       "context": {
+        "now": {
+         "__extn": {
+          "fn": "datetime",
+          "arg": "2025-02-30"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": null,
+       "errors": {},
+       "due": [],
+       "refusal": "failed to parse request / error while evaluating `_` extension function: invalid date: 2025-02-30"
+      },
+      "u2": {
+       "decision": "crash",
+       "errors": [],
+       "note": "request: ValueError: day is out of range for month"
+      },
+      "cert_k16": null,
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "refusal",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"watch\"",
+       "resource": "Movie::\"m\"",
+       "context": {
+        "now": {
+         "__extn": {
+          "fn": "datetime",
+          "arg": "2025-03-05T10:00:00+2400"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": null,
+       "errors": {},
+       "due": [],
+       "refusal": "failed to parse request / error while evaluating `_` extension function: invalid offset range: 240"
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "refusal",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"watch\"",
+       "resource": "Movie::\"m\"",
+       "context": {
+        "now": {
+         "__extn": {
+          "fn": "datetime",
+          "arg": "2025-03-05T10:00:00+0060"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": null,
+       "errors": {},
+       "due": [],
+       "refusal": "failed to parse request / error while evaluating `_` extension function: invalid offset range: 060"
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "refusal",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"watch\"",
+       "resource": "Movie::\"m\"",
+       "context": {
+        "now": {
+         "__extn": {
+          "fn": "datetime",
+          "arg": "0000-01-01"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {},
+       "due": [
+        "f-early"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "crash",
+       "errors": [],
+       "note": "request: ValueError: year 0 is out of range"
+      },
+      "cert_k16": null,
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "refusal",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"renew\"",
+       "resource": "Movie::\"m\"",
+       "context": {
+        "grace": {
+         "__extn": {
+          "fn": "duration",
+          "arg": "9223372036854775808ms"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": null,
+       "errors": {},
+       "due": [],
+       "refusal": "failed to parse request / error while evaluating `_` extension function: Duration overflows internal representation"
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [
+        "p-offset"
+       ],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [],
+      "requests_with_this_cause": 1
+     }
+    ],
+    "vectors": {
+     "engine": "DAADDDAADAADDDDDDDDAADAADDAAAADDAADAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAADADADADADADADADADADADADRRRDRRRRRR",
+     "u2": "DAADDDAADAADDDDDDDDAADAADDAAAADDAADAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAADADADADADADADADADADADADXDDXRRRARR",
+     "cert_k16": "DAADDDAADAADDDDDDDDAADAADDAAAADDAADAADDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDAAAAAAAAAAAAADADADADADADADADADADADADRDDRRRRARR"
+    },
+    "seconds": 2.4
+   },
+   "arith_types": {
+    "policies": 8,
+    "forbid": 3,
+    "entities": 3,
+    "leaf_keys": 10,
+    "index_pages": {
+     "k2": 16,
+     "k16": 10
+    },
+    "requests": 56,
+    "engine_Allow": 24,
+    "u2_Allow": 24,
+    "compared": 56,
+    "decision_mismatch": 0,
+    "u2_allow_engine_deny": 0,
+    "u2_deny_engine_allow": 0,
+    "one_side_refuses_the_request": 0,
+    "u2_crash": 0,
+    "same_decision_other_skip_set": 8,
+    "engine_requests_with_a_policy_error": 33,
+    "engine_requests_with_a_forbid_skipped_by_error": 28,
+    "engine_allow_while_a_forbid_was_skipped": 12,
+    "cert_k2_rejected": 0,
+    "cert_k2_mismatch_vs_u2": 0,
+    "cert_k2_compared_with_engine": 56,
+    "cert_k2_mismatch_vs_engine": 0,
+    "cert_k2_allow_engine_deny": 0,
+    "cert_k2_deny_engine_allow": 0,
+    "cert_k16_rejected": 0,
+    "cert_k16_mismatch_vs_u2": 0,
+    "cert_k16_compared_with_engine": 56,
+    "cert_k16_mismatch_vs_engine": 0,
+    "cert_k16_allow_engine_deny": 0,
+    "cert_k16_deny_engine_allow": 0,
+    "cert_engine_leaves_k2_compared": 56,
+    "cert_engine_leaves_k2_rejected": 0,
+    "cert_engine_leaves_k2_mismatch_vs_engine": 0,
+    "cert_engine_leaves_k16_compared": 56,
+    "cert_engine_leaves_k16_rejected": 0,
+    "cert_engine_leaves_k16_mismatch_vs_engine": 0,
+    "engine_Deny": 32,
+    "u2_Deny": 32,
+    "leaf": {
+     "pairs": 560,
+     "mismatches": 36
+    },
+    "divergent_requests": 16,
+    "divergences": [
+     {
+      "kind": "skip-set",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"calc\"",
+       "resource": "Thing::\"t\"",
+       "context": {
+        "a": 9223372036854775807,
+        "b": 1
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {
+        "p-sum": "integer overflow while attempting to add the values `9223372036854775807` and `1`",
+        "f-ovf": "integer overflow while attempting to multiply the values `9223372036854775807` and `2`"
+       },
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "T",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] + context[\"b\"]) > 10)",
+        "u2": "T",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 4
+     },
+     {
+      "kind": "skip-set",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"calc\"",
+       "resource": "Thing::\"t\"",
+       "context": {
+        "a": -9223372036854775808,
+        "b": 0
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {
+        "f-ovf": "integer overflow while attempting to multiply the values `-9223372036854775808` and `2`",
+        "p-neg": "integer overflow while attempting to negate the value `-9223372036854775808`"
+       },
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "((-context[\"a\"]) == context[\"b\"])",
+        "u2": "F",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 2
+     },
+     {
+      "kind": "skip-set",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"calc\"",
+       "resource": "Thing::\"t\"",
+       "context": {
+        "a": -9223372036854775808,
+        "b": -9223372036854775808
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {
+        "p-sum": "integer overflow while attempting to add the values `-9223372036854775808` and `-9223372036854775808`",
+        "f-ovf": "integer overflow while attempting to multiply the values `-9223372036854775808` and `2`",
+        "p-neg": "integer overflow while attempting to negate the value `-9223372036854775808`"
+       },
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "((-context[\"a\"]) == context[\"b\"])",
+        "u2": "F",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "F",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] + context[\"b\"]) > 10)",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 2
+     },
+     {
+      "kind": "leaf",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"name\"",
+       "resource": "Thing::\"t\"",
+       "context": {
+        "a": 9223372036854775807,
+        "b": 1
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {},
+       "due": [
+        "f-cmp"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "T",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] + context[\"b\"]) > 10)",
+        "u2": "T",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 4
+     },
+     {
+      "kind": "leaf",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"name\"",
+       "resource": "Thing::\"t\"",
+       "context": {
+        "a": -9223372036854775808,
+        "b": 0
+       }
+      },
+      "engine": {
+       "decision": "Allow",
+       "errors": {},
+       "due": [
+        "p-like"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "((-context[\"a\"]) == context[\"b\"])",
+        "u2": "F",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 2
+     },
+     {
+      "kind": "leaf",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"name\"",
+       "resource": "Thing::\"t\"",
+       "context": {
+        "a": -9223372036854775808,
+        "b": -9223372036854775808
+       }
+      },
+      "engine": {
+       "decision": "Allow",
+       "errors": {},
+       "due": [
+        "p-eqmix",
+        "p-like"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "((-context[\"a\"]) == context[\"b\"])",
+        "u2": "F",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "F",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] + context[\"b\"]) > 10)",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 2
+     }
+    ],
+    "vectors": {
+     "engine": "ADDDDDDDDDADADAAADDAADDDAADDADDDDDDDDDAAAAAAAAAAADDDAADD",
+     "u2": "ADDDDDDDDDADADAAADDAADDDAADDADDDDDDDDDAAAAAAAAAAADDDAADD",
+     "cert_k16": "ADDDDDDDDDADADAAADDAADDDAADDADDDDDDDDDAAAAAAAAAAADDDAADD"
+    },
+    "seconds": 10.0
+   },
+   "divergence_impact": {
+    "policies": 10,
+    "forbid": 4,
+    "entities": 6,
+    "leaf_keys": 9,
+    "index_pages": {
+     "k2": 20,
+     "k16": 12
+    },
+    "requests": 23,
+    "engine_Deny": 12,
+    "u2_Allow": 12,
+    "compared": 23,
+    "decision_mismatch": 9,
+    "u2_allow_engine_deny": 5,
+    "u2_deny_engine_allow": 4,
+    "one_side_refuses_the_request": 0,
+    "u2_crash": 0,
+    "same_decision_other_skip_set": 2,
+    "engine_requests_with_a_policy_error": 11,
+    "engine_requests_with_a_forbid_skipped_by_error": 5,
+    "engine_allow_while_a_forbid_was_skipped": 5,
+    "cert_k2_rejected": 0,
+    "cert_k2_mismatch_vs_u2": 0,
+    "cert_k2_compared_with_engine": 23,
+    "cert_k2_mismatch_vs_engine": 9,
+    "cert_k2_allow_engine_deny": 5,
+    "cert_k2_deny_engine_allow": 4,
+    "cert_k16_rejected": 0,
+    "cert_k16_mismatch_vs_u2": 0,
+    "cert_k16_compared_with_engine": 23,
+    "cert_k16_mismatch_vs_engine": 9,
+    "cert_k16_allow_engine_deny": 5,
+    "cert_k16_deny_engine_allow": 4,
+    "cert_engine_leaves_k2_compared": 23,
+    "cert_engine_leaves_k2_rejected": 0,
+    "cert_engine_leaves_k2_mismatch_vs_engine": 0,
+    "cert_engine_leaves_k16_compared": 23,
+    "cert_engine_leaves_k16_rejected": 0,
+    "cert_engine_leaves_k16_mismatch_vs_engine": 0,
+    "engine_Allow": 11,
+    "u2_Deny": 11,
+    "leaf": {
+     "pairs": 207,
+     "mismatches": 19
+    },
+    "divergent_requests": 15,
+    "divergences": [
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"sum\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "a": 9223372036854775807,
+        "b": 1
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {
+        "p-sum": "integer overflow while attempting to add the values `9223372036854775807` and `1`"
+       },
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "T",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] + context[\"b\"]) > 10)",
+        "u2": "T",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"dbl\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "a": 9223372036854775807
+       }
+      },
+      "engine": {
+       "decision": "Allow",
+       "errors": {
+        "f-dbl": "integer overflow while attempting to multiply the values `9223372036854775807` and `2`"
+       },
+       "due": [
+        "allow-rest"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "T",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"neg\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "a": -9223372036854775808
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {
+        "p-neg": "integer overflow while attempting to negate the value `-9223372036854775808`"
+       },
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "((-context[\"a\"]) > 0)",
+        "u2": "T",
+        "engine": "E"
+       },
+       {
+        "leaf": "((context[\"a\"] * 2) > 100)",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"exact\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "192.168.1.7/24"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {},
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "(context[\"src\"] == ip(\"192.168.1.0/24\"))",
+        "u2": "T",
+        "engine": "F"
+       },
+       {
+        "leaf": "context[\"src\"].isInRange(ip(\"10.0.0.0/255.0.0.0\"))",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "leaf",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"exact\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "192.168.1.0/24"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Allow",
+       "errors": {},
+       "due": [
+        "p-exact"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "context[\"src\"].isInRange(ip(\"10.0.0.0/255.0.0.0\"))",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 4
+     },
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"mapped\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "::ffff:7f00:1"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Allow",
+       "errors": {},
+       "due": [
+        "allow-rest"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "context[\"src\"].isInRange(ip(\"10.0.0.0/255.0.0.0\"))",
+        "u2": "F",
+        "engine": "E"
+       },
+       {
+        "leaf": "context[\"src\"].isLoopback()",
+        "u2": "T",
+        "engine": "F"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"lit\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "10.1.2.3"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Allow",
+       "errors": {
+        "f-lit": "error while evaluating `ipaddr` extension function: error parsing prefix: string length 9 is too large"
+       },
+       "due": [
+        "allow-rest"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "context[\"src\"].isInRange(ip(\"10.0.0.0/255.0.0.0\"))",
+        "u2": "T",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "skip-set",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"lit\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "src": {
+         "__extn": {
+          "fn": "ip",
+          "arg": "11.0.0.1"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Allow",
+       "errors": {
+        "f-lit": "error while evaluating `ipaddr` extension function: error parsing prefix: string length 9 is too large"
+       },
+       "due": [
+        "allow-rest"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "context[\"src\"].isInRange(ip(\"10.0.0.0/255.0.0.0\"))",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"dec\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "amount": {
+         "__extn": {
+          "fn": "decimal",
+          "arg": "10.5"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {
+        "p-dec": "error while evaluating `decimal` extension function: overflow when converting to decimal"
+       },
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "context[\"amount\"].lessThan(decimal(\"922337203685477.5808\"))",
+        "u2": "T",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"off\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "now": {
+         "__extn": {
+          "fn": "datetime",
+          "arg": "2025-03-01"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {
+        "p-off": "error while evaluating `datetime` extension function: invalid offset range: 240"
+       },
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Allow",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Allow",
+      "leaves_that_differ": [
+       {
+        "leaf": "(context[\"now\"] < datetime(\"2025-03-05T10:00:00+2400\"))",
+        "u2": "T",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "skip-set",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"off\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "now": {
+         "__extn": {
+          "fn": "datetime",
+          "arg": "2025-03-09"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Deny",
+       "errors": {
+        "p-off": "error while evaluating `datetime` extension function: invalid offset range: 240"
+       },
+       "due": [],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "(context[\"now\"] < datetime(\"2025-03-05T10:00:00+2400\"))",
+        "u2": "F",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     },
+     {
+      "kind": "decision",
+      "request": {
+       "principal": "User::\"a\"",
+       "action": "Action::\"dur\"",
+       "resource": "Host::\"h\"",
+       "context": {
+        "grace": {
+         "__extn": {
+          "fn": "duration",
+          "arg": "1d"
+         }
+        }
+       }
+      },
+      "engine": {
+       "decision": "Allow",
+       "errors": {
+        "f-dur": "error while evaluating `duration` extension function: Duration overflows internal representation"
+       },
+       "due": [
+        "allow-rest"
+       ],
+       "refusal": null
+      },
+      "u2": {
+       "decision": "Deny",
+       "errors": [],
+       "note": ""
+      },
+      "cert_k16": "Deny",
+      "leaves_that_differ": [
+       {
+        "leaf": "(context[\"grace\"] < duration(\"9223372036854775808ms\"))",
+        "u2": "T",
+        "engine": "E"
+       }
+      ],
+      "requests_with_this_cause": 1
+     }
+    ],
+    "vectors": {
+     "engine": "DADADADADDADADAAADDDDAA",
+     "u2": "AADDDAAADAADDDADAADADDA",
+     "cert_k16": "AADDDAAADAADDDADAADADDA"
+    },
+    "seconds": 1.5
+   }
+  },
+  "total": {
+   "policies": 52,
+   "forbid": 21,
+   "entities": 52,
+   "leaf_keys": 53,
+   "requests": 809,
+   "engine_Allow": 264,
+   "u2_Allow": 269,
+   "compared": 790,
+   "decision_mismatch": 9,
+   "u2_allow_engine_deny": 5,
+   "u2_deny_engine_allow": 4,
+   "one_side_refuses_the_request": 9,
+   "u2_crash": 4,
+   "same_decision_other_skip_set": 10,
+   "engine_requests_with_a_policy_error": 369,
+   "engine_requests_with_a_forbid_skipped_by_error": 274,
+   "engine_allow_while_a_forbid_was_skipped": 114,
+   "cert_k2_rejected": 0,
+   "cert_k2_mismatch_vs_u2": 0,
+   "cert_k2_compared_with_engine": 790,
+   "cert_k2_mismatch_vs_engine": 9,
+   "cert_k2_allow_engine_deny": 5,
+   "cert_k2_deny_engine_allow": 4,
+   "cert_k16_rejected": 0,
+   "cert_k16_mismatch_vs_u2": 0,
+   "cert_k16_compared_with_engine": 790,
+   "cert_k16_mismatch_vs_engine": 9,
+   "cert_k16_allow_engine_deny": 5,
+   "cert_k16_deny_engine_allow": 4,
+   "cert_engine_leaves_k2_compared": 790,
+   "cert_engine_leaves_k2_rejected": 0,
+   "cert_engine_leaves_k2_mismatch_vs_engine": 0,
+   "cert_engine_leaves_k16_compared": 790,
+   "cert_engine_leaves_k16_rejected": 0,
+   "cert_engine_leaves_k16_mismatch_vs_engine": 0,
+   "engine_Deny": 527,
+   "u2_Deny": 529,
+   "divergent_requests": 59,
+   "leaf_pairs": 6308,
+   "leaf_mismatches": 73,
+   "engine_refused": 18,
+   "u2_refused": 9
+  },
+  "cases": 1084,
+  "mismatches": 52
+ },
+ "findings": [
+  "Engine parity: on 1522/1522 requests of the 11 official sets the real engine (cedar-policy-cli 4.15.0, mode plain) and the U2 interpreter agree on the decision except in 0 cases, on the set of erroring policies except in 0 and on the determining policies except in 0; Cert-Hier differs from the engine on 0 (k=2) and 0 (k=16) requests, 0 certificates rejected.",
+  "Shipped expected decisions: 72/72 with the upstream invocation, 72/72 in mode plain, 60/72 when --schema is passed for every set, 55/72 with no schema at all.",
+  "The U2 error figures recounted from the engine's own -v output (mode plain): 202 requests with a policy error (U2: 202), 128 with a forbid skipped by an error (U2: 128), 27 of them still Allow (U2: 27).",
+  "Under the shipped schema: of the 27 Allow-with-a-skipped-forbid requests the engine refuses 27 (exit 1) and decides 0 Allow / 0 Deny; the request itself (schema, empty entities file) is refused for 27 and accepted for 0.  Of the 128 requests with a skipped forbid the request is refused for 128 and accepted for 0.",
+  "Schema mode refuses 1093/1522 requests (exit 1, neither ALLOW nor DENY): action_not_in_schema 197, context_has_undeclared_attribute 180, context_lacks_required_attribute 96, entities_do_not_conform_to_schema 318, principal_type_not_valid_for_action 40, resource_type_not_valid_for_action 262; --request-validation false turns only 302 of them into decisions (context and action checks are part of schema-based parsing, not of request validation).",
+  "Error reporting of the binary: a policy that errors does not change the exit code (0 = ALLOW, 2 = DENY; here exit 0 with a skipped forbid); the skipped policy is named on stdout also without -v; exit 1 with a diagnostic on stdout means nothing was decided.",
+  "Shipped data that the engine rejects under the shipped schema: the entities of document_cloud, github_example do not conform (upstream run.sh omits --schema for exactly these sets).",
+  "Line endings: 109/109 example files of this Windows checkout have CRLF; the engine refuses the checked-out policy file of sales_orgs_templated (a raw CR inside a string literal is 'not a valid escape'), and accepts the LF bytes of the git blob.  Policy text must be normalised before it is hashed or run.",
+  "Dropping the schema without making types explicit changes 180 of 1522 decisions (entity references, extension values and action groups live in the schema).",
+  "Leaf parity: 0 mismatches on 13935 (leaf, request) pairs of the official sets (110 leaf keys) between the U2 leaf evaluator and `cedar evaluate`.",
+  "Extended probes: 34 of 275 expressions evaluate differently in the U2 evaluator and in the engine (ip 10, decimal 5, datetime 5, duration 4, long 9, types 0, like 1, tags 0); 7 raise a non-Cedar exception in U2.",
+  "Extended policy sets: 809 requests; decision differs on 9 of 790 compared (5 U2 Allow / engine Deny, 4 U2 Deny / engine Allow), same decision with another set of skipped policies on 10, one side refuses the request on 9, U2 crashes on 4; Cert-Hier (U2 leaves) differs from the engine on 9 of 790 (k=16) and never from the U2 interpreter (0 mismatches); leaf pairs differing 73/6308.",
+  "With the leaves evaluated by the real engine, Cert-Hier matches the engine on 790/790 (k=16) and 790/790 (k=2) extended requests, 0 certificates rejected: every divergence comes from the leaf evaluator, none from the compilation DUP[DO[...]] or from the T/F split.",
+  "Official sets and the divergent features: ip: no set; decimal: no set; datetime: streaming_service; duration: streaming_service; long arithmetic: no set -- and 0 leaf mismatches there, so the U2 figures are unaffected."
+ ]
+}

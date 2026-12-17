@@ -1,0 +1,681 @@
+{
+ "audit": "a3",
+ "target": "u7",
+ "checks": 134,
+ "passed": 134,
+ "findings": [],
+ "check_list": [
+  {
+   "key": "T-lean-main",
+   "ok": true,
+   "title": "main results mechanized: \"24\" (main)"
+  },
+  {
+   "key": "T-lean-theorems",
+   "ok": true,
+   "title": "theorems of the development (complete audit): \"875\" (main)"
+  },
+  {
+   "key": "T-lean-defs",
+   "ok": true,
+   "title": "definitions: \"525\" (main)"
+  },
+  {
+   "key": "T-lean-lines",
+   "ok": true,
+   "title": "lines of the theorem modules: \"13,871\" (main)"
+  },
+  {
+   "key": "T-lean-axfree",
+   "ok": true,
+   "title": "axiom-free theorems: \"39\" (main)"
+  },
+  {
+   "key": "T-parity-golden",
+   "ok": true,
+   "title": "golden checks: \"42,570\" (main)"
+  },
+  {
+   "key": "T-parity-u5c",
+   "ok": true,
+   "title": "u5c checks: \"11,342\" (main)"
+  },
+  {
+   "key": "T-fourway",
+   "ok": true,
+   "title": "four-way certificates: \"2,422\" (main)"
+  },
+  {
+   "key": "T-rfc-iter",
+   "ok": true,
+   "title": "RFC 9162 iterative cases: \"5,408\" (main)"
+  },
+  {
+   "key": "T-pair-kro",
+   "ok": true,
+   "title": "half-read pair cuts: \"90 of 324\" (main)"
+  },
+  {
+   "key": "T-pair-ne",
+   "ok": true,
+   "title": "half-read pair cuts with E != V: \"36\" (main)"
+  },
+  {
+   "key": "T-boundary-abs",
+   "ok": true,
+   "title": "false Permits with a boundary (abstract): \"54.1%\" (main)"
+  },
+  {
+   "key": "T-boundary-na",
+   "ok": true,
+   "title": "false NotApplicable with a boundary: \"23.8%\" (main)"
+  },
+  {
+   "key": "T-iam-single",
+   "ok": true,
+   "title": "IAM single-policy trap: \"25.5%\" (main)"
+  },
+  {
+   "key": "T-iam-ident",
+   "ok": true,
+   "title": "IAM identity trap: \"21.6%\" (main)"
+  },
+  {
+   "key": "T-iam-zero",
+   "ok": true,
+   "title": "zero-page Denies: \"2,590 of the 5,157\" (main)"
+  },
+  {
+   "key": "T-iam-refut",
+   "ok": true,
+   "title": "refutation share: \"47.2%\" (main)"
+  },
+  {
+   "key": "T-iam-refut-pages",
+   "ok": true,
+   "title": "refutation pages: \"1.35\" (main)"
+  },
+  {
+   "key": "T-iam-wit-pages",
+   "ok": true,
+   "title": "witness pages: \"4.14\" (main)"
+  },
+  {
+   "key": "T-trap-km",
+   "ok": true,
+   "title": "K-Market trap: \"112 of 1,000\" (main)"
+  },
+  {
+   "key": "T-trap-max",
+   "ok": true,
+   "title": "trap maximum: \"11.2%\" (main)"
+  },
+  {
+   "key": "T-bf-abs",
+   "ok": true,
+   "title": "bag-free share (abstract): \"99.6%\" (main)"
+  },
+  {
+   "key": "T-bf-count",
+   "ok": true,
+   "title": "bag-free count: \"4,109 of 4,125\" (main)"
+  },
+  {
+   "key": "T-ro-count",
+   "ok": true,
+   "title": "key-read-once count: \"3,085\" (main)"
+  },
+  {
+   "key": "T-ro-pct",
+   "ok": true,
+   "title": "key-read-once share: \"74.8%\" (main)"
+  },
+  {
+   "key": "T-not-enum",
+   "ok": true,
+   "title": "cuts not enumerable: \"10\" (main)"
+  },
+  {
+   "key": "T-certopt",
+   "ok": true,
+   "title": "CERT* attains OPT: \"47 of 52\" (main)"
+  },
+  {
+   "key": "T-certopt-worst",
+   "ok": true,
+   "title": "CERT* worst gap: \"0.64%\" (main)"
+  },
+  {
+   "key": "T-s1h-w1",
+   "ok": true,
+   "title": "S1H on W1: \"51 of 52\" (main)"
+  },
+  {
+   "key": "T-s1-gap-med",
+   "ok": true,
+   "title": "S1 median gap: \"2.1%\" (main)"
+  },
+  {
+   "key": "T-s1-gap-it",
+   "ok": true,
+   "title": "S1 gap on iTrust: \"33.3%\" (main)"
+  },
+  {
+   "key": "T-s1d-gap-it",
+   "ok": true,
+   "title": "S1D gap on iTrust: \"2.3%\" (main)"
+  },
+  {
+   "key": "T-opt-lb",
+   "ok": true,
+   "title": "OPT - LB: \"1.02\" (main)"
+  },
+  {
+   "key": "T-opt-lb-idx",
+   "ok": true,
+   "title": "OPT - LB, index part: \"0.30\" (main)"
+  },
+  {
+   "key": "T-pad-km",
+   "ok": true,
+   "title": "padded bytes K-Market: \"3,541 to 4,704\" (main)"
+  },
+  {
+   "key": "T-pad-gpms",
+   "ok": true,
+   "title": "padded bytes GPMS: \"82,728 to 40,558\" (main)"
+  },
+  {
+   "key": "T-e3-ratio",
+   "ok": true,
+   "title": "S1 + deletion on the gadgets: \"4.8%\" (main)"
+  },
+  {
+   "key": "T-e3-completions",
+   "ok": true,
+   "title": "exact-stop completions: \"65,536\" (main)"
+  },
+  {
+   "key": "T-e3-exact",
+   "ok": true,
+   "title": "exact-stop seconds: \"26.7\" (main)"
+  },
+  {
+   "key": "T-e10-invalid",
+   "ok": true,
+   "title": "forged obligation claims rejected: \"52,180\" (main)"
+  },
+  {
+   "key": "T-e10-honest",
+   "ok": true,
+   "title": "honest certificates: \"18,012\" (main)"
+  },
+  {
+   "key": "T-e10-donly",
+   "ok": true,
+   "title": "decision-only accepted: \"9,006\" (main)"
+  },
+  {
+   "key": "T-e10-unauth",
+   "ok": true,
+   "title": "duties unauthenticated: \"6,777\" (main)"
+  },
+  {
+   "key": "T-gpms-u1",
+   "ok": true,
+   "title": "GPMS extra pages: \"47.6%\" (main)"
+  },
+  {
+   "key": "T-gpms-a",
+   "ok": true,
+   "title": "GPMS with the convention: \"10.6%\" (main)"
+  },
+  {
+   "key": "T-gpms-extra",
+   "ok": true,
+   "title": "GPMS extra pages, absolute: \"4.543\" (main)"
+  },
+  {
+   "key": "T-gpms-quote",
+   "ok": true,
+   "title": "GPMS quoted share: \"77.7%\" (main)"
+  },
+  {
+   "key": "T-rulel",
+   "ok": true,
+   "title": "rule L checks: \"2,195,797\" (main)"
+  },
+  {
+   "key": "T-ob-km",
+   "ok": true,
+   "title": "obligation pages K-Market: \"0.000\" (main)"
+  },
+  {
+   "key": "T-uci-events",
+   "ok": true,
+   "title": "UCI events: \"715,651\" (main)"
+  },
+  {
+   "key": "T-uci-pages",
+   "ok": true,
+   "title": "UCI pages: \"180,446\" (main)"
+  },
+  {
+   "key": "T-uci-p50",
+   "ok": true,
+   "title": "UCI p50 dirty: \"0.48%\" (main)"
+  },
+  {
+   "key": "T-uci-p99",
+   "ok": true,
+   "title": "UCI p99 dirty: \"6.20%\" (main)"
+  },
+  {
+   "key": "T-uci-saving",
+   "ok": true,
+   "title": "UCI saving: \"233.4\" (main)"
+  },
+  {
+   "key": "T-iamtrail-saving",
+   "ok": true,
+   "title": "IAMTrail saving: \"306.7\" (main)"
+  },
+  {
+   "key": "T-uci-changed",
+   "ok": true,
+   "title": "UCI changed share: \"21.6%\" (main)"
+  },
+  {
+   "key": "T-e8-online",
+   "ok": true,
+   "title": "as-of online error: \"10.87%\" (main)"
+  },
+  {
+   "key": "T-e8-oneaxis",
+   "ok": true,
+   "title": "one-axis error: \"2.25%\" (main)"
+  },
+  {
+   "key": "T-e8-certs",
+   "ok": true,
+   "title": "as-of certificates: \"9,000\" (main)"
+  },
+  {
+   "key": "T-e8-changed",
+   "ok": true,
+   "title": "as-of decisions changed later: \"965 (10.72%)\" (main)"
+  },
+  {
+   "key": "T-wan-configs",
+   "ok": true,
+   "title": "WAN configurations: \"396\" (main)"
+  },
+  {
+   "key": "T-wan-requests",
+   "ok": true,
+   "title": "WAN requests: \"47,520\" (main)"
+  },
+  {
+   "key": "T-wan-rtt",
+   "ok": true,
+   "title": "RTT median: \"28.6 ms\" (main)"
+  },
+  {
+   "key": "T-wan-rtt-ci",
+   "ok": true,
+   "title": "RTT CI: \"28.49-28.84\" (main)"
+  },
+  {
+   "key": "T-tier-saving",
+   "ok": true,
+   "title": "saving per cached level: \"25.9 ms\" (main)"
+  },
+  {
+   "key": "T-tier-checks",
+   "ok": true,
+   "title": "tier law checks: \"29,068\" (main)"
+  },
+  {
+   "key": "T-lazy",
+   "ok": true,
+   "title": "lazy connection saving: \"67%\" (main)"
+  },
+  {
+   "key": "T-hyb-it10",
+   "ok": true,
+   "title": "HYB on iTrust-10: \"2.2 ms\" (main)"
+  },
+  {
+   "key": "T-oneshot-it10",
+   "ok": true,
+   "title": "one-shot on iTrust-10: \"27.1 ms\" (main)"
+  },
+  {
+   "key": "T-tls-cold",
+   "ok": true,
+   "title": "fresh TLS: \"95.6 ms\" (main)"
+  },
+  {
+   "key": "T-hyb-best",
+   "ok": true,
+   "title": "HYB fastest: \"nine of the 11\" (main)"
+  },
+  {
+   "key": "T-e5-pull",
+   "ok": true,
+   "title": "compressed pull span: \"162-306 ms\" (main)"
+  },
+  {
+   "key": "T-e5-bundle",
+   "ok": true,
+   "title": "bundle span: \"169-282 ms\" (main)"
+  },
+  {
+   "key": "X-laptop-peak",
+   "ok": true,
+   "title": "the laptop peak quoted in Section 9.7 is measured under the condition the paragraph states (an epoch every second), as in ESM Table S14"
+  },
+  {
+   "key": "T-conc-requests",
+   "ok": true,
+   "title": "requests without a rejected certificate: \"14.4 million\" (main)"
+  },
+  {
+   "key": "T-conc-pub1",
+   "ok": true,
+   "title": "publication with one reader: \"6.9 ms\" (main)"
+  },
+  {
+   "key": "T-conc-pub32",
+   "ok": true,
+   "title": "publication with 32 readers: \"26.9 ms\" (main)"
+  },
+  {
+   "key": "T-conc-vm",
+   "ok": true,
+   "title": "VM peak: \"7,519\" (main)"
+  },
+  {
+   "key": "X-ratio-span",
+   "ok": true,
+   "title": "the throughput ratio over Balana quoted for the virtual machine is the span at the stated condition (an epoch every second), as in ESM Table S14"
+  },
+  {
+   "key": "T-conc-swap",
+   "ok": true,
+   "title": "Balana epochs published: \"six and four of nine epochs\" (main)"
+  },
+  {
+   "key": "T-conc-p50",
+   "ok": true,
+   "title": "VM median latency span: \"250.8-264.6\" (main)"
+  },
+  {
+   "key": "T-conc-p99",
+   "ok": true,
+   "title": "VM p99 at 32 readers: \"57.8 ms\" (main)"
+  },
+  {
+   "key": "T-conc-wait",
+   "ok": true,
+   "title": "wait share: \"55% at four readers to 93%\" (main)"
+  },
+  {
+   "key": "T-conc-gc",
+   "ok": true,
+   "title": "longest GC pause: \"8.6 ms\" (main)"
+  },
+  {
+   "key": "T-mg1-sim",
+   "ok": true,
+   "title": "interruption model fit: \"1.00-1.11\" (main)"
+  },
+  {
+   "key": "T-mg1-vac",
+   "ok": true,
+   "title": "vacation model error: \"2.42-93.46\" (main)"
+  },
+  {
+   "key": "T-a1-uci",
+   "ok": true,
+   "title": "UCI sizes: \"from 240 to one\" (main)"
+  },
+  {
+   "key": "T-a1-it40",
+   "ok": true,
+   "title": "iTrust-40 sizes: \"from 121 to four\" (main)"
+  },
+  {
+   "key": "T-a1-gpms-req",
+   "ok": true,
+   "title": "GPMS request bits: \"1.40 bits\" (main)"
+  },
+  {
+   "key": "T-cap-bytes",
+   "ok": true,
+   "title": "token cap bytes: \"12,456 padded bytes against 87,586\" (main)"
+  },
+  {
+   "key": "T-cap-ratio",
+   "ok": true,
+   "title": "token cap ratio: \"7.0 times\" (main)"
+  },
+  {
+   "key": "T-pir-shapes",
+   "ok": true,
+   "title": "PIR configurations: \"29 configurations\" (main)"
+  },
+  {
+   "key": "T-pir-cgo",
+   "ok": true,
+   "title": "C over Go: \"6.23 times\" (main)"
+  },
+  {
+   "key": "T-pir-hint",
+   "ok": true,
+   "title": "hint span: \"0.56-158.1 MiB\" (main)"
+  },
+  {
+   "key": "T-ver-honest",
+   "ok": true,
+   "title": "honest frames: \"28,210\" (main)"
+  },
+  {
+   "key": "T-ver-mut",
+   "ok": true,
+   "title": "adversarial mutants: \"719,609\" (main)"
+  },
+  {
+   "key": "T-ver-valid",
+   "ok": true,
+   "title": "valid mutants: \"56,791\" (main)"
+  },
+  {
+   "key": "T-ver-ed",
+   "ok": true,
+   "title": "Ed25519 vectors: \"2,297\" (main)"
+  },
+  {
+   "key": "T-ver-rfc",
+   "ok": true,
+   "title": "RFC 9162 cases: \"4,094\" (main)"
+  },
+  {
+   "key": "T-xplat",
+   "ok": true,
+   "title": "cross-platform verdict lines: \"29,213\" (main)"
+  },
+  {
+   "key": "T-iam-policies",
+   "ok": true,
+   "title": "IAM policies: \"1,729\" (main)"
+  },
+  {
+   "key": "T-iam-statements",
+   "ok": true,
+   "title": "IAM statements: \"10,145\" (main)"
+  },
+  {
+   "key": "T-cedar-req",
+   "ok": true,
+   "title": "Cedar requests: \"1,522\" (main)"
+  },
+  {
+   "key": "T-cedar-pairs",
+   "ok": true,
+   "title": "Cedar leaf pairs: \"13,935\" (main)"
+  },
+  {
+   "key": "T-iam-evals",
+   "ok": true,
+   "title": "IAM evaluations: \"110,896\" (main)"
+  },
+  {
+   "key": "T-uci-users",
+   "ok": true,
+   "title": "UCI users: \"17,607\" (main)"
+  },
+  {
+   "key": "T-iamtrail-commits",
+   "ok": true,
+   "title": "IAMTrail commits: \"8,602\" (main)"
+  },
+  {
+   "key": "T-itrust40-rules",
+   "ok": true,
+   "title": "iTrust-40 rules: \"2,560\" (main)"
+  },
+  {
+   "key": "T-sv-configs",
+   "ok": true,
+   "title": "split-view configurations: \"ten verifier configurations\" (main)"
+  },
+  {
+   "key": "X-setup-vpn",
+   "ok": true,
+   "title": "the setup paragraph discloses what the discussion states about the wide-area path (Wi-Fi and a VPN tunnel)"
+  },
+  {
+   "key": "X-validity-synthetic-requests",
+   "ok": true,
+   "title": "the threats-to-validity paragraph names every synthetic request set: the UCI query instants and the IAM requests of W4"
+  },
+  {
+   "key": "X-fourway-fa-label",
+   "ok": true,
+   "title": "ESM Table S5 names its first-applicable group by what it holds (the store with and without the flag)"
+  },
+  {
+   "key": "X-fourway-pair-label",
+   "ok": true,
+   "title": "ESM Table S5 names its two-key group by what it holds (stores with two-key atoms)"
+  },
+  {
+   "key": "S-parity-total",
+   "ok": true,
+   "title": "main Table 5, total row recomputed from E1"
+  },
+  {
+   "key": "T-parity-runs",
+   "ok": true,
+   "title": "Table 5 caption, certificate runs: \"54,000 of 54,000 runs\" (main)"
+  },
+  {
+   "key": "S-e2",
+   "ok": true,
+   "title": "ESM Table S10 (E2) recomputed"
+  },
+  {
+   "key": "S-cedar",
+   "ok": true,
+   "title": "ESM Table S12 (Cedar) recomputed"
+  },
+  {
+   "key": "S-conc",
+   "ok": true,
+   "title": "ESM Table S14 (concurrency) recomputed"
+  },
+  {
+   "key": "S-sched",
+   "ok": true,
+   "title": "ESM Table S15 (run queue) recomputed"
+  },
+  {
+   "key": "S-a1",
+   "ok": true,
+   "title": "ESM Table S16 (A1) recomputed"
+  },
+  {
+   "key": "S-pir",
+   "ok": true,
+   "title": "ESM Table S17 (PIR) recomputed"
+  },
+  {
+   "key": "S-e7",
+   "ok": true,
+   "title": "ESM Table S18 (E7) recomputed"
+  },
+  {
+   "key": "S-e8",
+   "ok": true,
+   "title": "ESM Table S19 (E8) recomputed"
+  },
+  {
+   "key": "S-leanparity",
+   "ok": true,
+   "title": "ESM Table S4 (Lean conformance) recomputed"
+  },
+  {
+   "key": "S-fourway",
+   "ok": true,
+   "title": "ESM Table S5 (four-way) recomputed"
+  },
+  {
+   "key": "S-catalog",
+   "ok": true,
+   "title": "ESM Table S3 (catalogue entries and theorems per group) recomputed"
+  },
+  {
+   "key": "L-letter-core",
+   "ok": true,
+   "title": "the cover letter repeats the key numbers of the manuscript"
+  },
+  {
+   "key": "L-letter-theorems",
+   "ok": true,
+   "title": "the theorem count of the cover letter equals the complete audit"
+  },
+  {
+   "key": "T-v22-family",
+   "ok": true,
+   "title": "new A4 family size (main): \"2,952\" (main)"
+  },
+  {
+   "key": "T-v22-pairs",
+   "ok": true,
+   "title": "pairs of one epoch (ESM): \"3,936\" (esm)"
+  },
+  {
+   "key": "T-v22-bundles",
+   "ok": true,
+   "title": "A4 bundles (ESM): \"13,312\" (esm)"
+  },
+  {
+   "key": "T-v22-stores",
+   "ok": true,
+   "title": "A4 stores (ESM): \"123\" (esm)"
+  },
+  {
+   "key": "T-v22-quorum",
+   "ok": true,
+   "title": "quorum grid (ESM): \"168\" (esm)"
+  },
+  {
+   "key": "V-v22-pass",
+   "ok": true,
+   "title": "the WIRE v2.2 campaign passed (results/u7_v22_verification.json)"
+  }
+ ],
+ "peak_one_second": 39084.1,
+ "peak_all_periods": 39693.4
+}

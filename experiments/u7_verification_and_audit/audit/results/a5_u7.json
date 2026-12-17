@@ -1,0 +1,743 @@
+{
+ "audit": "a5",
+ "target": "u7",
+ "checks": 18,
+ "passed": 18,
+ "findings": [],
+ "check_list": [
+  {
+   "key": "pages_rendered",
+   "ok": true,
+   "title": "info",
+   "value": 58
+  },
+  {
+   "key": "V-outside",
+   "ok": true,
+   "title": "no text outside the page margins"
+  },
+  {
+   "key": "V-overlaps",
+   "ok": true,
+   "title": "no overlapping text lines"
+  },
+  {
+   "key": "V-tiny-fonts",
+   "ok": true,
+   "title": "no text smaller than 5 pt on any page (figure labels included)"
+  },
+  {
+   "key": "V-looked-at",
+   "ok": true,
+   "title": "every page that must be looked at has a reviewer note (all pages)"
+  },
+  {
+   "key": "P-em-dash",
+   "ok": true,
+   "title": "prose: no em dash (academic-humanizer)"
+  },
+  {
+   "key": "P-AI-vocabulary",
+   "ok": true,
+   "title": "prose: no AI vocabulary (academic-humanizer)"
+  },
+  {
+   "key": "P-boilerplate-emphasis",
+   "ok": true,
+   "title": "prose: no boilerplate emphasis (academic-humanizer)"
+  },
+  {
+   "key": "P-formulaic-opener",
+   "ok": true,
+   "title": "prose: no formulaic opener (academic-humanizer)"
+  },
+  {
+   "key": "P-vague-hedge",
+   "ok": true,
+   "title": "prose: no vague hedge (academic-humanizer)"
+  },
+  {
+   "key": "P-empty-intensifier",
+   "ok": true,
+   "title": "prose: no empty intensifier (academic-humanizer)"
+  },
+  {
+   "key": "P-novelty-padding",
+   "ok": true,
+   "title": "prose: no novelty padding (academic-humanizer)"
+  },
+  {
+   "key": "P-significance-hype",
+   "ok": true,
+   "title": "prose: no significance hype (academic-humanizer)"
+  },
+  {
+   "key": "P-verb-stronger-than-the-evidence",
+   "ok": true,
+   "title": "prose: no verb stronger than the evidence (academic-humanizer)"
+  },
+  {
+   "key": "P-colloquial-or-tautological-phrase",
+   "ok": true,
+   "title": "prose: no colloquial or tautological phrase (academic-humanizer)"
+  },
+  {
+   "key": "P-consecutive-connectives",
+   "ok": true,
+   "title": "prose: no consecutive connectives (academic-humanizer)"
+  },
+  {
+   "key": "P-long-sentences",
+   "ok": true,
+   "title": "prose: no sentence of more than 50 words outside formal statements (layer 2.11)"
+  },
+  {
+   "key": "sentences_over_45_words",
+   "ok": true,
+   "title": "info",
+   "value": 74
+  }
+ ],
+ "metrics": [
+  {
+   "doc": "main",
+   "page": 1,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 2,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 3,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 4,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 5,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 6,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 7,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 8,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 9,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 10,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 11,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 12,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 13,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 14,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 15,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 16,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 17,
+   "spans": 39,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 5.74,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 18,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 19,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 20,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 21,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 22,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 23,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 24,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 25,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 26,
+   "spans": 30,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 5.79,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 27,
+   "spans": 33,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 6.09,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 28,
+   "spans": 56,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 5.89,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 29,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 30,
+   "spans": 52,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 6.09,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 31,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 32,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 33,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "main",
+   "page": 34,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 1,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 2,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 3,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 4,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 5,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 6,
+   "spans": 32,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": true,
+   "smallest_font_pt": 6.09,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 7,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 8,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 9,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 10,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 11,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 12,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 13,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 14,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 15,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 16,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 17,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 18,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 19,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 20,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 21,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 22,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": true,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "esm",
+   "page": 23,
+   "spans": 0,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": null,
+   "images_or_drawings": 1
+  },
+  {
+   "doc": "letter",
+   "page": 1,
+   "spans": 73,
+   "outside": 0,
+   "overlaps": 0,
+   "figure_or_float": false,
+   "figure": false,
+   "smallest_font_pt": 11.0,
+   "images_or_drawings": 0
+  }
+ ],
+ "prose_hits": [],
+ "long_sentences": []
+}

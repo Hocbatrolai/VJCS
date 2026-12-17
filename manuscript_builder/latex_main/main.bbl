@@ -1,0 +1,247 @@
+\begin{thebibliography}{10}
+
+\bibitem{oasis13}
+{OASIS}, e{X}tensible {A}ccess {C}ontrol {M}arkup {L}anguage ({XACML})
+  {V}ersion 3.0, OASIS Standard (January, 2013),
+  \newline\url{http://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html}.
+
+\bibitem{cutler24}
+J.~W. Cutler, C.~Disselkoen, A.~Eline {\em et~al.}, {Cedar}: A new language for
+  expressive, fast, safe, and analyzable authorization, {\em Proc. ACM Program.
+  Lang.} {\bf 8}(OOPSLA1)  (2024)  670--697.
+
+\bibitem{pang19}
+R.~Pang, R.~C{\'a}ceres, M.~Burrows {\em et~al.}, {Zanzibar}: {Google}'s
+  consistent, global authorization system, in {\em Proc. USENIX Annual
+  Technical Conf. (USENIX ATC '19)\/},  (USENIX Association, 2019), pp. 33--46.
+
+\bibitem{jensen94}
+C.~S. Jensen, M.~D. Soo and R.~T. Snodgrass, Unifying temporal data models via
+  a conceptual model, {\em Inf. Syst.} {\bf 19}(7)  (1994)  513--547.
+
+\bibitem{crampton15}
+J.~Crampton, C.~Morisset and N.~Zannone, On missing attributes in access
+  control: Non-deterministic and probabilistic attribute retrieval, in {\em
+  Proc. ACM Symp. Access Control Models and Technologies (SACMAT '15)\/},
+  (ACM, 2015), pp. 99--109.
+
+\bibitem{morisset19}
+C.~Morisset, T.~A.~C. Willemse and N.~Zannone, A framework for the extended
+  evaluation of {ABAC} policies, {\em Cybersecurity} {\bf 2}(1)  (2019) Article
+  no.~6.
+
+\bibitem{appel99}
+A.~W. Appel and E.~W. Felten, Proof-carrying authentication, in {\em Proc. ACM
+  Conf. Computer and Communications Security (CCS '99)\/},  (ACM, 1999), pp.
+  52--62.
+
+\bibitem{jim01}
+T.~Jim, {SD3}: A trust management system with certified evaluation, in {\em
+  Proc. IEEE Symp. Security and Privacy (S\&P 2001)\/},  (IEEE, 2001), pp.
+  106--115.
+
+\bibitem{oasis05}
+{OASIS}, e{X}tensible {A}ccess {C}ontrol {M}arkup {L}anguage ({XACML})
+  {V}ersion 2.0, OASIS Standard, edited by T. Moses (February, 2005).
+
+\bibitem{ramli14}
+C.~D. P.~K. Ramli, H.~R. Nielson and F.~Nielson, The logic of {XACML}, {\em
+  Sci. Comput. Program.} {\bf 83}  (2014)  80--105.
+
+\bibitem{bruns11}
+G.~Bruns and M.~Huth, Access control via {Belnap} logic: Intuitive, expressive,
+  and analyzable policy composition, {\em ACM Trans. Inf. Syst. Secur.} {\bf
+  14}(1)  (2011)  9:1--9:27.
+
+\bibitem{crampton12}
+J.~Crampton and C.~Morisset, {PTaCL}: A language for attribute-based access
+  control in open systems, in {\em Principles of Security and Trust (POST
+  2012)\/},  {\em Lecture Notes in Computer Science} {\bf 7215}, (Springer,
+  2012), pp. 390--409.
+
+\bibitem{margheri19}
+A.~Margheri, M.~Masi, R.~Pugliese and F.~Tiezzi, A rigorous framework for
+  specification, analysis and enforcement of access control policies, {\em IEEE
+  Trans. Softw. Eng.} {\bf 45}(1)  (2019)  2--33.
+
+\bibitem{tschantz06}
+M.~C. Tschantz and S.~Krishnamurthi, Towards reasonability properties for
+  access-control policy languages, in {\em Proc. ACM Symp. Access Control
+  Models and Technologies (SACMAT '06)\/},  (ACM, 2006), pp. 160--169.
+
+\bibitem{wei11}
+Q.~Wei, J.~Crampton, K.~Beznosov and M.~Ripeanu, Authorization recycling in
+  hierarchical {RBAC} systems, {\em ACM Trans. Inf. Syst. Secur.} {\bf 14}(1)
+  (2011)  3:1--3:29.
+
+\bibitem{fisler05}
+K.~Fisler, S.~Krishnamurthi, L.~A. Meyerovich and M.~C. Tschantz, Verification
+  and change-impact analysis of access-control policies, in {\em Proc. Int.
+  Conf. Software Engineering (ICSE '05)\/},  (ACM, 2005), pp. 196--205.
+
+\bibitem{backes18}
+J.~Backes, P.~Bolignano, B.~Cook {\em et~al.}, Semantic-based automated
+  reasoning for {AWS} access policies using {SMT}, in {\em Proc. Formal Methods
+  in Computer Aided Design (FMCAD 2018)\/},  (IEEE, 2018), pp. 1--9.
+
+\bibitem{xu18}
+D.~Xu, R.~Shrestha and N.~Shen, Automated coverage-based testing of {XACML}
+  policies, in {\em Proc. ACM Symp. Access Control Models and Technologies
+  (SACMAT '18)\/},  (ACM, 2018), pp. 3--14.
+
+\bibitem{liu08}
+A.~X. Liu, F.~Chen, J.~Hwang and T.~Xie, {XEngine}: A fast and scalable {XACML}
+  policy evaluation engine, in {\em Proc. ACM SIGMETRICS Int. Conf. Measurement
+  and Modeling of Computer Systems\/},  (ACM, 2008), pp. 265--276.
+
+\bibitem{disselkoen24}
+C.~Disselkoen, A.~Eline, S.~He {\em et~al.}, How we built {Cedar}: A
+  verification-guided approach, in {\em Companion Proc. ACM Int. Conf.
+  Foundations of Software Engineering (FSE Companion '24)\/},  (ACM, 2024), pp.
+  351--357.
+
+\bibitem{madkaikar25}
+G.~Madkaikar, K.~S.~M. Yelisetty, S.~Sural, J.~Vaidya and V.~Atluri,
+  Performance analysis of dynamic {ABAC} systems using a queuing theoretic
+  framework, {\em Comput. Secur.} {\bf 154}  (2025) Article no.~104432.
+
+\bibitem{brunello25}
+S.~Brunello, S.~Berlato, R.~Carbone, A.~J. Lee and S.~Ranise, Relying on trust
+  to balance protection and performance in cryptographic access control, in
+  {\em Proc. ACM Symp. Access Control Models and Technologies (SACMAT '25)\/},
+  (ACM, 2025), pp. 45--56.
+
+\bibitem{merkle88}
+R.~C. Merkle, A digital signature based on a conventional encryption function,
+  in {\em Advances in Cryptology (CRYPTO '87)\/},  {\em Lecture Notes in
+  Computer Science} {\bf 293}, (Springer, 1988), pp. 369--378.
+
+\bibitem{devanbu03}
+P.~Devanbu, M.~Gertz, C.~Martel and S.~G. Stubblebine, Authentic data
+  publication over the {Internet}, {\em J. Comput. Secur.} {\bf 11}(3)  (2003)
+  291--314.
+
+\bibitem{tamassia03}
+R.~Tamassia, Authenticated data structures, in {\em Algorithms -- ESA 2003\/},
+  {\em Lecture Notes in Computer Science} {\bf 2832}, (Springer, 2003), pp.
+  2--5.
+
+\bibitem{xu19}
+C.~Xu, C.~Zhang and J.~Xu, {vChain}: Enabling verifiable {Boolean} range
+  queries over blockchain databases, in {\em Proc. ACM SIGMOD Int. Conf.
+  Management of Data (SIGMOD '19)\/},  (ACM, 2019), pp. 141--158.
+
+\bibitem{nosrati26}
+M.~Nosrati and Y.~Cai, Verifiable authenticated data structure ({V-ADS}) for
+  analytic queries, {\em VLDB J.} {\bf 35}(1)  (2026) Article no.~1.
+
+\bibitem{zhang26}
+W.~Zhang, X.~Li, R.~Gao, T.~Chen, J.~Yu, J.~Chen and X.~Zhang, {ChamVerDB}: A
+  chameleon hash-based secure and efficient verifiable outsourced database,
+  {\em IEEE Trans. Dependable Secure Comput.} {\bf 23}(5)  (2026)
+  10371--10385.
+
+\bibitem{rfc6962}
+B.~Laurie, A.~Langley and E.~Kasper, Certificate transparency, RFC~6962,
+  Internet Engineering Task Force (June, 2013).
+
+\bibitem{rfc9162}
+B.~Laurie, E.~Messeri and R.~Stradling, Certificate transparency version 2.0,
+  RFC~9162, Internet Engineering Task Force (December, 2021).
+
+\bibitem{hu21}
+Y.~Hu, K.~Hooshmand, H.~Kalidhindi, S.~J. Yang and R.~A. Popa, {Merkle$^2$}: A
+  low-latency transparency log system, in {\em Proc. IEEE Symp. Security and
+  Privacy (S\&P 2021)\/},  (IEEE, 2021), pp. 285--303.
+
+\bibitem{syta16}
+E.~Syta, I.~Tamas, D.~Visher, D.~I. Wolinsky, P.~Jovanovic, L.~Gasser,
+  N.~Gailly, I.~Khoffi and B.~Ford, Keeping authorities ``honest or bust'' with
+  decentralized witness cosigning, in {\em Proc. IEEE Symp. Security and
+  Privacy (S\&P 2016)\/},  (IEEE, 2016), pp. 526--545.
+
+\bibitem{rfc8032}
+S.~Josefsson and I.~Liusvaara, {Edwards}-curve digital signature algorithm
+  ({EdDSA}), RFC~8032, Internet Research Task Force (January, 2017).
+
+\bibitem{chalkias20}
+K.~Chalkias, F.~Garillot and V.~Nikolaenko, Taming the many {EdDSAs}, in {\em
+  Security Standardisation Research (SSR 2020)\/},  (Springer, 2020), pp.
+  67--90.
+
+\bibitem{bertino01}
+E.~Bertino, P.~A. Bonatti and E.~Ferrari, {TRBAC}: A temporal role-based access
+  control model, {\em ACM Trans. Inf. Syst. Secur.} {\bf 4}(3)  (2001)
+  191--233.
+
+\bibitem{cai23}
+B.~Cai, Y.~Xiang, L.~Gao, H.~Zhang, Y.~Li and J.~Li, Temporal knowledge graph
+  completion: A survey, in {\em Proc. Int. Joint Conf. Artificial Intelligence
+  (IJCAI-23)\/},  (ijcai.org, 2023), pp. 6545--6553.
+
+\bibitem{chekol18}
+M.~W. Chekol and H.~Stuckenschmidt, Towards probabilistic bitemporal knowledge
+  graphs, in {\em Companion Proc. The Web Conference (WWW '18)\/},  (ACM,
+  2018), pp. 1757--1762.
+
+\bibitem{tansel25}
+A.~U. Tansel, D.~Wu and H.-T. Wang, Time travel with the {BiTemporal} {RDF}
+  model, {\em Mathematics} {\bf 13}(13)  (2025) Article no.~2109.
+
+\bibitem{ignatiev19}
+A.~Ignatiev, N.~Narodytska and J.~Marques-Silva, Abduction-based explanations
+  for machine learning models, {\em Proc. AAAI Conf. Artif. Intell.} {\bf
+  33}(1)  (2019)  1511--1519.
+
+\bibitem{umans01}
+C.~Umans, The minimum equivalent {DNF} problem and shortest implicants, {\em J.
+  Comput. Syst. Sci.} {\bf 63}(4)  (2001)  597--611.
+
+\bibitem{tovey84}
+C.~A. Tovey, A simplified {NP}-complete satisfiability problem, {\em Discrete
+  Appl. Math.} {\bf 8}(1)  (1984)  85--89.
+
+\bibitem{alimonti00}
+P.~Alimonti and V.~Kann, Some {APX}-completeness results for cubic graphs, {\em
+  Theor. Comput. Sci.} {\bf 237}(1--2)  (2000)  123--134.
+
+\bibitem{stockmeyer76}
+L.~J. Stockmeyer, The polynomial-time hierarchy, {\em Theor. Comput. Sci.} {\bf
+  3}(1)  (1976)  1--22.
+
+\bibitem{wrathall76}
+C.~Wrathall, Complete sets and the polynomial-time hierarchy, {\em Theor.
+  Comput. Sci.} {\bf 3}(1)  (1976)  23--33.
+
+\bibitem{kopf07}
+B.~K{\"o}pf and D.~Basin, An information-theoretic model for adaptive
+  side-channel attacks, in {\em Proc. ACM Conf. Computer and Communications
+  Security (CCS '07)\/},  (ACM, 2007), pp. 286--296.
+
+\bibitem{askarov10}
+A.~Askarov, D.~Zhang and A.~C. Myers, Predictive black-box mitigation of timing
+  channels, in {\em Proc. ACM Conf. Computer and Communications Security (CCS
+  '10)\/},  (ACM, 2010), pp. 297--307.
+
+\bibitem{henzinger23}
+A.~Henzinger, M.~M. Hong, H.~Corrigan-Gibbs, S.~Meiklejohn and
+  V.~Vaikuntanathan, One server for the price of two: Simple and fast
+  single-server private information retrieval, in {\em Proc. 32nd USENIX
+  Security Symp. (USENIX Security 23)\/},  (USENIX Association, 2023), pp.
+  3889--3905.
+
+\bibitem{demoura21}
+L.~de~Moura and S.~Ullrich, The {Lean} 4 theorem prover and programming
+  language, in {\em Automated Deduction -- CADE 28\/},  (Springer, 2021), pp.
+  625--635.
+
+\bibitem{iamtrail}
+{zoph-io}, {IAMTrail}: {AWS} managed policy changes archive, Git repository,
+  \url{https://github.com/zoph-io/IAMTrail}, commit 4476be5,  (2026), Accessed
+  December 2026.
+
+\bibitem{montanez11}
+K.~Montanez, Amazon access samples, UCI Machine Learning Repository, dataset
+  216, doi:10.24432/C5JW2K,  (2011).
+
+\end{thebibliography}

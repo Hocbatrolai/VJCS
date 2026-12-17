@@ -1,0 +1,3066 @@
+{
+ "meta": {
+  "experiment": "E9 part 2: SimplePIR (Henzinger et al., USENIX Security 2023) measured on the page stores; Profile P",
+  "quick": true,
+  "date": "2026-12-13 11:27:16",
+  "seconds": 11.0,
+  "simplepir": {
+   "source": "01_external_data/pir/simplepir (read-only)",
+   "work_copy": "work/simplepir_bench/simplepir",
+   "prepared": {
+    "want": {
+     "mode": "purego",
+     "upstream_sha256": {
+      "database.go": "ed44f49e0f9f06d3a9a1892e43876cfab6f08e6f5f34d2f3372afa6cd919a1b5",
+      "double_pir.go": "d57e9194a2ca5d9710a8222a9b611477bc3fceff037c03507d941151a8da9547",
+      "experiments.sh": "ffb5c20003409b6ed6bf3f41507c8da6dfc0a089a1775f1757c76fb3afba0af2",
+      "gauss.go": "20b9e40e799abddb1644eea5b739c5754e26bb005518e5554763f2150fd69847",
+      "gauss_test.go": "5d0ec0d11e31c81aaff936b2cf80a76d54e365569b6df786f73a6050a5411e4a",
+      "logging.go": "8ce7471a3ebd2bced655dc379b30537023de630bc5486f8ace0b136004e3087f",
+      "matrix.go": "143b3874bc88497914eaaa0fd04065948c460315f959c2a2c168f22152b2d5c9",
+      "params.csv": "59dcd98a321f9481865a5e8e16362d269f7c646553e18aab289a28da775f2ba6",
+      "params.go": "95abc7d20a1caeb3293151c1b2a1a961f3dfd1ea5d6359df7c8f570ae8df4330",
+      "pir.c": "ada33d0975b3329b71734420b01a5fa69d683892728ad28421c2350433831d7f",
+      "pir.go": "77e29e7032244748e3dc93f0a0a9ac36e0f0547d6878b61abf3935214dc68066",
+      "pir.h": "1d543085d6dd0e650bcbbfeafe54ddf883103ddff237fbed5ffb904c60107108",
+      "pir_test.go": "659c8f19b5b56dc9f9a84410a914b6755885dd94482b112c3d9431b37f48502b",
+      "rand.go": "8e60bb4cf766bfc2a3647014e337650951c640bc4de2a2f77743ffaf298fc563",
+      "simple_pir.go": "4d711b63ab8bcb60efc3f1e05189ccf2857b746389e98a5d1f8f06ea05365e11",
+      "utils.go": "9f72b141edabeb3a777b437054273db2f8e46c107876dea739e3534db7ba1e41"
+     },
+     "kernels_sha256": "56c08ab369d623f11fbb9f51c29fdb04843449baff880f480e84b860885292fe",
+     "upstream_commit": "e9020b03bf2872c75b8954e749e32408b5db87ed (01_external_data/MANIFEST.tsv)"
+    },
+    "mode": "purego",
+    "copied_unchanged": [
+     "database.go",
+     "double_pir.go",
+     "experiments.sh",
+     "gauss.go",
+     "gauss_test.go",
+     "logging.go",
+     "matrix.go",
+     "params.csv",
+     "params.go",
+     "pir.go",
+     "pir_test.go",
+     "rand.go",
+     "simple_pir.go",
+     "utils.go"
+    ],
+    "kept_aside": [
+     "pir.c",
+     "pir.h"
+    ],
+    "generated": [
+     "matrix_purego.go",
+     "simple_pir_purego.go",
+     "double_pir_purego.go",
+     "kernels_purego.go"
+    ]
+   },
+   "lwe_n": 1024,
+   "logq": 32,
+   "parameters": "SimplePIR.PickParams(N, 8 * B_max, 1024, 32)"
+  },
+  "kernel": "pure-Go port of pir.c (no C compiler on this machine); server and hint throughput are a lower bound on the C kernel, which upstream builds with -O3 -march=native",
+  "toolchain": {
+   "go_version": "go version go1.26.5 windows/amd64",
+   "build_seconds": 0.17,
+   "cgo_enabled": false,
+   "c_compiler": null,
+   "go_env": {
+    "APPDATA": "work/go_cache/appdata",
+    "GOPATH": "work/go_cache/gopath",
+    "LOCALAPPDATA": "work/go_cache/localappdata",
+    "GOCACHE": "work/go_cache/gocache",
+    "GOMODCACHE": "work/go_cache/gopath/pkg/mod",
+    "GOTMPDIR": "work/go_cache/tmp",
+    "GOENV": "work/go_cache/goenv"
+   },
+   "network": "none (GOPROXY=off; the module has no dependency)"
+  },
+  "upstream_tests": {
+   "want": {
+    "mode": "purego",
+    "upstream_sha256": {
+     "database.go": "ed44f49e0f9f06d3a9a1892e43876cfab6f08e6f5f34d2f3372afa6cd919a1b5",
+     "double_pir.go": "d57e9194a2ca5d9710a8222a9b611477bc3fceff037c03507d941151a8da9547",
+     "experiments.sh": "ffb5c20003409b6ed6bf3f41507c8da6dfc0a089a1775f1757c76fb3afba0af2",
+     "gauss.go": "20b9e40e799abddb1644eea5b739c5754e26bb005518e5554763f2150fd69847",
+     "gauss_test.go": "5d0ec0d11e31c81aaff936b2cf80a76d54e365569b6df786f73a6050a5411e4a",
+     "logging.go": "8ce7471a3ebd2bced655dc379b30537023de630bc5486f8ace0b136004e3087f",
+     "matrix.go": "143b3874bc88497914eaaa0fd04065948c460315f959c2a2c168f22152b2d5c9",
+     "params.csv": "59dcd98a321f9481865a5e8e16362d269f7c646553e18aab289a28da775f2ba6",
+     "params.go": "95abc7d20a1caeb3293151c1b2a1a961f3dfd1ea5d6359df7c8f570ae8df4330",
+     "pir.c": "ada33d0975b3329b71734420b01a5fa69d683892728ad28421c2350433831d7f",
+     "pir.go": "77e29e7032244748e3dc93f0a0a9ac36e0f0547d6878b61abf3935214dc68066",
+     "pir.h": "1d543085d6dd0e650bcbbfeafe54ddf883103ddff237fbed5ffb904c60107108",
+     "pir_test.go": "659c8f19b5b56dc9f9a84410a914b6755885dd94482b112c3d9431b37f48502b",
+     "rand.go": "8e60bb4cf766bfc2a3647014e337650951c640bc4de2a2f77743ffaf298fc563",
+     "simple_pir.go": "4d711b63ab8bcb60efc3f1e05189ccf2857b746389e98a5d1f8f06ea05365e11",
+     "utils.go": "9f72b141edabeb3a777b437054273db2f8e46c107876dea739e3534db7ba1e41"
+    },
+    "kernels_sha256": "56c08ab369d623f11fbb9f51c29fdb04843449baff880f480e84b860885292fe",
+    "upstream_commit": "e9020b03bf2872c75b8954e749e32408b5db87ed (01_external_data/MANIFEST.tsv)"
+   },
+   "pattern": "TestDB|TestSimplePir",
+   "returncode": 0,
+   "seconds": 67.37,
+   "passed": [
+    {
+     "test": "TestDBMediumEntries",
+     "seconds": 0.0
+    },
+    {
+     "test": "TestDBSmallEntries",
+     "seconds": 0.0
+    },
+    {
+     "test": "TestDBLargeEntries",
+     "seconds": 0.0
+    },
+    {
+     "test": "TestDBInterleaving",
+     "seconds": 0.0
+    },
+    {
+     "test": "TestSimplePirBW",
+     "seconds": 0.0
+    },
+    {
+     "test": "TestSimplePir",
+     "seconds": 0.84
+    },
+    {
+     "test": "TestSimplePirCompressed",
+     "seconds": 1.37
+    },
+    {
+     "test": "TestSimplePirLongRow",
+     "seconds": 4.82
+    },
+    {
+     "test": "TestSimplePirLongRowCompressed",
+     "seconds": 5.05
+    },
+    {
+     "test": "TestSimplePirBigDB",
+     "seconds": 17.75
+    },
+    {
+     "test": "TestSimplePirBigDBCompressed",
+     "seconds": 17.16
+    },
+    {
+     "test": "TestSimplePirBatch",
+     "seconds": 0.56
+    },
+    {
+     "test": "TestSimplePirBatchCompressed",
+     "seconds": 0.59
+    },
+    {
+     "test": "TestSimplePirLongRowBatch",
+     "seconds": 2.07
+    },
+    {
+     "test": "TestSimplePirLongRowBatchCompressed",
+     "seconds": 2.22
+    }
+   ],
+   "failed": [],
+   "ok": true,
+   "note": "upstream pir_test.go, unchanged; each SimplePir test runs the full protocol on a random database and panics unless Recover returns the database entry"
+  },
+  "machine": {
+   "cpu": "13th Gen Intel(R) Core(TM) i5-13450HX",
+   "physical_cores": 10,
+   "ram_gib": 15.7
+  },
+  "go_runtime": {
+   "go": "go1.26.5",
+   "goos": "windows",
+   "goarch": "amd64",
+   "gomaxprocs": 16,
+   "num_cpu": 16,
+   "cgo_kernel": false,
+   "reps": 3,
+   "clock": "QueryPerformanceCounter",
+   "measuring_thread_pinned_to_cpu": 7,
+   "cpu_calibration_us": [
+    302.7,
+    302.7,
+    302.7,
+    302.7,
+    302.7,
+    302.7,
+    302.7,
+    302.6,
+    302.6,
+    302.6,
+    302.6,
+    302.7,
+    425.6,
+    425.4,
+    425.4,
+    425.4
+   ]
+  },
+  "timing_method": "high-resolution clock; an operation shorter than 2 ms is repeated inside every sample; 7 samples on the first record and 4 on each of two others (3 and 2 in quick mode); median, minimum and maximum are kept. On Windows the measuring thread is bound to the logical CPU that runs a fixed integer loop fastest (a hybrid processor otherwise mixes performance and efficiency cores into one sample)",
+  "threads": "SimplePIR is single-threaded: Query, Answer and Recover run on one thread in both passes. The default pass has GOMAXPROCS=16 (garbage collector and, for large stores, the parallel hint computation); the second pass repeats Query and Answer with GOMAXPROCS=1",
+  "record_model": "one record = one index page padded to B_max bytes (8 * B_max bits); attribute (support) pages are not in the store",
+  "request_model": "c independent page queries per request, c = largest certificate of the sample padded to a power of two; per-query numbers are reported so that any other c can be derived",
+  "database_content": "random Z_p digits as in MakeRandomDB (a fast generator instead of the library sampler), three records planted from known bytes and recovered",
+  "rerun_on_linux_with_gcc": "python3 -I -B -X utf8 run_u33_pir.py --cgo",
+  "bench_wall_seconds": {
+   "default": 7.11,
+   "gomaxprocs_1_online_only": 1.24
+  },
+  "all_measured_shapes_recovered": true,
+  "shapes_skipped": [
+   "itrust3-40@k2: skipped: database matrix above the memory limit of this run",
+   "itrust3-40@k16: skipped: database matrix above the memory limit of this run",
+   "iam_corpus_1729@k2: skipped: database matrix above the memory limit of this run",
+   "iam_corpus_1729@k16: skipped: database matrix above the memory limit of this run",
+   "uci_asof_150k@k2: skipped: database matrix above the memory limit of this run",
+   "uci_asof_150k@k16: skipped: database matrix above the memory limit of this run"
+  ]
+ },
+ "shapes": {
+  "source": "provisional_json_pages",
+  "note": "canonical JSON pages of the U1 / U2 engines (header mode ii, token cap 64 for IAM / UCI); certificates are S1, index pages only; request samples as in U1 E2 and in the U2 package",
+  "checks": {
+   "itrust3-40": {
+    "root_equals_u2_package": true
+   },
+   "iam_bundle": {
+    "root_equals_u2_package": true,
+    "policies": 67,
+    "statements": 318
+   },
+   "iam_corpus_1729": {
+    "root_equals_u2_package": true
+   },
+   "uci_asof_150k": {
+    "root_equals_u2_package": true,
+    "k2": "the same semantic tree (the canonical 16-ary radix trie of U2) indexed with binary split pages by a static Engine2 build; U2 itself only published k = 16"
+   }
+  },
+  "seconds": 62.1,
+  "stores": {
+   "kmarket-hier": {
+    "2": {
+     "n_pages": 23,
+     "b_max": 380,
+     "index_bytes": 7124,
+     "mean_page_bytes": 309.7,
+     "requests": 500,
+     "cert_pages_mean": 5.132,
+     "cert_pages_p99": 9,
+     "cert_pages_max": 9,
+     "cert_bytes_mean": 2189.758,
+     "cert_page_bytes_mean": 1783.358,
+     "support_keys_mean": 1.748,
+     "s1_round_trips_mean": 6.88,
+     "zero_page_certificates": 51,
+     "a1_bucketed_padded_bytes_mean": 2790.72,
+     "decisions": {
+      "P": 153,
+      "NA": 51,
+      "D": 213,
+      "I": 83
+     },
+     "root_hash": "fa81bb6d50a2daade20590a832c55b202f44df0159531b43a177b3207e23fbbb",
+     "k": 2
+    },
+    "16": {
+     "n_pages": 16,
+     "b_max": 761,
+     "index_bytes": 5772,
+     "mean_page_bytes": 360.8,
+     "requests": 500,
+     "cert_pages_mean": 3.112,
+     "cert_pages_p99": 6,
+     "cert_pages_max": 6,
+     "cert_bytes_mean": 1889.18,
+     "cert_page_bytes_mean": 1482.78,
+     "support_keys_mean": 1.748,
+     "s1_round_trips_mean": 4.86,
+     "zero_page_certificates": 51,
+     "a1_bucketed_padded_bytes_mean": 2824.832,
+     "decisions": {
+      "P": 153,
+      "NA": 51,
+      "D": 213,
+      "I": 83
+     },
+     "root_hash": "05c1085ddebece2507aec6687bd1f11140b5adbbec0eec5274a11164e316854c",
+     "k": 16
+    }
+   },
+   "conference3": {
+    "2": {
+     "n_pages": 29,
+     "b_max": 419,
+     "index_bytes": 7992,
+     "mean_page_bytes": 275.6,
+     "requests": 500,
+     "cert_pages_mean": 5.84,
+     "cert_pages_p99": 22,
+     "cert_pages_max": 22,
+     "cert_bytes_mean": 2265.6,
+     "cert_page_bytes_mean": 2014.472,
+     "support_keys_mean": 0.858,
+     "s1_round_trips_mean": 6.698,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 3841.392,
+     "decisions": {
+      "P": 240,
+      "D": 215,
+      "I": 45
+     },
+     "root_hash": "b6cd0c590444bc9fe1993ac9b9876757aa9a021edc33c7b7289a00c6c6c0d981",
+     "k": 2
+    },
+    "16": {
+     "n_pages": 16,
+     "b_max": 2301,
+     "index_bytes": 4961,
+     "mean_page_bytes": 310.1,
+     "requests": 500,
+     "cert_pages_mean": 2.06,
+     "cert_pages_p99": 9,
+     "cert_pages_max": 9,
+     "cert_bytes_mean": 2749.124,
+     "cert_page_bytes_mean": 2497.996,
+     "support_keys_mean": 0.858,
+     "s1_round_trips_mean": 2.918,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 5223.27,
+     "decisions": {
+      "P": 240,
+      "D": 215,
+      "I": 45
+     },
+     "root_hash": "83aaf69692f203095dd311f46229d0d9b00a7138ffd60de35fbaf9a4f967e9ec",
+     "k": 16
+    }
+   },
+   "gpms": {
+    "2": {
+     "n_pages": 193,
+     "b_max": 4596,
+     "index_bytes": 152179,
+     "mean_page_bytes": 788.5,
+     "requests": 60,
+     "cert_pages_mean": 11.45,
+     "cert_pages_p99": 25,
+     "cert_pages_max": 25,
+     "cert_bytes_mean": 7187.45,
+     "cert_page_bytes_mean": 6504.317,
+     "support_keys_mean": 1.65,
+     "s1_round_trips_mean": 13.1,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 71084.8,
+     "decisions": {
+      "NA": 57,
+      "D": 1,
+      "I": 1,
+      "P": 1
+     },
+     "root_hash": "2b0de990d971210a628c0660a836f064357dd82d6799cc9ccdd6ca3db1ad39f7",
+     "k": 2
+    },
+    "16": {
+     "n_pages": 117,
+     "b_max": 4867,
+     "index_bytes": 125235,
+     "mean_page_bytes": 1070.4,
+     "requests": 60,
+     "cert_pages_mean": 4.683,
+     "cert_pages_p99": 11,
+     "cert_pages_max": 11,
+     "cert_bytes_mean": 9738.483,
+     "cert_page_bytes_mean": 9072.067,
+     "support_keys_mean": 1.6,
+     "s1_round_trips_mean": 6.283,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 29850.933,
+     "decisions": {
+      "NA": 57,
+      "D": 1,
+      "I": 1,
+      "P": 1
+     },
+     "root_hash": "6aa1d66f32be3d01f18148640680466908a9ce5fdf1a70f788c8e014769687bc",
+     "k": 16
+    }
+   },
+   "itrust3-10": {
+    "2": {
+     "n_pages": 1279,
+     "b_max": 9252,
+     "index_bytes": 510593,
+     "mean_page_bytes": 399.2,
+     "requests": 80,
+     "cert_pages_mean": 2.237,
+     "cert_pages_p99": 10,
+     "cert_pages_max": 10,
+     "cert_bytes_mean": 13216.9,
+     "cert_page_bytes_mean": 12912.013,
+     "support_keys_mean": 0.963,
+     "s1_round_trips_mean": 3.2,
+     "zero_page_certificates": 4,
+     "a1_bucketed_padded_bytes_mean": 24980.4,
+     "decisions": {
+      "NA": 79,
+      "I": 1
+     },
+     "root_hash": "b6b0119483a933893eac83ac2eb790dd1f8b14f5c5963aa4984d67fbe655081c",
+     "k": 2
+    },
+    "16": {
+     "n_pages": 913,
+     "b_max": 13911,
+     "index_bytes": 351795,
+     "mean_page_bytes": 385.3,
+     "requests": 80,
+     "cert_pages_mean": 1.087,
+     "cert_pages_p99": 4,
+     "cert_pages_max": 4,
+     "cert_bytes_mean": 13909.1,
+     "cert_page_bytes_mean": 13604.212,
+     "support_keys_mean": 0.963,
+     "s1_round_trips_mean": 2.05,
+     "zero_page_certificates": 4,
+     "a1_bucketed_padded_bytes_mean": 15128.212,
+     "decisions": {
+      "NA": 79,
+      "I": 1
+     },
+     "root_hash": "884ed9391de0e7f4df0048734626817e89ec6cb01e01d3bfce4654c18c926148",
+     "k": 16
+    }
+   },
+   "itrust3-40": {
+    "2": {
+     "n_pages": 5119,
+     "b_max": 39509,
+     "index_bytes": 2179680,
+     "mean_page_bytes": 425.8,
+     "requests": 300,
+     "cert_pages_mean": 7.13,
+     "cert_pages_p99": 17,
+     "cert_pages_max": 19,
+     "cert_bytes_mean": 65941.543,
+     "cert_page_bytes_mean": 65626.57,
+     "support_keys_mean": 1.0,
+     "s1_round_trips_mean": 8.13,
+     "zero_page_certificates": 1,
+     "a1_bucketed_padded_bytes_mean": 353210.46,
+     "decisions": {
+      "NA": 150,
+      "P": 150
+     },
+     "root_hash": "e6be7c9cced0231f3a8c41f9b2b6f2ade962bf0e8643500240d65d1baa453d2c",
+     "k": 2
+    },
+    "16": {
+     "n_pages": 2833,
+     "b_max": 45035,
+     "index_bytes": 1240976,
+     "mean_page_bytes": 438.0,
+     "requests": 300,
+     "cert_pages_mean": 2.57,
+     "cert_pages_p99": 5,
+     "cert_pages_max": 6,
+     "cert_bytes_mean": 49589.993,
+     "cert_page_bytes_mean": 49275.02,
+     "support_keys_mean": 1.0,
+     "s1_round_trips_mean": 3.57,
+     "zero_page_certificates": 1,
+     "a1_bucketed_padded_bytes_mean": 124146.483,
+     "decisions": {
+      "NA": 150,
+      "P": 150
+     },
+     "root_hash": "2890ad266a9371ffde5d72eb06fcd3bd6ca168318f6333eb23daaa3fc8a65076",
+     "k": 16
+    }
+   },
+   "iam_bundle": {
+    "2": {
+     "n_pages": 816,
+     "b_max": 3524,
+     "index_bytes": 432107,
+     "mean_page_bytes": 529.5,
+     "requests": 120,
+     "cert_pages_mean": 11.433,
+     "cert_pages_p99": 15,
+     "cert_pages_max": 18,
+     "cert_bytes_mean": 10629.183,
+     "cert_page_bytes_mean": 10530.033,
+     "support_keys_mean": 0.008,
+     "s1_round_trips_mean": 11.442,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 56853.867,
+     "decisions": {
+      "P": 120
+     },
+     "root_hash": "54985c2abece4928f8c3c76fb60b49c1c35077be89aea8f04473ec2609d5ff8c",
+     "k": 2
+    },
+    "16": {
+     "n_pages": 578,
+     "b_max": 22673,
+     "index_bytes": 292321,
+     "mean_page_bytes": 505.7,
+     "requests": 120,
+     "cert_pages_mean": 4.075,
+     "cert_pages_p99": 5,
+     "cert_pages_max": 6,
+     "cert_bytes_mean": 27945.7,
+     "cert_page_bytes_mean": 27846.55,
+     "support_keys_mean": 0.008,
+     "s1_round_trips_mean": 4.083,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 96738.133,
+     "decisions": {
+      "P": 120
+     },
+     "root_hash": "785f0ace261a7fa03bec3da3f0aa9b2d1f5fbdbb498688fc9e2a01b14a856e4b",
+     "k": 16
+    }
+   },
+   "iam_corpus_1729": {
+    "2": {
+     "n_pages": 33852,
+     "b_max": 21225,
+     "index_bytes": 20566219,
+     "mean_page_bytes": 607.5,
+     "requests": 600,
+     "cert_pages_mean": 13.493,
+     "cert_pages_p99": 22,
+     "cert_pages_max": 35,
+     "cert_bytes_mean": 10087.338,
+     "cert_page_bytes_mean": 9680.988,
+     "support_keys_mean": 0.587,
+     "s1_round_trips_mean": 14.08,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 367334.0,
+     "decisions": {
+      "P": 353,
+      "D": 247
+     },
+     "root_hash": "a5b3ec4bf9c23854f2754793b725dfd8a212d5d472a8f4e42e75431f4ae14bff",
+     "k": 2
+    },
+    "16": {
+     "n_pages": 21330,
+     "b_max": 26885,
+     "index_bytes": 13154922,
+     "mean_page_bytes": 616.7,
+     "requests": 600,
+     "cert_pages_mean": 4.598,
+     "cert_pages_p99": 7,
+     "cert_pages_max": 11,
+     "cert_bytes_mean": 13456.37,
+     "cert_page_bytes_mean": 13050.02,
+     "support_keys_mean": 0.587,
+     "s1_round_trips_mean": 5.185,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 185506.5,
+     "decisions": {
+      "P": 353,
+      "D": 247
+     },
+     "root_hash": "d6bb6d860e6ce23fe209dfde5e88031208e522727070cefc0cc16af57d6e3cbe",
+     "k": 16
+    }
+   },
+   "uci_asof_150k": {
+    "16": {
+     "n_pages": 45049,
+     "b_max": 2225,
+     "index_bytes": 14174985,
+     "mean_page_bytes": 314.7,
+     "requests": 600,
+     "cert_pages_mean": 6.59,
+     "cert_pages_p99": 8,
+     "cert_pages_max": 8,
+     "cert_bytes_mean": 8704.49,
+     "cert_page_bytes_mean": 8608.49,
+     "support_keys_mean": 0.0,
+     "s1_round_trips_mean": 6.59,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 17800.0,
+     "decisions": {
+      "D": 172,
+      "P": 428
+     },
+     "root_hash": "9d8c291ec39f6b762c7c45d70197d3ee722ad8a62c31ef0910179889a29ab810",
+     "k": 16
+    },
+    "2": {
+     "n_pages": 72395,
+     "b_max": 1541,
+     "index_bytes": 20226162,
+     "mean_page_bytes": 279.4,
+     "requests": 600,
+     "cert_pages_mean": 18.362,
+     "cert_pages_p99": 25,
+     "cert_pages_max": 25,
+     "cert_bytes_mean": 6602.618,
+     "cert_page_bytes_mean": 6506.618,
+     "support_keys_mean": 0.0,
+     "s1_round_trips_mean": 18.362,
+     "zero_page_certificates": 0,
+     "a1_bucketed_padded_bytes_mean": 43271.28,
+     "decisions": {
+      "D": 172,
+      "P": 428
+     },
+     "root_hash": "437aa7db94cd26e58601a723189dd3827bc407e5b663bef1b9ad2dbba732dcaa",
+     "k": 2
+    }
+   }
+  }
+ },
+ "pir": {
+  "kmarket-hier": {
+   "2": {
+    "id": "kmarket-hier@k2",
+    "store": "kmarket-hier",
+    "k": "2",
+    "chunks": 1,
+    "status": "ok",
+    "records": 23,
+    "record_bytes": 380,
+    "c": 16,
+    "params": {
+     "L": 306,
+     "M": 23,
+     "Ne_zp_elements_per_record": 306,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 94208,
+     "answer_bytes_per_query": 1224,
+     "hint_bytes": 1253376,
+     "query_bytes_per_query": 96,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 28152,
+     "db_matrix_bytes_squished": 9792,
+     "db_matrix_elements": 7038,
+     "padded_store_bytes": 8740,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 0.002514160839160839,
+      "min": 0.0023623003194888177,
+      "max": 0.0027678403755868547,
+      "n": 7
+     },
+     "fill_db_s": 9.08e-05,
+     "hint": {
+      "mult_adds_per_s": 2648236936.870728,
+      "path": "library Setup, one thread",
+      "seconds_measured": 0.0027214
+     },
+     "hint_mult_adds": 7206912,
+     "init_A_s": 0.0017125,
+     "query_ms": {
+      "median": 0.08877727272727273,
+      "min": 0.07882727272727273,
+      "max": 0.11111818181818181,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 0.11997894736842105,
+      "min": 0.09627894736842105,
+      "max": 0.13153571428571428,
+      "n": 7
+     },
+     "shape_total_s": 0.0730998
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 3321.3069793125046,
+     "answer_mult_adds_per_s": 2799343578.332522,
+     "answer_padded_store_mib_per_s": 3315.2666271632274
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 1.5253333333333332,
+     "client_recover_ms_measured": 2.0817961666666664,
+     "download_bytes": 19584,
+     "queries": 16,
+     "recovered_ok": true,
+     "requests_timed": 6,
+     "server_answer_ms_measured": 0.056100000000000004,
+     "upload_bytes": 1536
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 0.0025081494057724958,
+      "min": 0.002411990407673861,
+      "max": 0.0025572755417956655,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.08727307692307693,
+      "min": 0.08361304347826087,
+      "max": 0.09832105263157895,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 3329.267356641872
+    }
+   },
+   "16": {
+    "id": "kmarket-hier@k16",
+    "store": "kmarket-hier",
+    "k": "16",
+    "chunks": 1,
+    "status": "ok",
+    "records": 16,
+    "record_bytes": 761,
+    "c": 8,
+    "params": {
+     "L": 612,
+     "M": 16,
+     "Ne_zp_elements_per_record": 612,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 65536,
+     "answer_bytes_per_query": 2448,
+     "hint_bytes": 2506752,
+     "query_bytes_per_query": 72,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 39168,
+     "db_matrix_bytes_squished": 14688,
+     "db_matrix_elements": 9792,
+     "padded_store_bytes": 12176,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 0.003943765903307888,
+      "min": 0.003723598820058997,
+      "max": 0.00438259587020649,
+      "n": 7
+     },
+     "fill_db_s": 0.0001801,
+     "hint": {
+      "mult_adds_per_s": 994486342.8084025,
+      "path": "library Setup, one thread",
+      "seconds_measured": 0.0100826
+     },
+     "hint_mult_adds": 10027008,
+     "init_A_s": 0.001183,
+     "query_ms": {
+      "median": 0.08350384615384615,
+      "min": 0.07790454545454545,
+      "max": 0.09064090909090909,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 0.2441125,
+      "min": 0.1841,
+      "max": 0.2679142857142857,
+      "n": 7
+     },
+     "shape_total_s": 0.0792377
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 2945.8666919141247,
+     "answer_mult_adds_per_s": 2482905993.9350924,
+     "answer_padded_store_mib_per_s": 2944.3782316853103
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 0.7050125,
+     "client_recover_ms_measured": 2.00836,
+     "download_bytes": 19584,
+     "queries": 8,
+     "recovered_ok": true,
+     "requests_timed": 8,
+     "server_answer_ms_measured": 0.0404,
+     "upload_bytes": 576
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 0.0039025751072961374,
+      "min": 0.003778426966292135,
+      "max": 0.0040895674300254455,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.07526818181818182,
+      "min": 0.071856,
+      "max": 0.08933636363636364,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 2976.9596473725824
+    }
+   }
+  },
+  "conference3": {
+   "2": {
+    "id": "conference3@k2",
+    "store": "conference3",
+    "k": "2",
+    "chunks": 1,
+    "status": "ok",
+    "records": 29,
+    "record_bytes": 419,
+    "c": 32,
+    "params": {
+     "L": 337,
+     "M": 29,
+     "Ne_zp_elements_per_record": 337,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 118784,
+     "answer_bytes_per_query": 1348,
+     "hint_bytes": 1380352,
+     "query_bytes_per_query": 120,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 39092,
+     "db_matrix_bytes_squished": 13480,
+     "db_matrix_elements": 9773,
+     "padded_store_bytes": 12151,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 0.0032608988764044945,
+      "min": 0.0032153688524590163,
+      "max": 0.003583401639344262,
+      "n": 7
+     },
+     "fill_db_s": 9.7e-05,
+     "hint": {
+      "mult_adds_per_s": 2584528292.1412153,
+      "path": "library Setup, one thread",
+      "seconds_measured": 0.0038721
+     },
+     "hint_mult_adds": 10007552,
+     "init_A_s": 0.0021025,
+     "query_ms": {
+      "median": 0.0876391304347826,
+      "min": 0.08556363636363637,
+      "max": 0.1056909090909091,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 0.10392222222222222,
+      "min": 0.10141764705882353,
+      "max": 0.1333111111111111,
+      "n": 7
+     },
+     "shape_total_s": 0.0734106
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 3555.8495769719684,
+     "answer_mult_adds_per_s": 2997026393.770243,
+     "answer_padded_store_mib_per_s": 3553.6510201228675
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 3.2576,
+     "client_recover_ms_measured": 3.3922000000000003,
+     "download_bytes": 43136,
+     "queries": 32,
+     "recovered_ok": true,
+     "requests_timed": 3,
+     "server_answer_ms_measured": 0.1602,
+     "upload_bytes": 3840
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 0.003269304556354916,
+      "min": 0.0031646706586826345,
+      "max": 0.003296101364522417,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.09323809523809523,
+      "min": 0.08835238095238095,
+      "max": 0.10338571428571429,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 3546.707163660315
+    }
+   },
+   "16": {
+    "id": "conference3@k16",
+    "store": "conference3",
+    "k": "16",
+    "chunks": 1,
+    "status": "ok",
+    "records": 16,
+    "record_bytes": 2301,
+    "c": 16,
+    "params": {
+     "L": 1850,
+     "M": 16,
+     "Ne_zp_elements_per_record": 1850,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 65536,
+     "answer_bytes_per_query": 7400,
+     "hint_bytes": 7577600,
+     "query_bytes_per_query": 72,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 118400,
+     "db_matrix_bytes_squished": 44400,
+     "db_matrix_elements": 29600,
+     "padded_store_bytes": 36816,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 0.011920245398773007,
+      "min": 0.011362987012987012,
+      "max": 0.012750306748466257,
+      "n": 7
+     },
+     "fill_db_s": 0.0010459,
+     "hint": {
+      "mult_adds_per_s": 2097402327.8021507,
+      "path": "library Setup, one thread",
+      "seconds_measured": 0.0144514
+     },
+     "hint_mult_adds": 30310400,
+     "init_A_s": 0.001148,
+     "query_ms": {
+      "median": 0.07672727272727273,
+      "min": 0.0728,
+      "max": 0.09045904545454546,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 0.585475,
+      "min": 0.573425,
+      "max": 0.6889,
+      "n": 7
+     },
+     "shape_total_s": 0.0931425
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 2946.180345678683,
+     "answer_mult_adds_per_s": 2483170355.120947,
+     "answer_padded_store_mib_per_s": 2945.4488945694475
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 1.48815,
+     "client_recover_ms_measured": 10.05485,
+     "download_bytes": 118400,
+     "queries": 16,
+     "recovered_ok": true,
+     "requests_timed": 2,
+     "server_answer_ms_measured": 0.23185,
+     "upload_bytes": 1152
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 0.011692810457516339,
+      "min": 0.011587142857142858,
+      "max": 0.012742142857142858,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.0795037037037037,
+      "min": 0.0739875,
+      "max": 0.08959583333333333,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 3003.4860170812544
+    }
+   }
+  },
+  "gpms": {
+   "2": {
+    "id": "gpms@k2",
+    "store": "gpms",
+    "k": "2",
+    "chunks": 1,
+    "status": "ok",
+    "records": 193,
+    "record_bytes": 4596,
+    "c": 32,
+    "params": {
+     "L": 3695,
+     "M": 193,
+     "Ne_zp_elements_per_record": 3695,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 790528,
+     "answer_bytes_per_query": 14780,
+     "hint_bytes": 15134720,
+     "query_bytes_per_query": 780,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 2852540,
+     "db_matrix_bytes_squished": 960700,
+     "db_matrix_elements": 713135,
+     "padded_store_bytes": 887028,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 0.20276,
+      "min": 0.19580999999999998,
+      "max": 0.20826989999999998,
+      "n": 7
+     },
+     "fill_db_s": 0.006073,
+     "hint": {
+      "mult_adds_per_s": 2846561120.8277035,
+      "path": "library Setup, one thread",
+      "seconds_measured": 0.256537699
+     },
+     "hint_mult_adds": 730250240,
+     "init_A_s": 0.0128439,
+     "query_ms": {
+      "median": 0.250287375,
+      "min": 0.24135,
+      "max": 0.2741625,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 1.23985,
+      "min": 1.2103,
+      "max": 1.31765,
+      "n": 7
+     },
+     "shape_total_s": 0.3952217
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 4172.941364059751,
+     "answer_mult_adds_per_s": 3517138488.8538175,
+     "answer_padded_store_mib_per_s": 4172.104071479597
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 8.773398,
+     "client_recover_ms_measured": 40.4582,
+     "download_bytes": 472960,
+     "queries": 32,
+     "recovered_ok": true,
+     "requests_timed": 1,
+     "server_answer_ms_measured": 7.204599,
+     "upload_bytes": 24960
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 0.19838,
+      "min": 0.19763999999999998,
+      "max": 0.20546999999999999,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.2493875,
+      "min": 0.2419,
+      "max": 0.26524444444444445,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 4265.07506289321
+    }
+   },
+   "16": {
+    "id": "gpms@k16",
+    "store": "gpms",
+    "k": "16",
+    "chunks": 1,
+    "status": "ok",
+    "records": 117,
+    "record_bytes": 4867,
+    "c": 16,
+    "params": {
+     "L": 3913,
+     "M": 117,
+     "Ne_zp_elements_per_record": 3913,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 479232,
+     "answer_bytes_per_query": 15652,
+     "hint_bytes": 16027648,
+     "query_bytes_per_query": 468,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 1831284,
+     "db_matrix_bytes_squished": 610428,
+     "db_matrix_elements": 457821,
+     "padded_store_bytes": 569439,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 0.12599333333333332,
+      "min": 0.12538,
+      "max": 0.13140666666666667,
+      "n": 7
+     },
+     "fill_db_s": 0.0053352,
+     "hint": {
+      "mult_adds_per_s": 2810595315.961283,
+      "path": "library Setup, one thread",
+      "seconds_measured": 0.1668005
+     },
+     "hint_mult_adds": 468808704,
+     "init_A_s": 0.0082991,
+     "query_ms": {
+      "median": 0.17275454545454547,
+      "min": 0.16257,
+      "max": 0.18782000000000001,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 1.36535,
+      "min": 1.2761,
+      "max": 1.62635,
+      "n": 7
+     },
+     "shape_total_s": 0.2738699
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 4311.227658299852,
+     "answer_mult_adds_per_s": 3633692258.849675,
+     "answer_padded_store_mib_per_s": 4310.222887931044
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 3.0314,
+     "client_recover_ms_measured": 22.1852,
+     "download_bytes": 250432,
+     "queries": 16,
+     "recovered_ok": true,
+     "requests_timed": 1,
+     "server_answer_ms_measured": 2.2446,
+     "upload_bytes": 7488
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 0.12818000000000002,
+      "min": 0.1269874375,
+      "max": 0.13122,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.18077692307692306,
+      "min": 0.166775,
+      "max": 0.18991666666666665,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 4237.680944203926
+    }
+   }
+  },
+  "itrust3-10": {
+   "2": {
+    "id": "itrust3-10@k2",
+    "store": "itrust3-10",
+    "k": "2",
+    "chunks": 1,
+    "status": "ok",
+    "records": 1279,
+    "record_bytes": 9252,
+    "c": 16,
+    "params": {
+     "L": 7437,
+     "M": 1279,
+     "Ne_zp_elements_per_record": 7437,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 5238784,
+     "answer_bytes_per_query": 29748,
+     "hint_bytes": 30461952,
+     "query_bytes_per_query": 5124,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 38047692,
+     "db_matrix_bytes_squished": 12702396,
+     "db_matrix_elements": 9511923,
+     "padded_store_bytes": 11833308,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 2.7895,
+      "min": 2.737,
+      "max": 2.8969,
+      "n": 7
+     },
+     "fill_db_s": 0.0472091,
+     "hint": {
+      "mult_adds_per_s": 2912413167.114202,
+      "path": "library MatrixMul on row blocks, parallel goroutines",
+      "seconds_one_thread_extrapolated": 3.344377529253927,
+      "single_thread_block_rows": 1528,
+      "single_thread_block_seconds_measured": 0.6871331,
+      "wall_seconds_measured": 0.4766776,
+      "workers": 16
+     },
+     "hint_mult_adds": 9740209152,
+     "init_A_s": 0.0865069,
+     "query_ms": {
+      "median": 1.4612,
+      "min": 1.4276,
+      "max": 1.5314,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 2.7739,
+      "min": 2.6602,
+      "max": 3.7562,
+      "n": 7
+     },
+     "shape_total_s": 1.5628758
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 4045.7102270002347,
+     "answer_mult_adds_per_s": 3409902491.4859295,
+     "answer_padded_store_mib_per_s": 4045.5715783203477
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 23.2658,
+     "client_recover_ms_measured": 45.6992,
+     "download_bytes": 475968,
+     "queries": 16,
+     "recovered_ok": true,
+     "requests_timed": 1,
+     "server_answer_ms_measured": 45.6142,
+     "upload_bytes": 81984
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 2.7066,
+      "min": 2.6121,
+      "max": 3.4225,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 1.2881,
+      "min": 1.25275,
+      "max": 2.01265,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 4169.6256108095595
+    }
+   },
+   "16": {
+    "id": "itrust3-10@k16",
+    "store": "itrust3-10",
+    "k": "16",
+    "chunks": 1,
+    "status": "ok",
+    "records": 913,
+    "record_bytes": 13911,
+    "c": 4,
+    "params": {
+     "L": 11182,
+     "M": 913,
+     "Ne_zp_elements_per_record": 11182,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 3739648,
+     "answer_bytes_per_query": 44728,
+     "hint_bytes": 45801472,
+     "query_bytes_per_query": 3660,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 40836664,
+     "db_matrix_bytes_squished": 13642040,
+     "db_matrix_elements": 10209166,
+     "padded_store_bytes": 12700743,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 3.1586,
+      "min": 3.0274,
+      "max": 3.5029,
+      "n": 7
+     },
+     "fill_db_s": 0.064839999,
+     "hint": {
+      "mult_adds_per_s": 2931946586.039461,
+      "path": "library MatrixMul on row blocks, parallel goroutines",
+      "seconds_one_thread_extrapolated": 3.5656127003738316,
+      "single_thread_block_rows": 2140,
+      "single_thread_block_seconds_measured": 0.6823834,
+      "wall_seconds_measured": 0.5451018,
+      "workers": 16
+     },
+     "hint_mult_adds": 10454185984,
+     "init_A_s": 0.0630111,
+     "query_ms": {
+      "median": 1.0042,
+      "min": 0.9049,
+      "max": 1.1279,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 4.242,
+      "min": 4.000499,
+      "max": 5.3582,
+      "n": 7
+     },
+     "shape_total_s": 1.575549
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 3834.8505855057215,
+     "answer_mult_adds_per_s": 3232180712.974103,
+     "answer_padded_store_mib_per_s": 3834.7281701945376
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 4.0399,
+     "client_recover_ms_measured": 16.141899,
+     "download_bytes": 178912,
+     "queries": 4,
+     "recovered_ok": true,
+     "requests_timed": 1,
+     "server_answer_ms_measured": 12.1491,
+     "upload_bytes": 14640
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 2.999,
+      "min": 2.9159,
+      "max": 3.4867,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.9643,
+      "min": 0.9143666666666667,
+      "max": 1.033,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 4038.9326640141285
+    }
+   }
+  },
+  "itrust3-40": {
+   "2": {
+    "id": "itrust3-40@k2",
+    "store": "itrust3-40",
+    "k": "2",
+    "chunks": 1,
+    "status": "skipped: database matrix above the memory limit of this run",
+    "records": 5119,
+    "record_bytes": 39509,
+    "c": 32,
+    "params": {
+     "L": 31758,
+     "M": 5119,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "sigma": 6.4
+    },
+    "sizes": null,
+    "memory": null,
+    "times": {
+     "shape_total_s": 0.0003586
+    },
+    "rate": null,
+    "request_with_c_queries": null,
+    "correctness": null
+   },
+   "16": {
+    "id": "itrust3-40@k16",
+    "store": "itrust3-40",
+    "k": "16",
+    "chunks": 1,
+    "status": "skipped: database matrix above the memory limit of this run",
+    "records": 2833,
+    "record_bytes": 45035,
+    "c": 8,
+    "params": {
+     "L": 36200,
+     "M": 2833,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "sigma": 6.4
+    },
+    "sizes": null,
+    "memory": null,
+    "times": {
+     "shape_total_s": 0.0003628
+    },
+    "rate": null,
+    "request_with_c_queries": null,
+    "correctness": null
+   }
+  },
+  "iam_bundle": {
+   "2": {
+    "id": "iam_bundle@k2",
+    "store": "iam_bundle",
+    "k": "2",
+    "chunks": 1,
+    "status": "ok",
+    "records": 816,
+    "record_bytes": 3524,
+    "c": 32,
+    "params": {
+     "L": 2833,
+     "M": 816,
+     "Ne_zp_elements_per_record": 2833,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 3342336,
+     "answer_bytes_per_query": 11332,
+     "hint_bytes": 11603968,
+     "query_bytes_per_query": 3264,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 9246912,
+     "db_matrix_bytes_squished": 3082304,
+     "db_matrix_elements": 2311728,
+     "padded_store_bytes": 2875584,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 0.6414333333333333,
+      "min": 0.6278,
+      "max": 0.6607333333333333,
+      "n": 7
+     },
+     "fill_db_s": 0.0102585,
+     "hint": {
+      "mult_adds_per_s": 2921305365.70349,
+      "path": "library MatrixMul on row blocks, parallel goroutines",
+      "seconds_one_thread_extrapolated": 0.810325924770259,
+      "single_thread_block_rows": 2394,
+      "single_thread_block_seconds_measured": 0.6847583,
+      "wall_seconds_measured": 0.125829699,
+      "workers": 16
+     },
+     "hint_mult_adds": 2367209472,
+     "init_A_s": 0.0618308,
+     "query_ms": {
+      "median": 0.8622333333333333,
+      "min": 0.8320666666666666,
+      "max": 0.9540000000000001,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 0.981,
+      "min": 0.89775,
+      "max": 0.995,
+      "n": 7
+     },
+     "shape_total_s": 1.0485123
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 4276.003196881377,
+     "answer_mult_adds_per_s": 3604003533.7525334,
+     "answer_padded_store_mib_per_s": 4275.3790034850335
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 28.8739,
+     "client_recover_ms_measured": 31.435999,
+     "download_bytes": 362624,
+     "queries": 32,
+     "recovered_ok": true,
+     "requests_timed": 1,
+     "server_answer_ms_measured": 21.3812,
+     "upload_bytes": 104448
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 0.6416000000000001,
+      "min": 0.6301666666666667,
+      "max": 0.8391,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.8916,
+      "min": 0.8526333333333334,
+      "max": 0.9205,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 4274.892431296153
+    }
+   },
+   "16": {
+    "id": "iam_bundle@k16",
+    "store": "iam_bundle",
+    "k": "16",
+    "chunks": 1,
+    "status": "ok",
+    "records": 578,
+    "record_bytes": 22673,
+    "c": 8,
+    "params": {
+     "L": 18225,
+     "M": 578,
+     "Ne_zp_elements_per_record": 18225,
+     "delta": 4333973,
+     "log2_p": 9.952741247186488,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 991,
+     "records_per_column": 1,
+     "sigma": 6.4,
+     "squishing": 3
+    },
+    "sizes": {
+     "A_matrix_bytes_if_sent": 2367488,
+     "answer_bytes_per_query": 72900,
+     "hint_bytes": 74649600,
+     "query_bytes_per_query": 2316,
+     "seed_bytes_for_A": 16
+    },
+    "memory": {
+     "db_matrix_bytes_one_word_each": 42136200,
+     "db_matrix_bytes_squished": 14069700,
+     "db_matrix_elements": 10534050,
+     "padded_store_bytes": 13104994,
+     "plaintext_bits_per_32bit_word": 29.858223741559463
+    },
+    "times": {
+     "answer_ms": {
+      "median": 3.2,
+      "min": 3.1154,
+      "max": 3.5858,
+      "n": 7
+     },
+     "fill_db_s": 0.1118113,
+     "hint": {
+      "mult_adds_per_s": 2912774989.935375,
+      "path": "library MatrixMul on row blocks, parallel goroutines",
+      "seconds_one_thread_extrapolated": 3.7032957359467455,
+      "single_thread_block_rows": 3380,
+      "single_thread_block_seconds_measured": 0.6868115,
+      "wall_seconds_measured": 0.5377203,
+      "workers": 16
+     },
+     "hint_mult_adds": 10786867200,
+     "init_A_s": 0.0418286,
+     "query_ms": {
+      "median": 0.63845,
+      "min": 0.62485,
+      "max": 0.7667999999999999,
+      "n": 7
+     },
+     "recover_ms": {
+      "median": 6.6557,
+      "min": 6.5082,
+      "max": 6.9635,
+      "n": 7
+     },
+     "shape_total_s": 1.7507871000000002
+    },
+    "rate": {
+     "answer_mib_per_s_library_formula": 3905.693960745812,
+     "answer_mult_adds_per_s": 3291890625,
+     "answer_padded_store_mib_per_s": 3905.5925607681274
+    },
+    "request_with_c_queries": {
+     "client_query_ms_measured": 5.4223,
+     "client_recover_ms_measured": 52.36,
+     "download_bytes": 583200,
+     "queries": 8,
+     "recovered_ok": true,
+     "requests_timed": 1,
+     "server_answer_ms_measured": 25.3108,
+     "upload_bytes": 18528
+    },
+    "correctness": {
+     "all_digits_equal": 3,
+     "bytes_sha256_equal": 3,
+     "library_recover_equals_getelem": 3,
+     "ok": true,
+     "records_checked": 3
+    },
+    "gomaxprocs_1": {
+     "answer_ms": {
+      "median": 3.1117,
+      "min": 3.0176,
+      "max": 3.1977,
+      "n": 7
+     },
+     "query_ms": {
+      "median": 0.616125,
+      "min": 0.592675,
+      "max": 0.6888,
+      "n": 7
+     },
+     "answer_mib_per_s_library_formula": 4016.5249459737765
+    }
+   }
+  },
+  "iam_corpus_1729": {
+   "2": {
+    "id": "iam_corpus_1729@k2",
+    "store": "iam_corpus_1729",
+    "k": "2",
+    "chunks": 1,
+    "status": "skipped: database matrix above the memory limit of this run",
+    "records": 33852,
+    "record_bytes": 21225,
+    "c": 64,
+    "params": {
+     "L": 35926,
+     "M": 16926,
+     "delta": 6126914,
+     "log2_p": 9.453270634010623,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 701,
+     "sigma": 6.4
+    },
+    "sizes": null,
+    "memory": null,
+    "times": {
+     "shape_total_s": 0.0011164
+    },
+    "rate": null,
+    "request_with_c_queries": null,
+    "correctness": null
+   },
+   "16": {
+    "id": "iam_corpus_1729@k16",
+    "store": "iam_corpus_1729",
+    "k": "16",
+    "chunks": 1,
+    "status": "skipped: database matrix above the memory limit of this run",
+    "records": 21330,
+    "record_bytes": 26885,
+    "c": 16,
+    "params": {
+     "L": 22752,
+     "M": 21330,
+     "delta": 6126914,
+     "log2_p": 9.453270634010623,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 701,
+     "sigma": 6.4
+    },
+    "sizes": null,
+    "memory": null,
+    "times": {
+     "shape_total_s": 0.0007384
+    },
+    "rate": null,
+    "request_with_c_queries": null,
+    "correctness": null
+   }
+  },
+  "uci_asof_150k": {
+   "2": {
+    "id": "uci_asof_150k@k2",
+    "store": "uci_asof_150k",
+    "k": "2",
+    "chunks": 1,
+    "status": "skipped: database matrix above the memory limit of this run",
+    "records": 72395,
+    "record_bytes": 1541,
+    "c": 32,
+    "params": {
+     "L": 10168,
+     "M": 9050,
+     "delta": 5156023,
+     "log2_p": 9.702172685365548,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 833,
+     "sigma": 6.4
+    },
+    "sizes": null,
+    "memory": null,
+    "times": {
+     "shape_total_s": 0.0004272
+    },
+    "rate": null,
+    "request_with_c_queries": null,
+    "correctness": null
+   },
+   "16": {
+    "id": "uci_asof_150k@k16",
+    "store": "uci_asof_150k",
+    "k": "16",
+    "chunks": 1,
+    "status": "skipped: database matrix above the memory limit of this run",
+    "records": 45049,
+    "record_bytes": 2225,
+    "c": 8,
+    "params": {
+     "L": 9175,
+     "M": 9010,
+     "delta": 5156023,
+     "log2_p": 9.702172685365548,
+     "logq": 32,
+     "lwe_n": 1024,
+     "p": 833,
+     "sigma": 6.4
+    },
+    "sizes": null,
+    "memory": null,
+    "times": {
+     "shape_total_s": 0.0003742
+    },
+    "rate": null,
+    "request_with_c_queries": null,
+    "correctness": null
+   }
+  }
+ },
+ "profiles_table": [
+  {
+   "store": "kmarket-hier",
+   "k": 2,
+   "n_pages": 23,
+   "b_max": 380,
+   "c_fixed_queries": 16,
+   "padded_store_bytes": 8740,
+   "padding_inflation_over_index_bytes": 1.2,
+   "V_plain": {
+    "cert_bytes_mean": 2189.758,
+    "cert_pages_mean": 5.132,
+    "cert_pages_max": 9,
+    "round_trips_s1_mean": 6.88,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 2790.72,
+    "bucketed_bytes_from_mean_pages": 3040,
+    "fixed_c_bytes": 6080,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 18240,
+    "bytes_per_request_mean_pages": 93608,
+    "bytes_per_request_fixed_c": 291840,
+    "tree_levels": 5,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 306,
+    "M": 23,
+    "Ne": 306,
+    "hint_bytes_per_epoch": 1253376,
+    "query_bytes": 96,
+    "answer_bytes": 1224,
+    "upload_bytes_per_request": 1536,
+    "download_bytes_per_request": 19584,
+    "online_bytes_per_request": 21120,
+    "client_cpu_ms_per_request": 3.607,
+    "server_cpu_ms_per_request": 0.056,
+    "server_answer_ms_per_query_median": 0.002514160839160839,
+    "server_answer_ms_per_query_min_max": [
+     0.0023623003194888177,
+     0.0027678403755868547
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 0.0025081494057724958,
+    "client_query_ms_median": 0.08877727272727273,
+    "client_recover_ms_median": 0.11997894736842105,
+    "answer_mib_per_s": 3321.3,
+    "hint_seconds_one_thread": 0.0027214,
+    "hint_seconds_is_extrapolated": false,
+    "db_matrix_bytes_squished": 9792,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 9.64,
+    "pir_online_over_a1_fixed_c": 3.47,
+    "oram_fixed_c_over_pir_online": 13.82,
+    "pir_download_per_query_over_b_max": 3.221,
+    "hint_over_b_max": 3298.4,
+    "hint_over_index_bytes": 175.9,
+    "hint_over_u0_square_model": 3.6
+   }
+  },
+  {
+   "store": "kmarket-hier",
+   "k": 16,
+   "n_pages": 16,
+   "b_max": 761,
+   "c_fixed_queries": 8,
+   "padded_store_bytes": 12176,
+   "padding_inflation_over_index_bytes": 2.1,
+   "V_plain": {
+    "cert_bytes_mean": 1889.18,
+    "cert_pages_mean": 3.112,
+    "cert_pages_max": 6,
+    "round_trips_s1_mean": 4.86,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 2824.832,
+    "bucketed_bytes_from_mean_pages": 3044,
+    "fixed_c_bytes": 6088,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 30440,
+    "bytes_per_request_mean_pages": 94729,
+    "bytes_per_request_fixed_c": 243520,
+    "tree_levels": 4,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 612,
+    "M": 16,
+    "Ne": 612,
+    "hint_bytes_per_epoch": 2506752,
+    "query_bytes": 72,
+    "answer_bytes": 2448,
+    "upload_bytes_per_request": 576,
+    "download_bytes_per_request": 19584,
+    "online_bytes_per_request": 20160,
+    "client_cpu_ms_per_request": 2.713,
+    "server_cpu_ms_per_request": 0.04,
+    "server_answer_ms_per_query_median": 0.003943765903307888,
+    "server_answer_ms_per_query_min_max": [
+     0.003723598820058997,
+     0.00438259587020649
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 0.0039025751072961374,
+    "client_query_ms_median": 0.08350384615384615,
+    "client_recover_ms_median": 0.2441125,
+    "answer_mib_per_s": 2945.9,
+    "hint_seconds_one_thread": 0.0100826,
+    "hint_seconds_is_extrapolated": false,
+    "db_matrix_bytes_squished": 14688,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 10.67,
+    "pir_online_over_a1_fixed_c": 3.31,
+    "oram_fixed_c_over_pir_online": 12.08,
+    "pir_download_per_query_over_b_max": 3.217,
+    "hint_over_b_max": 3294.0,
+    "hint_over_index_bytes": 434.3,
+    "hint_over_u0_square_model": 8.1
+   }
+  },
+  {
+   "store": "conference3",
+   "k": 2,
+   "n_pages": 29,
+   "b_max": 419,
+   "c_fixed_queries": 32,
+   "padded_store_bytes": 12151,
+   "padding_inflation_over_index_bytes": 1.5,
+   "V_plain": {
+    "cert_bytes_mean": 2265.6,
+    "cert_pages_mean": 5.84,
+    "cert_pages_max": 22,
+    "round_trips_s1_mean": 6.698,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 3841.392,
+    "bucketed_bytes_from_mean_pages": 3352,
+    "fixed_c_bytes": 13408,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 20112,
+    "bytes_per_request_mean_pages": 117454,
+    "bytes_per_request_fixed_c": 643584,
+    "tree_levels": 5,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 337,
+    "M": 29,
+    "Ne": 337,
+    "hint_bytes_per_epoch": 1380352,
+    "query_bytes": 120,
+    "answer_bytes": 1348,
+    "upload_bytes_per_request": 3840,
+    "download_bytes_per_request": 43136,
+    "online_bytes_per_request": 46976,
+    "client_cpu_ms_per_request": 6.65,
+    "server_cpu_ms_per_request": 0.16,
+    "server_answer_ms_per_query_median": 0.0032608988764044945,
+    "server_answer_ms_per_query_min_max": [
+     0.0032153688524590163,
+     0.003583401639344262
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 0.003269304556354916,
+    "client_query_ms_median": 0.0876391304347826,
+    "client_recover_ms_median": 0.10392222222222222,
+    "answer_mib_per_s": 3555.8,
+    "hint_seconds_one_thread": 0.0038721,
+    "hint_seconds_is_extrapolated": false,
+    "db_matrix_bytes_squished": 13480,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 20.73,
+    "pir_online_over_a1_fixed_c": 3.5,
+    "oram_fixed_c_over_pir_online": 13.7,
+    "pir_download_per_query_over_b_max": 3.217,
+    "hint_over_b_max": 3294.4,
+    "hint_over_index_bytes": 172.7,
+    "hint_over_u0_square_model": 3.7
+   }
+  },
+  {
+   "store": "conference3",
+   "k": 16,
+   "n_pages": 16,
+   "b_max": 2301,
+   "c_fixed_queries": 16,
+   "padded_store_bytes": 36816,
+   "padding_inflation_over_index_bytes": 7.4,
+   "V_plain": {
+    "cert_bytes_mean": 2749.124,
+    "cert_pages_mean": 2.06,
+    "cert_pages_max": 9,
+    "round_trips_s1_mean": 2.918,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 5223.27,
+    "bucketed_bytes_from_mean_pages": 9204,
+    "fixed_c_bytes": 36816,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 92040,
+    "bytes_per_request_mean_pages": 189602,
+    "bytes_per_request_fixed_c": 1472640,
+    "tree_levels": 4,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 1850,
+    "M": 16,
+    "Ne": 1850,
+    "hint_bytes_per_epoch": 7577600,
+    "query_bytes": 72,
+    "answer_bytes": 7400,
+    "upload_bytes_per_request": 1152,
+    "download_bytes_per_request": 118400,
+    "online_bytes_per_request": 119552,
+    "client_cpu_ms_per_request": 11.543,
+    "server_cpu_ms_per_request": 0.232,
+    "server_answer_ms_per_query_median": 0.011920245398773007,
+    "server_answer_ms_per_query_min_max": [
+     0.011362987012987012,
+     0.012750306748466257
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 0.011692810457516339,
+    "client_query_ms_median": 0.07672727272727273,
+    "client_recover_ms_median": 0.585475,
+    "answer_mib_per_s": 2946.2,
+    "hint_seconds_one_thread": 0.0144514,
+    "hint_seconds_is_extrapolated": false,
+    "db_matrix_bytes_squished": 44400,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 43.49,
+    "pir_online_over_a1_fixed_c": 3.25,
+    "oram_fixed_c_over_pir_online": 12.32,
+    "pir_download_per_query_over_b_max": 3.216,
+    "hint_over_b_max": 3293.2,
+    "hint_over_index_bytes": 1527.4,
+    "hint_over_u0_square_model": 26.1
+   }
+  },
+  {
+   "store": "gpms",
+   "k": 2,
+   "n_pages": 193,
+   "b_max": 4596,
+   "c_fixed_queries": 32,
+   "padded_store_bytes": 887028,
+   "padding_inflation_over_index_bytes": 5.8,
+   "V_plain": {
+    "cert_bytes_mean": 7187.45,
+    "cert_pages_mean": 11.45,
+    "cert_pages_max": 25,
+    "round_trips_s1_mean": 13.1,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 71084.8,
+    "bucketed_bytes_from_mean_pages": 73536,
+    "fixed_c_bytes": 147072,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 330912,
+    "bytes_per_request_mean_pages": 3788942,
+    "bytes_per_request_fixed_c": 10589184,
+    "tree_levels": 8,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 3695,
+    "M": 193,
+    "Ne": 3695,
+    "hint_bytes_per_epoch": 15134720,
+    "query_bytes": 780,
+    "answer_bytes": 14780,
+    "upload_bytes_per_request": 24960,
+    "download_bytes_per_request": 472960,
+    "online_bytes_per_request": 497920,
+    "client_cpu_ms_per_request": 49.232,
+    "server_cpu_ms_per_request": 7.205,
+    "server_answer_ms_per_query_median": 0.20276,
+    "server_answer_ms_per_query_min_max": [
+     0.19580999999999998,
+     0.20826989999999998
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 0.19838,
+    "client_query_ms_median": 0.250287375,
+    "client_recover_ms_median": 1.23985,
+    "answer_mib_per_s": 4172.9,
+    "hint_seconds_one_thread": 0.256537699,
+    "hint_seconds_is_extrapolated": false,
+    "db_matrix_bytes_squished": 960700,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 69.28,
+    "pir_online_over_a1_fixed_c": 3.39,
+    "oram_fixed_c_over_pir_online": 21.27,
+    "pir_download_per_query_over_b_max": 3.216,
+    "hint_over_b_max": 3293.0,
+    "hint_over_index_bytes": 99.5,
+    "hint_over_u0_square_model": 9.5
+   }
+  },
+  {
+   "store": "gpms",
+   "k": 16,
+   "n_pages": 117,
+   "b_max": 4867,
+   "c_fixed_queries": 16,
+   "padded_store_bytes": 569439,
+   "padding_inflation_over_index_bytes": 4.5,
+   "V_plain": {
+    "cert_bytes_mean": 9738.483,
+    "cert_pages_mean": 4.683,
+    "cert_pages_max": 11,
+    "round_trips_s1_mean": 6.283,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 29850.933,
+    "bucketed_bytes_from_mean_pages": 38936,
+    "fixed_c_bytes": 77872,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 311488,
+    "bytes_per_request_mean_pages": 1458698,
+    "bytes_per_request_fixed_c": 4983808,
+    "tree_levels": 7,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 3913,
+    "M": 117,
+    "Ne": 3913,
+    "hint_bytes_per_epoch": 16027648,
+    "query_bytes": 468,
+    "answer_bytes": 15652,
+    "upload_bytes_per_request": 7488,
+    "download_bytes_per_request": 250432,
+    "online_bytes_per_request": 257920,
+    "client_cpu_ms_per_request": 25.217,
+    "server_cpu_ms_per_request": 2.245,
+    "server_answer_ms_per_query_median": 0.12599333333333332,
+    "server_answer_ms_per_query_min_max": [
+     0.12538,
+     0.13140666666666667
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 0.12818000000000002,
+    "client_query_ms_median": 0.17275454545454547,
+    "client_recover_ms_median": 1.36535,
+    "answer_mib_per_s": 4311.2,
+    "hint_seconds_one_thread": 0.1668005,
+    "hint_seconds_is_extrapolated": false,
+    "db_matrix_bytes_squished": 610428,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 26.48,
+    "pir_online_over_a1_fixed_c": 3.31,
+    "oram_fixed_c_over_pir_online": 19.32,
+    "pir_download_per_query_over_b_max": 3.216,
+    "hint_over_b_max": 3293.1,
+    "hint_over_index_bytes": 128.0,
+    "hint_over_u0_square_model": 11.1
+   }
+  },
+  {
+   "store": "itrust3-10",
+   "k": 2,
+   "n_pages": 1279,
+   "b_max": 9252,
+   "c_fixed_queries": 16,
+   "padded_store_bytes": 11833308,
+   "padding_inflation_over_index_bytes": 23.2,
+   "V_plain": {
+    "cert_bytes_mean": 13216.9,
+    "cert_pages_mean": 2.237,
+    "cert_pages_max": 10,
+    "round_trips_s1_mean": 3.2,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 24980.4,
+    "bucketed_bytes_from_mean_pages": 37008,
+    "fixed_c_bytes": 148032,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 888192,
+    "bytes_per_request_mean_pages": 1986886,
+    "bytes_per_request_fixed_c": 14211072,
+    "tree_levels": 11,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 7437,
+    "M": 1279,
+    "Ne": 7437,
+    "hint_bytes_per_epoch": 30461952,
+    "query_bytes": 5124,
+    "answer_bytes": 29748,
+    "upload_bytes_per_request": 81984,
+    "download_bytes_per_request": 475968,
+    "online_bytes_per_request": 557952,
+    "client_cpu_ms_per_request": 68.965,
+    "server_cpu_ms_per_request": 45.614,
+    "server_answer_ms_per_query_median": 2.7895,
+    "server_answer_ms_per_query_min_max": [
+     2.737,
+     2.8969
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 2.7066,
+    "client_query_ms_median": 1.4612,
+    "client_recover_ms_median": 2.7739,
+    "answer_mib_per_s": 4045.7,
+    "hint_seconds_one_thread": 3.344377529253927,
+    "hint_seconds_is_extrapolated": true,
+    "db_matrix_bytes_squished": 12702396,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 42.22,
+    "pir_online_over_a1_fixed_c": 3.77,
+    "oram_fixed_c_over_pir_online": 25.47,
+    "pir_download_per_query_over_b_max": 3.215,
+    "hint_over_b_max": 3292.5,
+    "hint_over_index_bytes": 59.7,
+    "hint_over_u0_square_model": 10.4
+   }
+  },
+  {
+   "store": "itrust3-10",
+   "k": 16,
+   "n_pages": 913,
+   "b_max": 13911,
+   "c_fixed_queries": 4,
+   "padded_store_bytes": 12700743,
+   "padding_inflation_over_index_bytes": 36.1,
+   "V_plain": {
+    "cert_bytes_mean": 13909.1,
+    "cert_pages_mean": 1.087,
+    "cert_pages_max": 4,
+    "round_trips_s1_mean": 2.05,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 15128.212,
+    "bucketed_bytes_from_mean_pages": 27822,
+    "fixed_c_bytes": 55644,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 1224168,
+    "bytes_per_request_mean_pages": 1330671,
+    "bytes_per_request_fixed_c": 4896672,
+    "tree_levels": 10,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 11182,
+    "M": 913,
+    "Ne": 11182,
+    "hint_bytes_per_epoch": 45801472,
+    "query_bytes": 3660,
+    "answer_bytes": 44728,
+    "upload_bytes_per_request": 14640,
+    "download_bytes_per_request": 178912,
+    "online_bytes_per_request": 193552,
+    "client_cpu_ms_per_request": 20.182,
+    "server_cpu_ms_per_request": 12.149,
+    "server_answer_ms_per_query_median": 3.1586,
+    "server_answer_ms_per_query_min_max": [
+     3.0274,
+     3.5029
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 2.999,
+    "client_query_ms_median": 1.0042,
+    "client_recover_ms_median": 4.242,
+    "answer_mib_per_s": 3834.9,
+    "hint_seconds_one_thread": 3.5656127003738316,
+    "hint_seconds_is_extrapolated": true,
+    "db_matrix_bytes_squished": 13642040,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 13.92,
+    "pir_online_over_a1_fixed_c": 3.48,
+    "oram_fixed_c_over_pir_online": 25.3,
+    "pir_download_per_query_over_b_max": 3.215,
+    "hint_over_b_max": 3292.5,
+    "hint_over_index_bytes": 130.2,
+    "hint_over_u0_square_model": 18.8
+   }
+  },
+  {
+   "store": "itrust3-40",
+   "k": 2,
+   "n_pages": 5119,
+   "b_max": 39509,
+   "c_fixed_queries": 32,
+   "padded_store_bytes": 202246571,
+   "padding_inflation_over_index_bytes": 92.8,
+   "V_plain": {
+    "cert_bytes_mean": 65941.543,
+    "cert_pages_mean": 7.13,
+    "cert_pages_max": 19,
+    "round_trips_s1_mean": 8.13,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 353210.46,
+    "bucketed_bytes_from_mean_pages": 316072,
+    "fixed_c_bytes": 1264288,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 4425008,
+    "bytes_per_request_mean_pages": 31550307,
+    "bytes_per_request_fixed_c": 141600256,
+    "tree_levels": 13,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": false,
+    "status": "skipped: database matrix above the memory limit of this run"
+   }
+  },
+  {
+   "store": "itrust3-40",
+   "k": 16,
+   "n_pages": 2833,
+   "b_max": 45035,
+   "c_fixed_queries": 8,
+   "padded_store_bytes": 127584155,
+   "padding_inflation_over_index_bytes": 102.8,
+   "V_plain": {
+    "cert_bytes_mean": 49589.993,
+    "cert_pages_mean": 2.57,
+    "cert_pages_max": 6,
+    "round_trips_s1_mean": 3.57,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 124146.483,
+    "bucketed_bytes_from_mean_pages": 180140,
+    "fixed_c_bytes": 360280,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 4683640,
+    "bytes_per_request_mean_pages": 12036955,
+    "bytes_per_request_fixed_c": 37469120,
+    "tree_levels": 12,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": false,
+    "status": "skipped: database matrix above the memory limit of this run"
+   }
+  },
+  {
+   "store": "iam_bundle",
+   "k": 2,
+   "n_pages": 816,
+   "b_max": 3524,
+   "c_fixed_queries": 32,
+   "padded_store_bytes": 2875584,
+   "padding_inflation_over_index_bytes": 6.7,
+   "V_plain": {
+    "cert_bytes_mean": 10629.183,
+    "cert_pages_mean": 11.433,
+    "cert_pages_max": 18,
+    "round_trips_s1_mean": 11.442,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 56853.867,
+    "bucketed_bytes_from_mean_pages": 56384,
+    "fixed_c_bytes": 112768,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 310112,
+    "bytes_per_request_mean_pages": 3545510,
+    "bytes_per_request_fixed_c": 9923584,
+    "tree_levels": 10,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 2833,
+    "M": 816,
+    "Ne": 2833,
+    "hint_bytes_per_epoch": 11603968,
+    "query_bytes": 3264,
+    "answer_bytes": 11332,
+    "upload_bytes_per_request": 104448,
+    "download_bytes_per_request": 362624,
+    "online_bytes_per_request": 467072,
+    "client_cpu_ms_per_request": 60.31,
+    "server_cpu_ms_per_request": 21.381,
+    "server_answer_ms_per_query_median": 0.6414333333333333,
+    "server_answer_ms_per_query_min_max": [
+     0.6278,
+     0.6607333333333333
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 0.6416000000000001,
+    "client_query_ms_median": 0.8622333333333333,
+    "client_recover_ms_median": 0.981,
+    "answer_mib_per_s": 4276.0,
+    "hint_seconds_one_thread": 0.810325924770259,
+    "hint_seconds_is_extrapolated": true,
+    "db_matrix_bytes_squished": 3082304,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 43.94,
+    "pir_online_over_a1_fixed_c": 4.14,
+    "oram_fixed_c_over_pir_online": 21.25,
+    "pir_download_per_query_over_b_max": 3.216,
+    "hint_over_b_max": 3292.8,
+    "hint_over_index_bytes": 26.9,
+    "hint_over_u0_square_model": 4.3
+   }
+  },
+  {
+   "store": "iam_bundle",
+   "k": 16,
+   "n_pages": 578,
+   "b_max": 22673,
+   "c_fixed_queries": 8,
+   "padded_store_bytes": 13104994,
+   "padding_inflation_over_index_bytes": 44.8,
+   "V_plain": {
+    "cert_bytes_mean": 27945.7,
+    "cert_pages_mean": 4.075,
+    "cert_pages_max": 6,
+    "round_trips_s1_mean": 4.083,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 96738.133,
+    "bucketed_bytes_from_mean_pages": 181384,
+    "fixed_c_bytes": 181384,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 1995224,
+    "bytes_per_request_mean_pages": 8130538,
+    "bytes_per_request_fixed_c": 15961792,
+    "tree_levels": 10,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": true,
+    "kernel": "pure Go port",
+    "p": 991,
+    "L": 18225,
+    "M": 578,
+    "Ne": 18225,
+    "hint_bytes_per_epoch": 74649600,
+    "query_bytes": 2316,
+    "answer_bytes": 72900,
+    "upload_bytes_per_request": 18528,
+    "download_bytes_per_request": 583200,
+    "online_bytes_per_request": 601728,
+    "client_cpu_ms_per_request": 57.782,
+    "server_cpu_ms_per_request": 25.311,
+    "server_answer_ms_per_query_median": 3.2,
+    "server_answer_ms_per_query_min_max": [
+     3.1154,
+     3.5858
+    ],
+    "server_answer_ms_per_query_median_gomaxprocs_1": 3.1117,
+    "client_query_ms_median": 0.63845,
+    "client_recover_ms_median": 6.6557,
+    "answer_mib_per_s": 3905.7,
+    "hint_seconds_one_thread": 3.7032957359467455,
+    "hint_seconds_is_extrapolated": true,
+    "db_matrix_bytes_squished": 14069700,
+    "recovered_byte_for_byte": true
+   },
+   "ratios": {
+    "pir_online_over_plain": 21.53,
+    "pir_online_over_a1_fixed_c": 3.32,
+    "oram_fixed_c_over_pir_online": 26.53,
+    "pir_download_per_query_over_b_max": 3.215,
+    "hint_over_b_max": 3292.4,
+    "hint_over_index_bytes": 255.4,
+    "hint_over_u0_square_model": 33.7
+   }
+  },
+  {
+   "store": "iam_corpus_1729",
+   "k": 2,
+   "n_pages": 33852,
+   "b_max": 21225,
+   "c_fixed_queries": 64,
+   "padded_store_bytes": 718508700,
+   "padding_inflation_over_index_bytes": 34.9,
+   "V_plain": {
+    "cert_bytes_mean": 10087.338,
+    "cert_pages_mean": 13.493,
+    "cert_pages_max": 35,
+    "round_trips_s1_mean": 14.08,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 367334.0,
+    "bucketed_bytes_from_mean_pages": 339600,
+    "fixed_c_bytes": 1358400,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 2886600,
+    "bytes_per_request_mean_pages": 38948894,
+    "bytes_per_request_fixed_c": 184742400,
+    "tree_levels": 16,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": false,
+    "status": "skipped: database matrix above the memory limit of this run"
+   }
+  },
+  {
+   "store": "iam_corpus_1729",
+   "k": 16,
+   "n_pages": 21330,
+   "b_max": 26885,
+   "c_fixed_queries": 16,
+   "padded_store_bytes": 573457050,
+   "padding_inflation_over_index_bytes": 43.6,
+   "V_plain": {
+    "cert_bytes_mean": 13456.37,
+    "cert_pages_mean": 4.598,
+    "cert_pages_max": 11,
+    "round_trips_s1_mean": 5.185,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 185506.5,
+    "bucketed_bytes_from_mean_pages": 215080,
+    "fixed_c_bytes": 430160,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 3441280,
+    "bytes_per_request_mean_pages": 15823005,
+    "bytes_per_request_fixed_c": 55060480,
+    "tree_levels": 15,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": false,
+    "status": "skipped: database matrix above the memory limit of this run"
+   }
+  },
+  {
+   "store": "uci_asof_150k",
+   "k": 2,
+   "n_pages": 72395,
+   "b_max": 1541,
+   "c_fixed_queries": 32,
+   "padded_store_bytes": 111560695,
+   "padding_inflation_over_index_bytes": 5.5,
+   "V_plain": {
+    "cert_bytes_mean": 6602.618,
+    "cert_pages_mean": 18.362,
+    "cert_pages_max": 25,
+    "round_trips_s1_mean": 18.362,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 43271.28,
+    "bucketed_bytes_from_mean_pages": 49312,
+    "fixed_c_bytes": 49312,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 221904,
+    "bytes_per_request_mean_pages": 4074601,
+    "bytes_per_request_fixed_c": 7100928,
+    "tree_levels": 17,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": false,
+    "status": "skipped: database matrix above the memory limit of this run"
+   }
+  },
+  {
+   "store": "uci_asof_150k",
+   "k": 16,
+   "n_pages": 45049,
+   "b_max": 2225,
+   "c_fixed_queries": 8,
+   "padded_store_bytes": 100234025,
+   "padding_inflation_over_index_bytes": 7.1,
+   "V_plain": {
+    "cert_bytes_mean": 8704.49,
+    "cert_pages_mean": 6.59,
+    "cert_pages_max": 8,
+    "round_trips_s1_mean": 6.59,
+    "round_trips_one_shot": 1,
+    "tls_bytes": null,
+    "latency_ms": null
+   },
+   "A1_padded": {
+    "bucketed_bytes_mean": 17800.0,
+    "bucketed_bytes_from_mean_pages": 17800,
+    "fixed_c_bytes": 17800,
+    "paced_latency_ms": null,
+    "tls_padded_bytes": null,
+    "note": "Theorem 2 column: page count padded to a power of two, every page to B_max; pacing and TLS record padding are measured in U3.2"
+   },
+   "ORAM_model": {
+    "bytes_per_page_access": 302600,
+    "bytes_per_request_mean_pages": 1994134,
+    "bytes_per_request_fixed_c": 2420800,
+    "tree_levels": 16,
+    "Z": 4,
+    "note": "model only (U0 p4 formula: 2 Z (ceil(log2 N) + 1) blocks of B_max per access); nothing was run"
+   },
+   "P_simplepir": {
+    "measured": false,
+    "status": "skipped: database matrix above the memory limit of this run"
+   }
+  }
+ ],
+ "findings": {
+  "headline": {
+   "configurations_measured": 10,
+   "hint_mib_per_epoch": {
+    "min": 1.2,
+    "median": 14.43,
+    "max": 71.19,
+    "n": 10
+   },
+   "online_kib_per_request": {
+    "min": 19.7,
+    "median": 251.9,
+    "max": 587.6,
+    "n": 10
+   },
+   "server_cpu_ms_per_request": {
+    "min": 0.04,
+    "median": 7.205,
+    "max": 45.614,
+    "n": 10
+   },
+   "client_cpu_ms_per_request": {
+    "min": 2.713,
+    "median": 25.217,
+    "max": 68.965,
+    "n": 10
+   },
+   "answer_mib_per_s": {
+    "min": 2945.9,
+    "median": 3905.7,
+    "max": 4311.2,
+    "n": 10
+   },
+   "padding_inflation_over_index_bytes": {
+    "min": 1.2,
+    "median": 6.7,
+    "max": 44.8,
+    "n": 10
+   },
+   "costliest_request": {
+    "store": "itrust3-10",
+    "k": 2,
+    "c": 16,
+    "server_cpu_ms": 45.614,
+    "online_bytes": 557952
+   },
+   "k16_lower_online_bytes_on": [
+    "kmarket-hier",
+    "gpms",
+    "itrust3-10"
+   ],
+   "k16_higher_online_bytes_on": [
+    "conference3",
+    "iam_bundle"
+   ],
+   "k16_lower_hint_on": [],
+   "k16_higher_hint_on": [
+    "kmarket-hier",
+    "conference3",
+    "gpms",
+    "itrust3-10",
+    "iam_bundle"
+   ],
+   "k16_lower_server_cpu_on": [
+    "kmarket-hier",
+    "gpms",
+    "itrust3-10"
+   ],
+   "k16_over_k2_online_bytes": {
+    "min": 0.347,
+    "median": 0.955,
+    "max": 2.545,
+    "n": 5
+   },
+   "k16_over_k2_hint_bytes": {
+    "min": 1.059,
+    "median": 2.0,
+    "max": 6.433,
+    "n": 5
+   },
+   "k16_over_k2_queries": {
+    "min": 0.25,
+    "median": 0.5,
+    "max": 0.5,
+    "n": 5
+   }
+  },
+  "k16_versus_k2": {
+   "rows": [
+    {
+     "store": "kmarket-hier",
+     "c_k2": 16,
+     "c_k16": 8,
+     "b_max_k2": 380,
+     "b_max_k16": 761,
+     "online_bytes_k2": 21120,
+     "online_bytes_k16": 20160,
+     "server_ms_k2": 0.056,
+     "server_ms_k16": 0.04,
+     "client_ms_k2": 3.607,
+     "client_ms_k16": 2.713,
+     "hint_bytes_k2": 1253376,
+     "hint_bytes_k16": 2506752,
+     "k16_over_k2": {
+      "online_bytes": 0.955,
+      "server_ms": 0.714,
+      "client_ms": 0.752,
+      "hint_bytes": 2.0,
+      "queries": 0.5
+     }
+    },
+    {
+     "store": "conference3",
+     "c_k2": 32,
+     "c_k16": 16,
+     "b_max_k2": 419,
+     "b_max_k16": 2301,
+     "online_bytes_k2": 46976,
+     "online_bytes_k16": 119552,
+     "server_ms_k2": 0.16,
+     "server_ms_k16": 0.232,
+     "client_ms_k2": 6.65,
+     "client_ms_k16": 11.543,
+     "hint_bytes_k2": 1380352,
+     "hint_bytes_k16": 7577600,
+     "k16_over_k2": {
+      "online_bytes": 2.545,
+      "server_ms": 1.45,
+      "client_ms": 1.736,
+      "hint_bytes": 5.49,
+      "queries": 0.5
+     }
+    },
+    {
+     "store": "gpms",
+     "c_k2": 32,
+     "c_k16": 16,
+     "b_max_k2": 4596,
+     "b_max_k16": 4867,
+     "online_bytes_k2": 497920,
+     "online_bytes_k16": 257920,
+     "server_ms_k2": 7.205,
+     "server_ms_k16": 2.245,
+     "client_ms_k2": 49.232,
+     "client_ms_k16": 25.217,
+     "hint_bytes_k2": 15134720,
+     "hint_bytes_k16": 16027648,
+     "k16_over_k2": {
+      "online_bytes": 0.518,
+      "server_ms": 0.312,
+      "client_ms": 0.512,
+      "hint_bytes": 1.059,
+      "queries": 0.5
+     }
+    },
+    {
+     "store": "itrust3-10",
+     "c_k2": 16,
+     "c_k16": 4,
+     "b_max_k2": 9252,
+     "b_max_k16": 13911,
+     "online_bytes_k2": 557952,
+     "online_bytes_k16": 193552,
+     "server_ms_k2": 45.614,
+     "server_ms_k16": 12.149,
+     "client_ms_k2": 68.965,
+     "client_ms_k16": 20.182,
+     "hint_bytes_k2": 30461952,
+     "hint_bytes_k16": 45801472,
+     "k16_over_k2": {
+      "online_bytes": 0.347,
+      "server_ms": 0.266,
+      "client_ms": 0.293,
+      "hint_bytes": 1.504,
+      "queries": 0.25
+     }
+    },
+    {
+     "store": "iam_bundle",
+     "c_k2": 32,
+     "c_k16": 8,
+     "b_max_k2": 3524,
+     "b_max_k16": 22673,
+     "online_bytes_k2": 467072,
+     "online_bytes_k16": 601728,
+     "server_ms_k2": 21.381,
+     "server_ms_k16": 25.311,
+     "client_ms_k2": 60.31,
+     "client_ms_k16": 57.782,
+     "hint_bytes_k2": 11603968,
+     "hint_bytes_k16": 74649600,
+     "k16_over_k2": {
+      "online_bytes": 1.288,
+      "server_ms": 1.184,
+      "client_ms": 0.958,
+      "hint_bytes": 6.433,
+      "queries": 0.25
+     }
+    }
+   ],
+   "stores_where_k16_is_lower": {
+    "online_bytes": 3,
+    "server_cpu": 3,
+    "client_cpu": 4,
+    "hint": 0,
+    "queries": 5,
+    "stores": 5
+   },
+   "reading": "fixed c page queries per request (c = largest certificate of the sample, padded to a power of two); every query is one full pass over the padded store"
+  },
+  "layout": {
+   "configurations_measured": 10,
+   "one_record_per_column": 10,
+   "reading": "PickParams stacks the Z_p digits of a record in one column; when a page needs more digits than sqrt(N * Ne) the matrix has L = Ne rows and one page per column, so the answer to one query is one padded page in 32-bit words and the hint is n * L words"
+  },
+  "hint_bytes_over_b_max": {
+   "min": 3292.4,
+   "median": 3293.1,
+   "max": 3298.4,
+   "n": 10
+  },
+  "answer_bytes_per_query_over_b_max": {
+   "min": 3.215,
+   "median": 3.216,
+   "max": 3.221,
+   "n": 10
+  },
+  "hint_measured_over_u0_square_model": {
+   "min": 3.6,
+   "median": 10.4,
+   "max": 33.7,
+   "n": 10,
+   "reading": "U0 Table 3 priced the hint as sqrt(D) * n words for a square byte matrix over the unpadded store; the measured layout cannot put a page into sqrt(D) bytes"
+  },
+  "pir_online_bytes_over_a1_fixed_c_bytes": {
+   "min": 3.25,
+   "median": 3.47,
+   "max": 4.14,
+   "n": 10
+  },
+  "pir_online_bytes_over_plain_certificate_bytes": {
+   "min": 9.64,
+   "median": 26.48,
+   "max": 69.28,
+   "n": 10
+  },
+  "oram_model_bytes_over_pir_online_bytes": {
+   "min": 12.08,
+   "median": 21.25,
+   "max": 26.53,
+   "n": 10
+  },
+  "chunked_layout_sweep": {}
+ }
+}

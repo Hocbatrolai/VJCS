@@ -1,0 +1,47 @@
+{
+ "reviewer": "U7 red-team audit (a5), visual inspection of the PNG renders (110 dpi) of the U6 package",
+ "pages": {
+  "main_18": {
+   "verdict": "finding",
+   "severity": "moderate",
+   "note": "Figure 1 labels the verifier \"WIRE v2.1\", whose verifiers do not check the leaf position and the quorum that the transparency box of the same figure states (leaf index = e - e0, |trusted| + f < 2t); \"B_max\" is set with a literal underscore.",
+   "fix": "WIRE v2.2 in the verifier box; B_max as a subscript"
+  },
+  "main_26": {
+   "verdict": "finding",
+   "severity": "moderate",
+   "note": "Figure 3(b) is titled \"exact cuts (Theorem 4)\", the numbering of the earlier theory notes; in the manuscript bag-free exactness is Theorem 2 (the caption of the same figure says Theorem 2). Figure 2 is clean.",
+   "fix": "title \"(b) exact cuts (Theorem 2)\""
+  },
+  "main_27": {
+   "verdict": "ok",
+   "note": "Figure 4: legible, labels inside the axes, no overlap."
+  },
+  "main_28": {
+   "verdict": "ok",
+   "note": "Figure 5: legible; the dashed reference line and its label do not collide with the points."
+  },
+  "main_29": {
+   "verdict": "ok",
+   "note": "Figure 6: legend above the panels, three panels legible."
+  },
+  "main_30": {
+   "verdict": "finding",
+   "severity": "minor",
+   "note": "Figure 7(b): the axis label reads \"largest page B_max (bytes)\" with a literal underscore, while the text sets B_max with a subscript.",
+   "fix": "mathtext subscript"
+  },
+  "esm_06": {
+   "verdict": "finding",
+   "severity": "moderate",
+   "note": "Figure S1: the exponents of the log-axis tick labels (10^-3 ... 10^2) are set at 4.3 pt, too small to read in print (the measured minimum of the package).",
+   "fix": "plain decimal tick labels as in Figure 5(a), or larger ticks"
+  },
+  "letter_01": {
+   "verdict": "finding",
+   "severity": "moderate",
+   "note": "The letter repeats \"872 theorems\" and \"all 24 main results\" without the scope qualifiers of the manuscript; it says nothing of the WIRE v2.2 closure. Layout: one A4 page, black text, list indents fine.",
+   "fix": "update the counts and add one clause on v2.2"
+  }
+ }
+}

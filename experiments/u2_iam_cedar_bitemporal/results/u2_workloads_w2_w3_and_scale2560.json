@@ -1,0 +1,4988 @@
+{
+ "meta": {
+  "quick": false,
+  "header_mode": "ii",
+  "seed": 20261211,
+  "W2": "bootstrap of joint Amazon rows, rank-preserving map into the policy domains",
+  "W3": "rule-guided role-consistent requests",
+  "RB2": "Milestone 1 run_b2(ranked=True), binary index only",
+  "seconds": 106.9
+ },
+ "w1_vs_w2": {
+  "kmarket-hier": {
+   "requests": 500,
+   "keys": 4,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.0575,
+     "key_pairs": 40,
+     "distinct_requests": 394
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.0718,
+     "key_pairs": 40,
+     "distinct_requests": 281
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.03,
+     "key_pairs": 40,
+     "distinct_requests": 316
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 153,
+      "NA": 51,
+      "D": 213,
+      "I": 83
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.962,
+      "S0": 7.306,
+      "S1": 6.88,
+      "S1D": 6.88,
+      "S2": 7.75,
+      "CERT*": 6.488,
+      "OPT": 6.488,
+      "RB2": 7.986,
+      "S1H": 6.816
+     },
+     "mean_bytes_S1": 2189.8,
+     "mean_rounds_S2": 5.394,
+     "gap_to_OPT_percent": {
+      "S1": 6.04,
+      "S1D": 6.04,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "D": 276,
+      "I": 44,
+      "P": 122,
+      "NA": 58
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.922,
+      "S0": 6.43,
+      "S1": 6.124,
+      "S1D": 6.124,
+      "S2": 7.706,
+      "CERT*": 5.944,
+      "OPT": 5.944,
+      "RB2": 6.892,
+      "S1H": 5.94
+     },
+     "mean_bytes_S1": 1980.7,
+     "mean_rounds_S2": 5.292,
+     "gap_to_OPT_percent": {
+      "S1": 3.03,
+      "S1D": 3.03,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "D": 422,
+      "P": 58,
+      "I": 20
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 11.398,
+      "S0": 7.706,
+      "S1": 7.414,
+      "S1D": 7.414,
+      "S2": 8.86,
+      "CERT*": 6.45,
+      "RB2": 7.986,
+      "S1H": 7.488
+     },
+     "mean_bytes_S1": 2363.3,
+     "mean_rounds_S2": 6.024
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 6.816,
+      "S1D": 6.816,
+      "S1H": 6.816,
+      "best": 6.816,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 5.94,
+      "S1D": 5.94,
+      "S1H": 5.94,
+      "best": 5.94,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 7.488,
+      "S1D": 7.488,
+      "S1H": 7.488,
+      "best": 7.488,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 6.816,
+      "S1D": 6.816,
+      "S1H": 6.816,
+      "best": 6.816,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 5.94,
+      "S1D": 5.94,
+      "S1H": 5.94,
+      "best": 5.94,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 7.488,
+      "S1D": 7.488,
+      "S1H": 7.488,
+      "best": 7.488,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 6.816,
+      "S1D": 6.816,
+      "S1H": 6.816,
+      "best": 6.816,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 5.94,
+      "S1D": 5.94,
+      "S1H": 5.94,
+      "best": 5.94,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 7.488,
+      "S1D": 7.488,
+      "S1H": 7.488,
+      "best": 7.488,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 23,
+    "seconds": 1.8
+   },
+   "16": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 153,
+      "NA": 51,
+      "D": 213,
+      "I": 83
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 7.616,
+      "S0": 5.286,
+      "S1": 4.86,
+      "S1D": 4.86,
+      "S2": 5.384,
+      "CERT*": 4.546,
+      "OPT": 4.546,
+      "S1H": 4.8
+     },
+     "mean_bytes_S1": 1889.2,
+     "mean_rounds_S2": 3.82,
+     "gap_to_OPT_percent": {
+      "S1": 6.91,
+      "S1D": 6.91,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "D": 276,
+      "I": 44,
+      "P": 122,
+      "NA": 58
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 7.566,
+      "S0": 4.55,
+      "S1": 4.244,
+      "S1D": 4.244,
+      "S2": 5.25,
+      "CERT*": 4.104,
+      "OPT": 4.104,
+      "S1H": 4.116
+     },
+     "mean_bytes_S1": 1730.6,
+     "mean_rounds_S2": 3.66,
+     "gap_to_OPT_percent": {
+      "S1": 3.41,
+      "S1D": 3.41,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "D": 422,
+      "P": 58,
+      "I": 20
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.664,
+      "S0": 5.542,
+      "S1": 5.25,
+      "S1D": 5.25,
+      "S2": 6.132,
+      "CERT*": 4.518,
+      "S1H": 5.304
+     },
+     "mean_bytes_S1": 2064.9,
+     "mean_rounds_S2": 4.292
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 4.8,
+      "S1D": 4.8,
+      "S1H": 4.8,
+      "best": 4.8,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 4.116,
+      "S1D": 4.116,
+      "S1H": 4.116,
+      "best": 4.116,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 5.304,
+      "S1D": 5.304,
+      "S1H": 5.304,
+      "best": 5.304,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 4.8,
+      "S1D": 4.8,
+      "S1H": 4.8,
+      "best": 4.8,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 4.116,
+      "S1D": 4.116,
+      "S1H": 4.116,
+      "best": 4.116,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 5.304,
+      "S1D": 5.304,
+      "S1H": 5.304,
+      "best": 5.304,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 4.8,
+      "S1D": 4.8,
+      "S1H": 4.8,
+      "best": 4.8,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 4.116,
+      "S1D": 4.116,
+      "S1H": 4.116,
+      "best": 4.116,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 5.304,
+      "S1D": 5.304,
+      "S1H": 5.304,
+      "best": 5.304,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 16,
+    "seconds": 1.4
+   }
+  },
+  "fedora-rule3": {
+   "requests": 500,
+   "keys": 4,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.033,
+     "key_pairs": 40,
+     "distinct_requests": 229
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.1192,
+     "key_pairs": 40,
+     "distinct_requests": 190
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.0431,
+     "key_pairs": 40,
+     "distinct_requests": 192
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 271,
+      "D": 175,
+      "NA": 6,
+      "I": 48
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 11.71,
+      "S0": 9.51,
+      "S1": 8.576,
+      "S1D": 8.576,
+      "S2": 10.044,
+      "CERT*": 8.292,
+      "OPT": 8.286,
+      "RB2": 10.172,
+      "S1H": 8.584
+     },
+     "mean_bytes_S1": 3032.4,
+     "mean_rounds_S2": 4.952,
+     "gap_to_OPT_percent": {
+      "S1": 3.5,
+      "S1D": 3.5,
+      "CERT*": 0.07
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "P": 248,
+      "D": 173,
+      "I": 54,
+      "NA": 25
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 11.684,
+      "S0": 9.428,
+      "S1": 8.524,
+      "S1D": 8.524,
+      "S2": 10.036,
+      "CERT*": 8.26,
+      "OPT": 8.25,
+      "RB2": 10.142,
+      "S1H": 8.464
+     },
+     "mean_bytes_S1": 3027.8,
+     "mean_rounds_S2": 4.91,
+     "gap_to_OPT_percent": {
+      "S1": 3.32,
+      "S1D": 3.32,
+      "CERT*": 0.12
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "D": 300,
+      "P": 169,
+      "I": 31
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 12.052,
+      "S0": 8.948,
+      "S1": 8.208,
+      "S1D": 8.208,
+      "S2": 10.532,
+      "CERT*": 7.334,
+      "RB2": 9.658,
+      "S1H": 8.092
+     },
+     "mean_bytes_S1": 2914.7,
+     "mean_rounds_S2": 5.204
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 8.584,
+      "S1D": 8.584,
+      "S1H": 8.584,
+      "best": 8.584,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 8.464,
+      "S1D": 8.464,
+      "S1H": 8.464,
+      "best": 8.464,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 8.092,
+      "S1D": 8.092,
+      "S1H": 8.092,
+      "best": 8.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 8.584,
+      "S1D": 8.584,
+      "S1H": 8.584,
+      "best": 8.584,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 8.464,
+      "S1D": 8.464,
+      "S1H": 8.464,
+      "best": 8.464,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 8.092,
+      "S1D": 8.092,
+      "S1H": 8.092,
+      "best": 8.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 8.584,
+      "S1D": 8.584,
+      "S1H": 8.584,
+      "best": 8.584,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 8.464,
+      "S1D": 8.464,
+      "S1H": 8.464,
+      "best": 8.464,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 8.092,
+      "S1D": 8.092,
+      "S1H": 8.092,
+      "best": 8.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 23,
+    "seconds": 1.9
+   },
+   "16": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 271,
+      "D": 175,
+      "NA": 6,
+      "I": 48
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 5.604,
+      "S0": 4.938,
+      "S1": 3.702,
+      "S1D": 3.702,
+      "S2": 4.358,
+      "CERT*": 3.626,
+      "OPT": 3.626,
+      "S1H": 3.74
+     },
+     "mean_bytes_S1": 2796.8,
+     "mean_rounds_S2": 2.79,
+     "gap_to_OPT_percent": {
+      "S1": 2.1,
+      "S1D": 2.1,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "P": 248,
+      "D": 173,
+      "I": 54,
+      "NA": 25
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 5.61,
+      "S0": 4.958,
+      "S1": 3.63,
+      "S1D": 3.63,
+      "S2": 4.398,
+      "CERT*": 3.548,
+      "OPT": 3.548,
+      "S1H": 3.604
+     },
+     "mean_bytes_S1": 2786.3,
+     "mean_rounds_S2": 2.786,
+     "gap_to_OPT_percent": {
+      "S1": 2.31,
+      "S1D": 2.31,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "D": 300,
+      "P": 169,
+      "I": 31
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 5.798,
+      "S0": 4.65,
+      "S1": 3.65,
+      "S1D": 3.65,
+      "S2": 4.584,
+      "CERT*": 3.406,
+      "S1H": 3.628
+     },
+     "mean_bytes_S1": 2818.3,
+     "mean_rounds_S2": 2.886
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 3.74,
+      "S1D": 3.74,
+      "S1H": 3.74,
+      "best": 3.74,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 3.604,
+      "S1D": 3.604,
+      "S1H": 3.604,
+      "best": 3.604,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 3.628,
+      "S1D": 3.628,
+      "S1H": 3.628,
+      "best": 3.628,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 3.74,
+      "S1D": 3.74,
+      "S1H": 3.74,
+      "best": 3.74,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 3.604,
+      "S1D": 3.604,
+      "S1H": 3.604,
+      "best": 3.604,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 3.628,
+      "S1D": 3.628,
+      "S1H": 3.628,
+      "best": 3.628,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 3.74,
+      "S1D": 3.74,
+      "S1H": 3.74,
+      "best": 3.74,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 3.604,
+      "S1D": 3.604,
+      "S1H": 3.604,
+      "best": 3.604,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 3.628,
+      "S1D": 3.628,
+      "S1H": 3.628,
+      "best": 3.628,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 13,
+    "seconds": 1.3
+   }
+  },
+  "conference3": {
+   "requests": 500,
+   "keys": 2,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.053,
+     "key_pairs": 40,
+     "distinct_requests": 44
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.0698,
+     "key_pairs": 40,
+     "distinct_requests": 50
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.0763,
+     "key_pairs": 40,
+     "distinct_requests": 22
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 240,
+      "D": 215,
+      "I": 45
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 19.09,
+      "S0": 8.858,
+      "S1": 6.698,
+      "S1D": 6.698,
+      "S2": 7.336,
+      "CERT*": 6.682,
+      "OPT": 6.682,
+      "RB2": 15.08,
+      "S1H": 6.636
+     },
+     "mean_bytes_S1": 2265.6,
+     "mean_rounds_S2": 4.634,
+     "gap_to_OPT_percent": {
+      "S1": 0.24,
+      "S1D": 0.24,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "P": 260,
+      "D": 201,
+      "I": 39
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 18.982,
+      "S0": 8.754,
+      "S1": 6.542,
+      "S1D": 6.542,
+      "S2": 7.236,
+      "CERT*": 6.516,
+      "OPT": 6.516,
+      "RB2": 14.708,
+      "S1H": 6.82
+     },
+     "mean_bytes_S1": 2215.5,
+     "mean_rounds_S2": 4.686,
+     "gap_to_OPT_percent": {
+      "S1": 0.4,
+      "S1D": 0.4,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "P": 484,
+      "D": 14,
+      "I": 2
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 22.458,
+      "S0": 8.876,
+      "S1": 6.018,
+      "S1D": 6.018,
+      "S2": 7.376,
+      "CERT*": 6.018,
+      "RB2": 13.774,
+      "S1H": 6.092
+     },
+     "mean_bytes_S1": 2017.9,
+     "mean_rounds_S2": 5.5
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 6.636,
+      "S1D": 6.636,
+      "S1H": 6.636,
+      "best": 6.636,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 6.82,
+      "S1D": 6.82,
+      "S1H": 6.82,
+      "best": 6.82,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 6.092,
+      "S1D": 6.092,
+      "S1H": 6.092,
+      "best": 6.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 6.636,
+      "S1D": 6.636,
+      "S1H": 6.636,
+      "best": 6.636,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 6.82,
+      "S1D": 6.82,
+      "S1H": 6.82,
+      "best": 6.82,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 6.092,
+      "S1D": 6.092,
+      "S1H": 6.092,
+      "best": 6.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 6.636,
+      "S1D": 6.636,
+      "S1H": 6.636,
+      "best": 6.636,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 6.82,
+      "S1D": 6.82,
+      "S1H": 6.82,
+      "best": 6.82,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 6.092,
+      "S1D": 6.092,
+      "S1H": 6.092,
+      "best": 6.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 29,
+    "seconds": 1.4
+   },
+   "16": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 240,
+      "D": 215,
+      "I": 45
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.342,
+      "S0": 3.606,
+      "S1": 2.918,
+      "S1D": 2.918,
+      "S2": 2.926,
+      "CERT*": 2.918,
+      "OPT": 2.918,
+      "S1H": 2.912
+     },
+     "mean_bytes_S1": 2749.1,
+     "mean_rounds_S2": 2.428,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "P": 260,
+      "D": 201,
+      "I": 39
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.296,
+      "S0": 3.586,
+      "S1": 2.872,
+      "S1D": 2.872,
+      "S2": 2.884,
+      "CERT*": 2.872,
+      "OPT": 2.872,
+      "S1H": 2.984
+     },
+     "mean_bytes_S1": 2740.4,
+     "mean_rounds_S2": 2.45,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "P": 484,
+      "D": 14,
+      "I": 2
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.998,
+      "S0": 3.854,
+      "S1": 2.986,
+      "S1D": 2.986,
+      "S2": 2.986,
+      "CERT*": 2.986,
+      "S1H": 3.02
+     },
+     "mean_bytes_S1": 2759.8,
+     "mean_rounds_S2": 2.966
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 2.912,
+      "S1D": 2.912,
+      "S1H": 2.912,
+      "best": 2.912,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 2.984,
+      "S1D": 2.984,
+      "S1H": 2.984,
+      "best": 2.984,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 3.02,
+      "S1D": 3.02,
+      "S1H": 3.02,
+      "best": 3.02,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 2.912,
+      "S1D": 2.912,
+      "S1H": 2.912,
+      "best": 2.912,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 2.984,
+      "S1D": 2.984,
+      "S1H": 2.984,
+      "best": 2.984,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 3.02,
+      "S1D": 3.02,
+      "S1H": 3.02,
+      "best": 3.02,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 2.912,
+      "S1D": 2.912,
+      "S1H": 2.912,
+      "best": 2.912,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 2.984,
+      "S1D": 2.984,
+      "S1H": 2.984,
+      "best": 2.984,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 3.02,
+      "S1D": 3.02,
+      "S1H": 3.02,
+      "best": 3.02,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 16,
+    "seconds": 1.0
+   }
+  },
+  "conference3-fa-wdeny": {
+   "requests": 500,
+   "keys": 2,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.053,
+     "key_pairs": 40,
+     "distinct_requests": 44
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.0698,
+     "key_pairs": 40,
+     "distinct_requests": 50
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.0763,
+     "key_pairs": 40,
+     "distinct_requests": 22
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 227,
+      "D": 228,
+      "I": 45
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 19.09,
+      "S0": 7.538,
+      "S1": 5.378,
+      "S1D": 5.378,
+      "S2": 7.342,
+      "CERT*": 5.378,
+      "OPT": 5.378,
+      "RB2": 13.67,
+      "S1H": 5.436
+     },
+     "mean_bytes_S1": 1885.6,
+     "mean_rounds_S2": 4.64,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "P": 239,
+      "D": 222,
+      "I": 39
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 18.982,
+      "S0": 7.614,
+      "S1": 5.402,
+      "S1D": 5.402,
+      "S2": 7.242,
+      "CERT*": 5.402,
+      "OPT": 5.402,
+      "RB2": 13.49,
+      "S1H": 5.484
+     },
+     "mean_bytes_S1": 1890.0,
+     "mean_rounds_S2": 4.692,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "P": 456,
+      "D": 42,
+      "I": 2
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 22.458,
+      "S0": 8.82,
+      "S1": 5.962,
+      "S1D": 5.962,
+      "S2": 7.376,
+      "CERT*": 5.962,
+      "RB2": 13.714,
+      "S1H": 5.98
+     },
+     "mean_bytes_S1": 2023.5,
+     "mean_rounds_S2": 5.5
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 5.436,
+      "S1D": 5.436,
+      "S1H": 5.436,
+      "best": 5.436,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 5.484,
+      "S1D": 5.484,
+      "S1H": 5.484,
+      "best": 5.484,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 5.98,
+      "S1D": 5.98,
+      "S1H": 5.98,
+      "best": 5.98,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 5.436,
+      "S1D": 5.436,
+      "S1H": 5.436,
+      "best": 5.436,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 5.484,
+      "S1D": 5.484,
+      "S1H": 5.484,
+      "best": 5.484,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 5.98,
+      "S1D": 5.98,
+      "S1H": 5.98,
+      "best": 5.98,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 5.436,
+      "S1D": 5.436,
+      "S1H": 5.436,
+      "best": 5.436,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 5.484,
+      "S1D": 5.484,
+      "S1H": 5.484,
+      "best": 5.484,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 5.98,
+      "S1D": 5.98,
+      "S1H": 5.98,
+      "best": 5.98,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 29,
+    "seconds": 1.1
+   },
+   "16": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 227,
+      "D": 228,
+      "I": 45
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.342,
+      "S0": 3.116,
+      "S1": 2.428,
+      "S1D": 2.428,
+      "S2": 2.926,
+      "CERT*": 2.428,
+      "OPT": 2.428,
+      "S1H": 2.476
+     },
+     "mean_bytes_S1": 2666.0,
+     "mean_rounds_S2": 2.428,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "P": 239,
+      "D": 222,
+      "I": 39
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.296,
+      "S0": 3.164,
+      "S1": 2.45,
+      "S1D": 2.45,
+      "S2": 2.884,
+      "CERT*": 2.45,
+      "OPT": 2.45,
+      "S1H": 2.492
+     },
+     "mean_bytes_S1": 2669.8,
+     "mean_rounds_S2": 2.45,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "P": 456,
+      "D": 42,
+      "I": 2
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.998,
+      "S0": 3.834,
+      "S1": 2.966,
+      "S1D": 2.966,
+      "S2": 2.986,
+      "CERT*": 2.966,
+      "S1H": 2.98
+     },
+     "mean_bytes_S1": 2764.1,
+     "mean_rounds_S2": 2.966
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 2.476,
+      "S1D": 2.476,
+      "S1H": 2.476,
+      "best": 2.476,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 2.492,
+      "S1D": 2.492,
+      "S1H": 2.492,
+      "best": 2.492,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 2.98,
+      "S1D": 2.98,
+      "S1H": 2.98,
+      "best": 2.98,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 2.476,
+      "S1D": 2.476,
+      "S1H": 2.476,
+      "best": 2.476,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 2.492,
+      "S1D": 2.492,
+      "S1H": 2.492,
+      "best": 2.492,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 2.98,
+      "S1D": 2.98,
+      "S1H": 2.98,
+      "best": 2.98,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 2.476,
+      "S1D": 2.476,
+      "S1H": 2.476,
+      "best": 2.476,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 2.492,
+      "S1D": 2.492,
+      "S1H": 2.492,
+      "best": 2.492,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 2.98,
+      "S1D": 2.98,
+      "S1H": 2.98,
+      "best": 2.98,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 16,
+    "seconds": 0.8
+   }
+  },
+  "pluto3": {
+   "requests": 300,
+   "keys": 3,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.2503,
+     "key_pairs": 40,
+     "distinct_requests": 193
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.361,
+     "key_pairs": 40,
+     "distinct_requests": 188
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.488,
+     "key_pairs": 40,
+     "distinct_requests": 121
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 300,
+     "decisions": {
+      "D": 199,
+      "P": 85,
+      "I": 16
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 14.457,
+      "S0": 7.997,
+      "S1": 6.617,
+      "S1D": 6.617,
+      "S2": 7.463,
+      "CERT*": 6.383,
+      "OPT": 6.383,
+      "RB2": 12.257,
+      "S1H": 6.76
+     },
+     "mean_bytes_S1": 8300.2,
+     "mean_rounds_S2": 4.84,
+     "gap_to_OPT_percent": {
+      "S1": 3.66,
+      "S1D": 3.66,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 300,
+     "decisions": {
+      "P": 102,
+      "D": 181,
+      "I": 17
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 14.54,
+      "S0": 8.173,
+      "S1": 6.87,
+      "S1D": 6.87,
+      "S2": 7.853,
+      "CERT*": 6.473,
+      "OPT": 6.473,
+      "RB2": 12.073,
+      "S1H": 6.78
+     },
+     "mean_bytes_S1": 8748.6,
+     "mean_rounds_S2": 4.953,
+     "gap_to_OPT_percent": {
+      "S1": 6.13,
+      "S1D": 6.13,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 300,
+     "decisions": {
+      "P": 293,
+      "D": 7
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 16.62,
+      "S0": 8.807,
+      "S1": 7.397,
+      "S1D": 7.397,
+      "S2": 9.68,
+      "CERT*": 6.447,
+      "RB2": 10.447,
+      "S1H": 7.493
+     },
+     "mean_bytes_S1": 9711.4,
+     "mean_rounds_S2": 6.063
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 6.76,
+      "S1D": 6.76,
+      "S1H": 6.76,
+      "best": 6.76,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 6.78,
+      "S1D": 6.78,
+      "S1H": 6.78,
+      "best": 6.78,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 7.493,
+      "S1D": 7.493,
+      "S1H": 7.493,
+      "best": 7.493,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 6.76,
+      "S1D": 6.76,
+      "S1H": 6.76,
+      "best": 6.76,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 6.78,
+      "S1D": 6.78,
+      "S1H": 6.78,
+      "best": 6.78,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 7.493,
+      "S1D": 7.493,
+      "S1H": 7.493,
+      "best": 7.493,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 6.76,
+      "S1D": 6.76,
+      "S1H": 6.76,
+      "best": 6.76,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 6.78,
+      "S1D": 6.78,
+      "S1H": 6.78,
+      "best": 6.78,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 7.493,
+      "S1D": 7.493,
+      "S1H": 7.493,
+      "best": 7.493,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 41,
+    "seconds": 1.4
+   },
+   "16": {
+    "W1": {
+     "requests": 300,
+     "decisions": {
+      "D": 199,
+      "P": 85,
+      "I": 16
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.25,
+      "S0": 3.87,
+      "S1": 3.193,
+      "S1D": 3.193,
+      "S2": 3.48,
+      "CERT*": 3.193,
+      "OPT": 3.193,
+      "S1H": 3.26
+     },
+     "mean_bytes_S1": 7479.2,
+     "mean_rounds_S2": 2.513,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 300,
+     "decisions": {
+      "P": 102,
+      "D": 181,
+      "I": 17
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.203,
+      "S0": 3.84,
+      "S1": 3.213,
+      "S1D": 3.213,
+      "S2": 3.553,
+      "CERT*": 3.213,
+      "OPT": 3.213,
+      "S1H": 3.2
+     },
+     "mean_bytes_S1": 7540.7,
+     "mean_rounds_S2": 2.583,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 300,
+     "decisions": {
+      "P": 293,
+      "D": 7
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.837,
+      "S0": 4.317,
+      "S1": 3.403,
+      "S1D": 3.403,
+      "S2": 4.35,
+      "CERT*": 3.403,
+      "S1H": 3.413
+     },
+     "mean_bytes_S1": 7930.5,
+     "mean_rounds_S2": 3.373
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 3.26,
+      "S1D": 3.26,
+      "S1H": 3.26,
+      "best": 3.26,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 3.2,
+      "S1D": 3.2,
+      "S1H": 3.2,
+      "best": 3.2,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 3.413,
+      "S1D": 3.413,
+      "S1H": 3.413,
+      "best": 3.413,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 3.26,
+      "S1D": 3.26,
+      "S1H": 3.26,
+      "best": 3.26,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 3.2,
+      "S1D": 3.2,
+      "S1H": 3.2,
+      "best": 3.2,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 3.413,
+      "S1D": 3.413,
+      "S1H": 3.413,
+      "best": 3.413,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 3.26,
+      "S1D": 3.26,
+      "S1H": 3.26,
+      "best": 3.26,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 3.2,
+      "S1D": 3.2,
+      "S1H": 3.2,
+      "best": 3.2,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 3.413,
+      "S1D": 3.413,
+      "S1H": 3.413,
+      "best": 3.413,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 27,
+    "seconds": 1.1
+   }
+  },
+  "hl7": {
+   "requests": 200,
+   "keys": 9,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.0585,
+     "key_pairs": 40,
+     "distinct_requests": 200
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.1244,
+     "key_pairs": 40,
+     "distinct_requests": 190
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.0342,
+     "key_pairs": 40,
+     "distinct_requests": 192
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 200,
+     "decisions": {
+      "NA": 132,
+      "D": 53,
+      "P": 15
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 10.935,
+      "S0": 8.045,
+      "S1": 6.045,
+      "S1D": 6.045,
+      "S2": 6.405,
+      "CERT*": 6.045,
+      "OPT": 6.045,
+      "RB2": 9.995,
+      "S1H": 6.01
+     },
+     "mean_bytes_S1": 2276.6,
+     "mean_rounds_S2": 4.35,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 200,
+     "decisions": {
+      "NA": 137,
+      "D": 54,
+      "P": 9
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 10.995,
+      "S0": 7.75,
+      "S1": 5.745,
+      "S1D": 5.745,
+      "S2": 6.305,
+      "CERT*": 5.745,
+      "OPT": 5.745,
+      "RB2": 9.61,
+      "S1H": 5.71
+     },
+     "mean_bytes_S1": 2159.6,
+     "mean_rounds_S2": 4.335,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 200,
+     "decisions": {
+      "D": 112,
+      "P": 88
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 15.59,
+      "S0": 9.09,
+      "S1": 7.275,
+      "S1D": 7.275,
+      "S2": 9.19,
+      "CERT*": 7.26,
+      "RB2": 11.105,
+      "S1H": 7.3
+     },
+     "mean_bytes_S1": 2595.3,
+     "mean_rounds_S2": 6.415
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 6.01,
+      "S1D": 6.01,
+      "S1H": 6.01,
+      "best": 6.01,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 5.71,
+      "S1D": 5.71,
+      "S1H": 5.71,
+      "best": 5.71,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 7.3,
+      "S1D": 7.3,
+      "S1H": 7.3,
+      "best": 7.3,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 6.01,
+      "S1D": 6.01,
+      "S1H": 6.01,
+      "best": 6.01,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 5.71,
+      "S1D": 5.71,
+      "S1H": 5.71,
+      "best": 5.71,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 7.3,
+      "S1D": 7.3,
+      "S1H": 7.3,
+      "best": 7.3,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 6.01,
+      "S1D": 6.01,
+      "S1H": 6.01,
+      "best": 6.01,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 5.71,
+      "S1D": 5.71,
+      "S1H": 5.71,
+      "best": 5.71,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 7.3,
+      "S1D": 7.3,
+      "S1H": 7.3,
+      "best": 7.3,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 39,
+    "seconds": 2.4
+   },
+   "16": {
+    "W1": {
+     "requests": 200,
+     "decisions": {
+      "NA": 132,
+      "D": 53,
+      "P": 15
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 5.785,
+      "S0": 3.925,
+      "S1": 3.135,
+      "S1D": 3.135,
+      "S2": 3.15,
+      "CERT*": 3.135,
+      "OPT": 3.135,
+      "S1H": 3.14
+     },
+     "mean_bytes_S1": 2053.1,
+     "mean_rounds_S2": 2.705,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 200,
+     "decisions": {
+      "NA": 137,
+      "D": 54,
+      "P": 9
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 5.815,
+      "S0": 3.735,
+      "S1": 2.96,
+      "S1D": 2.96,
+      "S2": 3.09,
+      "CERT*": 2.96,
+      "OPT": 2.96,
+      "S1H": 2.91
+     },
+     "mean_bytes_S1": 1969.5,
+     "mean_rounds_S2": 2.695,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 200,
+     "decisions": {
+      "D": 112,
+      "P": 88
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.8,
+      "S0": 5.42,
+      "S1": 4.595,
+      "S1D": 4.595,
+      "S2": 5.175,
+      "CERT*": 4.58,
+      "S1H": 4.56
+     },
+     "mean_bytes_S1": 2473.9,
+     "mean_rounds_S2": 4.125
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 3.14,
+      "S1D": 3.14,
+      "S1H": 3.14,
+      "best": 3.14,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 2.91,
+      "S1D": 2.91,
+      "S1H": 2.91,
+      "best": 2.91,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 4.56,
+      "S1D": 4.56,
+      "S1H": 4.56,
+      "best": 4.56,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 3.14,
+      "S1D": 3.14,
+      "S1H": 3.14,
+      "best": 3.14,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 2.91,
+      "S1D": 2.91,
+      "S1H": 2.91,
+      "best": 2.91,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 4.56,
+      "S1D": 4.56,
+      "S1H": 4.56,
+      "best": 4.56,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 3.14,
+      "S1D": 3.14,
+      "S1H": 3.14,
+      "best": 3.14,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 2.91,
+      "S1D": 2.91,
+      "S1H": 2.91,
+      "best": 2.91,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 4.56,
+      "S1D": 4.56,
+      "S1H": 4.56,
+      "best": 4.56,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 30,
+    "seconds": 1.1
+   }
+  },
+  "itrust3": {
+   "requests": 300,
+   "keys": 3,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.2449,
+     "key_pairs": 40,
+     "distinct_requests": 236
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.3754,
+     "key_pairs": 40,
+     "distinct_requests": 214
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.6442,
+     "key_pairs": 40,
+     "distinct_requests": 64
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 300,
+     "decisions": {
+      "NA": 285,
+      "P": 8,
+      "I": 7
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 7.43,
+      "S0": 4.963,
+      "S1": 3.023,
+      "S1D": 2.937,
+      "S2": 3.23,
+      "CERT*": 2.73,
+      "OPT": 2.73,
+      "RB2": 7.07,
+      "S1H": 3.007
+     },
+     "mean_bytes_S1": 2602.5,
+     "mean_rounds_S2": 3.007,
+     "gap_to_OPT_percent": {
+      "S1": 10.74,
+      "S1D": 7.57,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 300,
+     "decisions": {
+      "NA": 291,
+      "I": 5,
+      "P": 4
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 5.14,
+      "S0": 3.837,
+      "S1": 2.907,
+      "S1D": 2.747,
+      "S2": 3.0,
+      "CERT*": 2.52,
+      "OPT": 2.52,
+      "RB2": 4.95,
+      "S1H": 2.68
+     },
+     "mean_bytes_S1": 2553.1,
+     "mean_rounds_S2": 2.86,
+     "gap_to_OPT_percent": {
+      "S1": 15.34,
+      "S1D": 8.99,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 300,
+     "decisions": {
+      "P": 300
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 19.173,
+      "S0": 11.057,
+      "S1": 8.177,
+      "S1D": 8.177,
+      "S2": 8.52,
+      "CERT*": 8.177,
+      "RB2": 14.103,
+      "S1H": 8.227
+     },
+     "mean_bytes_S1": 5357.7,
+     "mean_rounds_S2": 8.0
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": true,
+      "S1": 3.107,
+      "S1D": 3.007,
+      "S1H": 3.007,
+      "best": 3.007,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": true,
+      "S1": 2.853,
+      "S1D": 2.68,
+      "S1H": 2.68,
+      "best": 2.68,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": true,
+      "S1": 8.227,
+      "S1D": 8.227,
+      "S1H": 8.227,
+      "best": 8.227,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": true,
+      "S1": 3.107,
+      "S1D": 3.007,
+      "S1H": 3.007,
+      "best": 3.007,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": true,
+      "S1": 2.853,
+      "S1D": 2.68,
+      "S1H": 2.68,
+      "best": 2.68,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": true,
+      "S1": 8.227,
+      "S1D": 8.227,
+      "S1H": 8.227,
+      "best": 8.227,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 3.107,
+      "S1D": 3.007,
+      "S1H": 3.107,
+      "best": 3.007,
+      "S1H_is_best": false,
+      "regret_pages": 0.1
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 2.853,
+      "S1D": 2.68,
+      "S1H": 2.853,
+      "best": 2.68,
+      "S1H_is_best": false,
+      "regret_pages": 0.173
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 8.227,
+      "S1D": 8.227,
+      "S1H": 8.227,
+      "best": 8.227,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 127,
+    "seconds": 0.7
+   },
+   "16": {
+    "W1": {
+     "requests": 300,
+     "decisions": {
+      "NA": 285,
+      "P": 8,
+      "I": 7
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 3.643,
+      "S0": 2.2,
+      "S1": 1.95,
+      "S1D": 1.497,
+      "S2": 2.057,
+      "CERT*": 1.463,
+      "OPT": 1.463,
+      "S1H": 1.54
+     },
+     "mean_bytes_S1": 3811.3,
+     "mean_rounds_S2": 1.95,
+     "gap_to_OPT_percent": {
+      "S1": 33.26,
+      "S1D": 2.28,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 300,
+     "decisions": {
+      "NA": 291,
+      "I": 5,
+      "P": 4
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 2.407,
+      "S0": 1.63,
+      "S1": 1.897,
+      "S1D": 1.237,
+      "S2": 1.953,
+      "CERT*": 1.233,
+      "OPT": 1.233,
+      "S1H": 1.207
+     },
+     "mean_bytes_S1": 3789.5,
+     "mean_rounds_S2": 1.887,
+     "gap_to_OPT_percent": {
+      "S1": 53.78,
+      "S1D": 0.27,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 300,
+     "decisions": {
+      "P": 300
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 10.203,
+      "S0": 5.41,
+      "S1": 4.057,
+      "S1D": 4.057,
+      "S2": 4.07,
+      "CERT*": 4.057,
+      "S1H": 4.067
+     },
+     "mean_bytes_S1": 5206.5,
+     "mean_rounds_S2": 4.0
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": true,
+      "S1": 2.007,
+      "S1D": 1.54,
+      "S1H": 1.54,
+      "best": 1.54,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": true,
+      "S1": 1.873,
+      "S1D": 1.207,
+      "S1H": 1.207,
+      "best": 1.207,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": true,
+      "S1": 4.067,
+      "S1D": 4.067,
+      "S1H": 4.067,
+      "best": 4.067,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": true,
+      "S1": 2.007,
+      "S1D": 1.54,
+      "S1H": 1.54,
+      "best": 1.54,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": true,
+      "S1": 1.873,
+      "S1D": 1.207,
+      "S1H": 1.207,
+      "best": 1.207,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": true,
+      "S1": 4.067,
+      "S1D": 4.067,
+      "S1H": 4.067,
+      "best": 4.067,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 2.007,
+      "S1D": 1.54,
+      "S1H": 2.007,
+      "best": 1.54,
+      "S1H_is_best": false,
+      "regret_pages": 0.467
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 1.873,
+      "S1D": 1.207,
+      "S1H": 1.873,
+      "best": 1.207,
+      "S1H_is_best": false,
+      "regret_pages": 0.667
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 4.067,
+      "S1D": 4.067,
+      "S1H": 4.067,
+      "best": 4.067,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 81,
+    "seconds": 0.5
+   }
+  },
+  "itrust3-5": {
+   "requests": 150,
+   "keys": 3,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.5977,
+     "key_pairs": 40,
+     "distinct_requests": 147
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.725,
+     "key_pairs": 40,
+     "distinct_requests": 138
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.7798,
+     "key_pairs": 40,
+     "distinct_requests": 124
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 150,
+     "decisions": {
+      "NA": 142,
+      "I": 8
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.847,
+      "S0": 7.22,
+      "S1": 3.267,
+      "S1D": 3.253,
+      "S2": 3.473,
+      "CERT*": 3.187,
+      "OPT": 3.187,
+      "RB2": 9.613,
+      "S1H": 3.653
+     },
+     "mean_bytes_S1": 7340.1,
+     "mean_rounds_S2": 3.233,
+     "gap_to_OPT_percent": {
+      "S1": 2.51,
+      "S1D": 2.09,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 150,
+     "decisions": {
+      "NA": 146,
+      "I": 4
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 11.3,
+      "S0": 7.473,
+      "S1": 3.26,
+      "S1D": 3.247,
+      "S2": 3.413,
+      "CERT*": 3.18,
+      "OPT": 3.18,
+      "RB2": 11.12,
+      "S1H": 3.387
+     },
+     "mean_bytes_S1": 7546.1,
+     "mean_rounds_S2": 3.2,
+     "gap_to_OPT_percent": {
+      "S1": 2.52,
+      "S1D": 2.1,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 150,
+     "decisions": {
+      "P": 150
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 22.58,
+      "S0": 13.9,
+      "S1": 10.593,
+      "S1D": 10.593,
+      "S2": 10.807,
+      "CERT*": 10.593,
+      "RB2": 16.94,
+      "S1H": 10.76
+     },
+     "mean_bytes_S1": 14303.5,
+     "mean_rounds_S2": 10.34
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 3.653,
+      "S1D": 3.627,
+      "S1H": 3.653,
+      "best": 3.627,
+      "S1H_is_best": false,
+      "regret_pages": 0.027
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 3.387,
+      "S1D": 3.387,
+      "S1H": 3.387,
+      "best": 3.387,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 10.76,
+      "S1D": 10.76,
+      "S1H": 10.76,
+      "best": 10.76,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": true,
+      "S1": 3.653,
+      "S1D": 3.627,
+      "S1H": 3.627,
+      "best": 3.627,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": true,
+      "S1": 3.387,
+      "S1D": 3.387,
+      "S1H": 3.387,
+      "best": 3.387,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": true,
+      "S1": 10.76,
+      "S1D": 10.76,
+      "S1H": 10.76,
+      "best": 10.76,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 3.653,
+      "S1D": 3.627,
+      "S1H": 3.653,
+      "best": 3.627,
+      "S1H_is_best": false,
+      "regret_pages": 0.027
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 3.387,
+      "S1D": 3.387,
+      "S1H": 3.387,
+      "best": 3.387,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 10.76,
+      "S1D": 10.76,
+      "S1H": 10.76,
+      "best": 10.76,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 639,
+    "seconds": 1.2
+   },
+   "16": {
+    "W1": {
+     "requests": 150,
+     "decisions": {
+      "NA": 142,
+      "I": 8
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 3.907,
+      "S0": 2.613,
+      "S1": 2.0,
+      "S1D": 1.867,
+      "S2": 2.107,
+      "CERT*": 1.813,
+      "OPT": 1.813,
+      "S1H": 1.947
+     },
+     "mean_bytes_S1": 8841.2,
+     "mean_rounds_S2": 1.987,
+     "gap_to_OPT_percent": {
+      "S1": 10.29,
+      "S1D": 2.94,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 150,
+     "decisions": {
+      "NA": 146,
+      "I": 4
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 4.707,
+      "S0": 2.607,
+      "S1": 1.967,
+      "S1D": 1.853,
+      "S2": 2.047,
+      "CERT*": 1.8,
+      "OPT": 1.8,
+      "S1H": 1.893
+     },
+     "mean_bytes_S1": 8912.9,
+     "mean_rounds_S2": 1.953,
+     "gap_to_OPT_percent": {
+      "S1": 9.26,
+      "S1D": 2.96,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 150,
+     "decisions": {
+      "P": 150
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 10.787,
+      "S0": 5.727,
+      "S1": 4.567,
+      "S1D": 4.567,
+      "S2": 4.633,
+      "CERT*": 4.567,
+      "S1H": 4.693
+     },
+     "mean_bytes_S1": 13071.7,
+     "mean_rounds_S2": 4.473
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": true,
+      "S1": 2.133,
+      "S1D": 1.947,
+      "S1H": 1.947,
+      "best": 1.947,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": true,
+      "S1": 2.04,
+      "S1D": 1.893,
+      "S1H": 1.893,
+      "best": 1.893,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": true,
+      "S1": 4.693,
+      "S1D": 4.693,
+      "S1H": 4.693,
+      "best": 4.693,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": true,
+      "S1": 2.133,
+      "S1D": 1.947,
+      "S1H": 1.947,
+      "best": 1.947,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": true,
+      "S1": 2.04,
+      "S1D": 1.893,
+      "S1H": 1.893,
+      "best": 1.893,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": true,
+      "S1": 4.693,
+      "S1D": 4.693,
+      "S1H": 4.693,
+      "best": 4.693,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 2.133,
+      "S1D": 1.947,
+      "S1H": 2.133,
+      "best": 1.947,
+      "S1H_is_best": false,
+      "regret_pages": 0.187
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 2.04,
+      "S1D": 1.893,
+      "S1H": 2.04,
+      "best": 1.893,
+      "S1H_is_best": false,
+      "regret_pages": 0.147
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 4.693,
+      "S1D": 4.693,
+      "S1H": 4.693,
+      "best": 4.693,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 401,
+    "seconds": 0.5
+   }
+  },
+  "itrust3-10": {
+   "requests": 80,
+   "keys": 3,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.7706,
+     "key_pairs": 40,
+     "distinct_requests": 80
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.8439,
+     "key_pairs": 40,
+     "distinct_requests": 78
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.8605,
+     "key_pairs": 40,
+     "distinct_requests": 77
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 80,
+     "decisions": {
+      "NA": 79,
+      "I": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.488,
+      "S0": 7.875,
+      "S1": 3.2,
+      "S1D": 3.212,
+      "S2": 3.237,
+      "CERT*": 3.15,
+      "OPT": 3.15,
+      "RB2": 8.45,
+      "S1H": 2.775
+     },
+     "mean_bytes_S1": 13216.9,
+     "mean_rounds_S2": 3.2,
+     "gap_to_OPT_percent": {
+      "S1": 1.59,
+      "S1D": 1.98,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 80,
+     "decisions": {
+      "NA": 79,
+      "I": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.375,
+      "S0": 8.363,
+      "S1": 3.575,
+      "S1D": 3.575,
+      "S2": 3.837,
+      "CERT*": 3.487,
+      "OPT": 3.487,
+      "RB2": 9.075,
+      "S1H": 3.45
+     },
+     "mean_bytes_S1": 13723.5,
+     "mean_rounds_S2": 3.538,
+     "gap_to_OPT_percent": {
+      "S1": 2.51,
+      "S1D": 2.51,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 80,
+     "decisions": {
+      "P": 80
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 24.762,
+      "S0": 15.0,
+      "S1": 11.738,
+      "S1D": 11.738,
+      "S2": 12.137,
+      "CERT*": 11.738,
+      "RB2": 17.887,
+      "S1H": 11.95
+     },
+     "mean_bytes_S1": 23605.0,
+     "mean_rounds_S2": 11.4
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 2.775,
+      "S1D": 2.8,
+      "S1H": 2.775,
+      "best": 2.775,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 3.45,
+      "S1D": 3.45,
+      "S1H": 3.45,
+      "best": 3.45,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 11.95,
+      "S1D": 11.95,
+      "S1H": 11.95,
+      "best": 11.95,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 2.775,
+      "S1D": 2.8,
+      "S1H": 2.775,
+      "best": 2.775,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 3.45,
+      "S1D": 3.45,
+      "S1H": 3.45,
+      "best": 3.45,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 11.95,
+      "S1D": 11.95,
+      "S1H": 11.95,
+      "best": 11.95,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 2.775,
+      "S1D": 2.8,
+      "S1H": 2.775,
+      "best": 2.775,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 3.45,
+      "S1D": 3.45,
+      "S1H": 3.45,
+      "best": 3.45,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 11.95,
+      "S1D": 11.95,
+      "S1H": 11.95,
+      "best": 11.95,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 1279,
+    "seconds": 1.2
+   },
+   "16": {
+    "W1": {
+     "requests": 80,
+     "decisions": {
+      "NA": 79,
+      "I": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 3.388,
+      "S0": 3.062,
+      "S1": 2.05,
+      "S1D": 1.925,
+      "S2": 2.075,
+      "CERT*": 1.863,
+      "OPT": 1.863,
+      "S1H": 1.95
+     },
+     "mean_bytes_S1": 13909.1,
+     "mean_rounds_S2": 2.05,
+     "gap_to_OPT_percent": {
+      "S1": 10.07,
+      "S1D": 3.36,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 80,
+     "decisions": {
+      "NA": 79,
+      "I": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 4.0,
+      "S0": 3.35,
+      "S1": 2.138,
+      "S1D": 2.087,
+      "S2": 2.337,
+      "CERT*": 2.013,
+      "OPT": 2.013,
+      "S1H": 2.025
+     },
+     "mean_bytes_S1": 14140.0,
+     "mean_rounds_S2": 2.138,
+     "gap_to_OPT_percent": {
+      "S1": 6.21,
+      "S1D": 3.73,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 80,
+     "decisions": {
+      "P": 80
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 12.975,
+      "S0": 6.612,
+      "S1": 5.05,
+      "S1D": 5.05,
+      "S2": 5.162,
+      "CERT*": 5.05,
+      "S1H": 5.1
+     },
+     "mean_bytes_S1": 18462.6,
+     "mean_rounds_S2": 5.0
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": true,
+      "S1": 1.975,
+      "S1D": 1.95,
+      "S1H": 1.95,
+      "best": 1.95,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": true,
+      "S1": 2.075,
+      "S1D": 2.025,
+      "S1H": 2.025,
+      "best": 2.025,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": true,
+      "S1": 5.1,
+      "S1D": 5.1,
+      "S1H": 5.1,
+      "best": 5.1,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": true,
+      "S1": 1.975,
+      "S1D": 1.95,
+      "S1H": 1.95,
+      "best": 1.95,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": true,
+      "S1": 2.075,
+      "S1D": 2.025,
+      "S1H": 2.025,
+      "best": 2.025,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": true,
+      "S1": 5.1,
+      "S1D": 5.1,
+      "S1H": 5.1,
+      "best": 5.1,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 1.975,
+      "S1D": 1.95,
+      "S1H": 1.975,
+      "best": 1.95,
+      "S1H_is_best": false,
+      "regret_pages": 0.025
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 2.075,
+      "S1D": 2.025,
+      "S1H": 2.075,
+      "best": 2.025,
+      "S1H_is_best": false,
+      "regret_pages": 0.05
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 5.1,
+      "S1D": 5.1,
+      "S1H": 5.1,
+      "best": 5.1,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 913,
+    "seconds": 0.5
+   }
+  },
+  "continue-a": {
+   "requests": 150,
+   "keys": 14,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.0812,
+     "key_pairs": 40,
+     "distinct_requests": 150
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.1331,
+     "key_pairs": 40,
+     "distinct_requests": 149
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.0475,
+     "key_pairs": 40,
+     "distinct_requests": 150
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 150,
+     "decisions": {
+      "D": 105,
+      "P": 24,
+      "NA": 21
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 59.587,
+      "S0": 18.247,
+      "S1": 14.893,
+      "S1D": 14.933,
+      "S2": 15.593,
+      "CERT*": 14.66,
+      "OPT": 14.62,
+      "RB2": 34.687,
+      "S1H": 12.707
+     },
+     "mean_bytes_S1": 6013.6,
+     "mean_rounds_S2": 10.027,
+     "gap_to_OPT_percent": {
+      "S1": 1.87,
+      "S1D": 2.14,
+      "CERT*": 0.27
+     }
+    },
+    "W2": {
+     "requests": 150,
+     "decisions": {
+      "D": 97,
+      "P": 26,
+      "NA": 27
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 59.48,
+      "S0": 18.553,
+      "S1": 15.453,
+      "S1D": 15.5,
+      "S2": 16.153,
+      "CERT*": 15.28,
+      "OPT": 15.267,
+      "RB2": 32.513,
+      "S1H": 17.6
+     },
+     "mean_bytes_S1": 6191.9,
+     "mean_rounds_S2": 9.347,
+     "gap_to_OPT_percent": {
+      "S1": 1.22,
+      "S1D": 1.53,
+      "CERT*": 0.09
+     }
+    },
+    "W3": {
+     "requests": 150,
+     "decisions": {
+      "P": 117,
+      "D": 33
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 69.113,
+      "S0": 16.713,
+      "S1": 12.153,
+      "S1D": 12.153,
+      "S2": 14.807,
+      "CERT*": 11.847,
+      "RB2": 38.287,
+      "S1H": 12.867
+     },
+     "mean_bytes_S1": 5126.5,
+     "mean_rounds_S2": 11.44
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 12.707,
+      "S1D": 12.773,
+      "S1H": 12.707,
+      "best": 12.707,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 17.6,
+      "S1D": 17.64,
+      "S1H": 17.6,
+      "best": 17.6,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 12.867,
+      "S1D": 12.867,
+      "S1H": 12.867,
+      "best": 12.867,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 12.707,
+      "S1D": 12.773,
+      "S1H": 12.707,
+      "best": 12.707,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 17.6,
+      "S1D": 17.64,
+      "S1H": 17.6,
+      "best": 17.6,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 12.867,
+      "S1D": 12.867,
+      "S1H": 12.867,
+      "best": 12.867,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 12.707,
+      "S1D": 12.773,
+      "S1H": 12.707,
+      "best": 12.707,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 17.6,
+      "S1D": 17.64,
+      "S1H": 17.6,
+      "best": 17.6,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 12.867,
+      "S1D": 12.867,
+      "S1H": 12.867,
+      "best": 12.867,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 885,
+    "seconds": 2.9
+   },
+   "16": {
+    "W1": {
+     "requests": 150,
+     "decisions": {
+      "D": 105,
+      "P": 24,
+      "NA": 21
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 42.667,
+      "S0": 10.373,
+      "S1": 9.327,
+      "S1D": 9.367,
+      "S2": 9.693,
+      "CERT*": 9.167,
+      "OPT": 9.127,
+      "S1H": 7.56
+     },
+     "mean_bytes_S1": 5704.8,
+     "mean_rounds_S2": 5.853,
+     "gap_to_OPT_percent": {
+      "S1": 2.19,
+      "S1D": 2.63,
+      "CERT*": 0.44
+     }
+    },
+    "W2": {
+     "requests": 150,
+     "decisions": {
+      "D": 97,
+      "P": 26,
+      "NA": 27
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 42.64,
+      "S0": 10.967,
+      "S1": 9.993,
+      "S1D": 10.04,
+      "S2": 10.4,
+      "CERT*": 9.873,
+      "OPT": 9.86,
+      "S1H": 11.72
+     },
+     "mean_bytes_S1": 5775.6,
+     "mean_rounds_S2": 5.567,
+     "gap_to_OPT_percent": {
+      "S1": 1.35,
+      "S1D": 1.83,
+      "CERT*": 0.14
+     }
+    },
+    "W3": {
+     "requests": 150,
+     "decisions": {
+      "P": 117,
+      "D": 33
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 49.5,
+      "S0": 8.693,
+      "S1": 7.413,
+      "S1D": 7.413,
+      "S2": 9.16,
+      "CERT*": 7.2,
+      "S1H": 7.813
+     },
+     "mean_bytes_S1": 5252.2,
+     "mean_rounds_S2": 7.053
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 7.56,
+      "S1D": 7.627,
+      "S1H": 7.56,
+      "best": 7.56,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 11.72,
+      "S1D": 11.76,
+      "S1H": 11.72,
+      "best": 11.72,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 7.813,
+      "S1D": 7.813,
+      "S1H": 7.813,
+      "best": 7.813,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 7.56,
+      "S1D": 7.627,
+      "S1H": 7.56,
+      "best": 7.56,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 11.72,
+      "S1D": 11.76,
+      "S1H": 11.72,
+      "best": 11.72,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 7.813,
+      "S1D": 7.813,
+      "S1H": 7.813,
+      "best": 7.813,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 7.56,
+      "S1D": 7.627,
+      "S1H": 7.56,
+      "best": 7.56,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 11.72,
+      "S1D": 11.76,
+      "S1H": 11.72,
+      "best": 11.72,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 7.813,
+      "S1D": 7.813,
+      "S1H": 7.813,
+      "best": 7.813,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 684,
+    "seconds": 2.3
+   }
+  },
+  "gpms": {
+   "requests": 60,
+   "keys": 42,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.1476,
+     "key_pairs": 40,
+     "distinct_requests": 60
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.2672,
+     "key_pairs": 40,
+     "distinct_requests": 60
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.0791,
+     "key_pairs": 40,
+     "distinct_requests": 60
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 60,
+     "decisions": {
+      "NA": 57,
+      "D": 1,
+      "I": 1,
+      "P": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 20.783,
+      "S0": 17.45,
+      "S1": 13.1,
+      "S1D": 13.1,
+      "S2": 13.267,
+      "CERT*": 12.583,
+      "OPT": 12.583,
+      "RB2": 19.267,
+      "S1H": 13.333
+     },
+     "mean_bytes_S1": 7187.4,
+     "mean_rounds_S2": 7.35,
+     "gap_to_OPT_percent": {
+      "S1": 4.11,
+      "S1D": 4.11,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 60,
+     "decisions": {
+      "NA": 55,
+      "P": 2,
+      "I": 2,
+      "D": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 19.25,
+      "S0": 16.717,
+      "S1": 12.55,
+      "S1D": 12.55,
+      "S2": 12.683,
+      "CERT*": 12.033,
+      "OPT": 12.033,
+      "RB2": 18.117,
+      "S1H": 13.133
+     },
+     "mean_bytes_S1": 6787.5,
+     "mean_rounds_S2": 7.3,
+     "gap_to_OPT_percent": {
+      "S1": 4.29,
+      "S1D": 4.29,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 60,
+     "decisions": {
+      "D": 8,
+      "P": 48,
+      "I": 1,
+      "NA": 3
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 32.35,
+      "S0": 19.767,
+      "S1": 18.483,
+      "S1D": 18.483,
+      "S2": 24.65,
+      "CERT*": 15.75,
+      "RB2": 22.733,
+      "S1H": 18.0
+     },
+     "mean_bytes_S1": 12049.9,
+     "mean_rounds_S2": 10.433
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 13.333,
+      "S1D": 13.333,
+      "S1H": 13.333,
+      "best": 13.333,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 13.133,
+      "S1D": 13.133,
+      "S1H": 13.133,
+      "best": 13.133,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 18.0,
+      "S1D": 18.0,
+      "S1H": 18.0,
+      "best": 18.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 13.333,
+      "S1D": 13.333,
+      "S1H": 13.333,
+      "best": 13.333,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 13.133,
+      "S1D": 13.133,
+      "S1H": 13.133,
+      "best": 13.133,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 18.0,
+      "S1D": 18.0,
+      "S1H": 18.0,
+      "best": 18.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 13.333,
+      "S1D": 13.333,
+      "S1H": 13.333,
+      "best": 13.333,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 13.133,
+      "S1D": 13.133,
+      "S1H": 13.133,
+      "best": 13.133,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 18.0,
+      "S1D": 18.0,
+      "S1H": 18.0,
+      "best": 18.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 193,
+    "seconds": 22.2
+   },
+   "16": {
+    "W1": {
+     "requests": 60,
+     "decisions": {
+      "NA": 57,
+      "D": 1,
+      "I": 1,
+      "P": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 10.2,
+      "S0": 7.2,
+      "S1": 6.283,
+      "S1D": 6.283,
+      "S2": 6.517,
+      "CERT*": 5.917,
+      "OPT": 5.917,
+      "S1H": 6.767
+     },
+     "mean_bytes_S1": 9738.5,
+     "mean_rounds_S2": 3.7,
+     "gap_to_OPT_percent": {
+      "S1": 6.2,
+      "S1D": 6.2,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 60,
+     "decisions": {
+      "NA": 55,
+      "P": 2,
+      "I": 2,
+      "D": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.95,
+      "S0": 6.7,
+      "S1": 5.883,
+      "S1D": 5.883,
+      "S2": 6.033,
+      "CERT*": 5.483,
+      "OPT": 5.483,
+      "S1H": 6.033
+     },
+     "mean_bytes_S1": 9393.1,
+     "mean_rounds_S2": 3.717,
+     "gap_to_OPT_percent": {
+      "S1": 7.29,
+      "S1D": 7.29,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 60,
+     "decisions": {
+      "D": 8,
+      "P": 48,
+      "I": 1,
+      "NA": 3
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 18.0,
+      "S0": 10.4,
+      "S1": 9.867,
+      "S1D": 9.867,
+      "S2": 13.017,
+      "CERT*": 8.35,
+      "S1H": 9.667
+     },
+     "mean_bytes_S1": 12696.6,
+     "mean_rounds_S2": 6.0
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 6.767,
+      "S1D": 6.767,
+      "S1H": 6.767,
+      "best": 6.767,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 6.033,
+      "S1D": 6.033,
+      "S1H": 6.033,
+      "best": 6.033,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 9.667,
+      "S1D": 9.667,
+      "S1H": 9.667,
+      "best": 9.667,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 6.767,
+      "S1D": 6.767,
+      "S1H": 6.767,
+      "best": 6.767,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 6.033,
+      "S1D": 6.033,
+      "S1H": 6.033,
+      "best": 6.033,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 9.667,
+      "S1D": 9.667,
+      "S1H": 9.667,
+      "best": 9.667,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 6.767,
+      "S1D": 6.767,
+      "S1H": 6.767,
+      "best": 6.767,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 6.033,
+      "S1D": 6.033,
+      "S1H": 6.033,
+      "best": 6.033,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 9.667,
+      "S1D": 9.667,
+      "S1H": 9.667,
+      "best": 9.667,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 117,
+    "seconds": 19.7
+   }
+  },
+  "conference3-dup": {
+   "requests": 500,
+   "keys": 2,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.053,
+     "key_pairs": 40,
+     "distinct_requests": 44
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.0698,
+     "key_pairs": 40,
+     "distinct_requests": 50
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.0763,
+     "key_pairs": 40,
+     "distinct_requests": 22
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 240,
+      "D": 260
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 19.09,
+      "S0": 8.858,
+      "S1": 6.698,
+      "S1D": 6.698,
+      "S2": 7.336,
+      "CERT*": 6.682,
+      "OPT": 6.682,
+      "RB2": null,
+      "S1H": 6.636
+     },
+     "mean_bytes_S1": 2270.4,
+     "mean_rounds_S2": 4.634,
+     "gap_to_OPT_percent": {
+      "S1": 0.24,
+      "S1D": 0.24,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "P": 260,
+      "D": 240
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 18.982,
+      "S0": 8.754,
+      "S1": 6.542,
+      "S1D": 6.542,
+      "S2": 7.236,
+      "CERT*": 6.516,
+      "OPT": 6.516,
+      "RB2": null,
+      "S1H": 6.82
+     },
+     "mean_bytes_S1": 2220.2,
+     "mean_rounds_S2": 4.686,
+     "gap_to_OPT_percent": {
+      "S1": 0.4,
+      "S1D": 0.4,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "P": 484,
+      "D": 16
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 22.458,
+      "S0": 8.876,
+      "S1": 6.018,
+      "S1D": 6.018,
+      "S2": 7.376,
+      "CERT*": 6.018,
+      "RB2": null,
+      "S1H": 6.092
+     },
+     "mean_bytes_S1": 2022.0,
+     "mean_rounds_S2": 5.5
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 6.636,
+      "S1D": 6.636,
+      "S1H": 6.636,
+      "best": 6.636,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 6.82,
+      "S1D": 6.82,
+      "S1H": 6.82,
+      "best": 6.82,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 6.092,
+      "S1D": 6.092,
+      "S1H": 6.092,
+      "best": 6.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 6.636,
+      "S1D": 6.636,
+      "S1H": 6.636,
+      "best": 6.636,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 6.82,
+      "S1D": 6.82,
+      "S1H": 6.82,
+      "best": 6.82,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 6.092,
+      "S1D": 6.092,
+      "S1H": 6.092,
+      "best": 6.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 6.636,
+      "S1D": 6.636,
+      "S1H": 6.636,
+      "best": 6.636,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 6.82,
+      "S1D": 6.82,
+      "S1H": 6.82,
+      "best": 6.82,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 6.092,
+      "S1D": 6.092,
+      "S1H": 6.092,
+      "best": 6.092,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 29,
+    "seconds": 1.3
+   },
+   "16": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "P": 240,
+      "D": 260
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.342,
+      "S0": 3.606,
+      "S1": 2.918,
+      "S1D": 2.918,
+      "S2": 2.926,
+      "CERT*": 2.918,
+      "OPT": 2.918,
+      "S1H": 2.912
+     },
+     "mean_bytes_S1": 2750.1,
+     "mean_rounds_S2": 2.428,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "P": 260,
+      "D": 240
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.296,
+      "S0": 3.586,
+      "S1": 2.872,
+      "S1D": 2.872,
+      "S2": 2.884,
+      "CERT*": 2.872,
+      "OPT": 2.872,
+      "S1H": 2.984
+     },
+     "mean_bytes_S1": 2741.4,
+     "mean_rounds_S2": 2.45,
+     "gap_to_OPT_percent": {
+      "S1": 0.0,
+      "S1D": 0.0,
+      "CERT*": 0.0
+     }
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "P": 484,
+      "D": 16
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.998,
+      "S0": 3.854,
+      "S1": 2.986,
+      "S1D": 2.986,
+      "S2": 2.986,
+      "CERT*": 2.986,
+      "S1H": 3.02
+     },
+     "mean_bytes_S1": 2760.8,
+     "mean_rounds_S2": 2.966
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 2.912,
+      "S1D": 2.912,
+      "S1H": 2.912,
+      "best": 2.912,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 2.984,
+      "S1D": 2.984,
+      "S1H": 2.984,
+      "best": 2.984,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 3.02,
+      "S1D": 3.02,
+      "S1H": 3.02,
+      "best": 3.02,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 2.912,
+      "S1D": 2.912,
+      "S1H": 2.912,
+      "best": 2.912,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 2.984,
+      "S1D": 2.984,
+      "S1H": 2.984,
+      "best": 2.984,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 3.02,
+      "S1D": 3.02,
+      "S1H": 3.02,
+      "best": 3.02,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 2.912,
+      "S1D": 2.912,
+      "S1H": 2.912,
+      "best": 2.912,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 2.984,
+      "S1D": 2.984,
+      "S1H": 2.984,
+      "best": 2.984,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 3.02,
+      "S1D": 3.02,
+      "S1H": 3.02,
+      "best": 3.02,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 16,
+    "seconds": 1.0
+   }
+  },
+  "conference3-pud": {
+   "requests": 500,
+   "keys": 2,
+   "dependence": {
+    "W1": {
+     "mean_normalised_mutual_information": 0.053,
+     "key_pairs": 40,
+     "distinct_requests": 44
+    },
+    "W2": {
+     "mean_normalised_mutual_information": 0.0698,
+     "key_pairs": 40,
+     "distinct_requests": 50
+    },
+    "W3": {
+     "mean_normalised_mutual_information": 0.0763,
+     "key_pairs": 40,
+     "distinct_requests": 22
+    }
+   },
+   "2": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "D": 500
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 19.09,
+      "S0": 0.0,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S2": 0.0,
+      "CERT*": 0.0,
+      "OPT": 0.0,
+      "RB2": null,
+      "S1H": 0.0
+     },
+     "mean_bytes_S1": 96.0,
+     "mean_rounds_S2": 0.0
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "D": 500
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 18.982,
+      "S0": 0.0,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S2": 0.0,
+      "CERT*": 0.0,
+      "OPT": 0.0,
+      "RB2": null,
+      "S1H": 0.0
+     },
+     "mean_bytes_S1": 96.0,
+     "mean_rounds_S2": 0.0
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "D": 500
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 22.458,
+      "S0": 0.0,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S2": 0.0,
+      "CERT*": 0.0,
+      "RB2": null,
+      "S1H": 0.0
+     },
+     "mean_bytes_S1": 96.0,
+     "mean_rounds_S2": 0.0
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 29,
+    "seconds": 0.3
+   },
+   "16": {
+    "W1": {
+     "requests": 500,
+     "decisions": {
+      "D": 500
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.342,
+      "S0": 0.0,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S2": 0.0,
+      "CERT*": 0.0,
+      "OPT": 0.0,
+      "S1H": 0.0
+     },
+     "mean_bytes_S1": 96.0,
+     "mean_rounds_S2": 0.0
+    },
+    "W2": {
+     "requests": 500,
+     "decisions": {
+      "D": 500
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 8.296,
+      "S0": 0.0,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S2": 0.0,
+      "CERT*": 0.0,
+      "OPT": 0.0,
+      "S1H": 0.0
+     },
+     "mean_bytes_S1": 96.0,
+     "mean_rounds_S2": 0.0
+    },
+    "W3": {
+     "requests": 500,
+     "decisions": {
+      "D": 500
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.998,
+      "S0": 0.0,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S2": 0.0,
+      "CERT*": 0.0,
+      "S1H": 0.0
+     },
+     "mean_bytes_S1": 96.0,
+     "mean_rounds_S2": 0.0
+    },
+    "S1H": {
+     "W1->W1": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W2": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W1->W3": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W1": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W2": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W2->W3": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W1": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W2": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     },
+     "W3->W3": {
+      "bit_S1D": false,
+      "S1": 0.0,
+      "S1D": 0.0,
+      "S1H": 0.0,
+      "best": 0.0,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "index_pages": 16,
+    "seconds": 0.2
+   }
+  }
+ },
+ "s1h_generalisation": {
+  "W1->W1": {
+   "configurations": 26,
+   "bit_picks_the_better": 25,
+   "max_regret_pages": 0.027,
+   "losers": [
+    "itrust3-5@k2"
+   ]
+  },
+  "W1->W2": {
+   "configurations": 26,
+   "bit_picks_the_better": 26,
+   "max_regret_pages": 0.0,
+   "losers": []
+  },
+  "W2->W2": {
+   "configurations": 26,
+   "bit_picks_the_better": 26,
+   "max_regret_pages": 0.0,
+   "losers": []
+  },
+  "W1->W3": {
+   "configurations": 26,
+   "bit_picks_the_better": 26,
+   "max_regret_pages": 0.0,
+   "losers": []
+  },
+  "W3->W3": {
+   "configurations": 26,
+   "bit_picks_the_better": 26,
+   "max_regret_pages": 0.0,
+   "losers": []
+  },
+  "W2->W3": {
+   "configurations": 26,
+   "bit_picks_the_better": 26,
+   "max_regret_pages": 0.0,
+   "losers": []
+  }
+ },
+ "wrong_decisions_total": 0,
+ "w3_gpms": {
+  "requests": 400,
+  "rules": 97,
+  "obligation_expressions": {
+   "total": 90,
+   "obligations": 88,
+   "advice": 2,
+   "reading_attributes": 90,
+   "can_be_indeterminate": 2
+  },
+  "W1": {
+   "2": {
+    "decisions": {
+     "NA": 366,
+     "D": 10,
+     "I": 11,
+     "P": 13
+    },
+    "permit_or_deny": 23,
+    "requests_with_obligations": 1,
+    "decisions_made_indeterminate_by_F5": 0,
+    "wrong_decisions": 0,
+    "wrong_obligation_sets": 0,
+    "certificates_rejected": 0,
+    "mean_pages": {
+     "S1_pages_without_expressions": 13.258,
+     "S1_decision": 13.273,
+     "S1_decision_and_obligations_with_hasOb": 13.29,
+     "S1_decision_and_obligations_without_hasOb": 13.33,
+     "S1D_decision_and_obligations_with_hasOb": 13.29,
+     "S1_document_order_decision_and_obligations": 13.3
+    },
+    "F5_cost_pages": 0.015,
+    "extra_pages_for_obligations": {
+     "with_hasOb": 0.018,
+     "without_hasOb": 0.058
+    }
+   },
+   "16": {
+    "decisions": {
+     "NA": 366,
+     "D": 10,
+     "I": 11,
+     "P": 13
+    },
+    "permit_or_deny": 23,
+    "requests_with_obligations": 1,
+    "decisions_made_indeterminate_by_F5": 0,
+    "wrong_decisions": 0,
+    "wrong_obligation_sets": 0,
+    "certificates_rejected": 0,
+    "mean_pages": {
+     "S1_pages_without_expressions": 6.287,
+     "S1_decision": 6.303,
+     "S1_decision_and_obligations_with_hasOb": 6.31,
+     "S1_decision_and_obligations_without_hasOb": 6.322,
+     "S1D_decision_and_obligations_with_hasOb": 6.31,
+     "S1_document_order_decision_and_obligations": 6.34
+    },
+    "F5_cost_pages": 0.015,
+    "extra_pages_for_obligations": {
+     "with_hasOb": 0.007,
+     "without_hasOb": 0.02
+    }
+   }
+  },
+  "W3": {
+   "2": {
+    "decisions": {
+     "D": 64,
+     "P": 312,
+     "I": 10,
+     "NA": 14
+    },
+    "permit_or_deny": 376,
+    "requests_with_obligations": 193,
+    "decisions_made_indeterminate_by_F5": 4,
+    "wrong_decisions": 0,
+    "wrong_obligation_sets": 0,
+    "certificates_rejected": 0,
+    "mean_pages": {
+     "S1_pages_without_expressions": 17.773,
+     "S1_decision": 17.832,
+     "S1_decision_and_obligations_with_hasOb": 23.08,
+     "S1_decision_and_obligations_without_hasOb": 23.315,
+     "S1D_decision_and_obligations_with_hasOb": 23.08,
+     "S1_document_order_decision_and_obligations": 23.23
+    },
+    "F5_cost_pages": 0.06,
+    "extra_pages_for_obligations": {
+     "with_hasOb": 5.247,
+     "without_hasOb": 5.482
+    }
+   },
+   "16": {
+    "decisions": {
+     "D": 64,
+     "P": 312,
+     "I": 10,
+     "NA": 14
+    },
+    "permit_or_deny": 376,
+    "requests_with_obligations": 193,
+    "decisions_made_indeterminate_by_F5": 4,
+    "wrong_decisions": 0,
+    "wrong_obligation_sets": 0,
+    "certificates_rejected": 0,
+    "mean_pages": {
+     "S1_pages_without_expressions": 9.495,
+     "S1_decision": 9.55,
+     "S1_decision_and_obligations_with_hasOb": 14.092,
+     "S1_decision_and_obligations_without_hasOb": 14.175,
+     "S1D_decision_and_obligations_with_hasOb": 14.092,
+     "S1_document_order_decision_and_obligations": 14.217
+    },
+    "F5_cost_pages": 0.055,
+    "extra_pages_for_obligations": {
+     "with_hasOb": 4.543,
+     "without_hasOb": 4.625
+    }
+   }
+  }
+ },
+ "scale": {
+  "itrust3-20": {
+   "rules": 1280,
+   "policies": 1,
+   "policy_sets": 0,
+   "file_bytes": 1987292,
+   "compile_seconds": 0.06,
+   "rule_ids": {
+    "distinct": 1280,
+    "used_more_than_once": 0
+   },
+   "2": {
+    "index_pages": 2559,
+    "pages_with_support": 2562,
+    "index_bytes": 1048971,
+    "depth": 12,
+    "build_seconds": 0.16,
+    "W1": {
+     "requests": 200,
+     "decisions": {
+      "NA": 195,
+      "I": 5
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 10.31,
+      "S0": 9.035,
+      "S1": 3.505,
+      "S1D": 3.51,
+      "S2": 3.535,
+      "RB2": 10.28,
+      "S1H": 3.62
+     },
+     "mean_bytes_S1": 26673.6,
+     "mean_rounds_S2": 3.5,
+     "S1H": {
+      "bit_S1D": false,
+      "S1": 3.62,
+      "S1D": 3.62,
+      "S1H": 3.62,
+      "best": 3.62,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "W2": {
+     "requests": 200,
+     "decisions": {
+      "NA": 196,
+      "I": 4
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 9.475,
+      "S0": 8.965,
+      "S1": 3.36,
+      "S1D": 3.36,
+      "S2": 3.385,
+      "RB2": 9.45,
+      "S1H": 3.38
+     },
+     "mean_bytes_S1": 25651.6,
+     "mean_rounds_S2": 3.34,
+     "S1H": {
+      "bit_S1D": false,
+      "S1": 3.38,
+      "S1D": 3.38,
+      "S1H": 3.38,
+      "best": 3.38,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "W3": {
+     "requests": 200,
+     "decisions": {
+      "P": 200
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 25.57,
+      "S0": 15.97,
+      "S1": 12.72,
+      "S1D": 12.72,
+      "S2": 13.15,
+      "RB2": 19.245,
+      "S1H": 12.65
+     },
+     "mean_bytes_S1": 42819.9,
+     "mean_rounds_S2": 12.385,
+     "S1H": {
+      "bit_S1D": false,
+      "S1": 12.65,
+      "S1D": 12.65,
+      "S1H": 12.65,
+      "best": 12.65,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    }
+   },
+   "16": {
+    "index_pages": 1553,
+    "pages_with_support": 1556,
+    "index_bytes": 644007,
+    "depth": 4,
+    "build_seconds": 0.14,
+    "W1": {
+     "requests": 200,
+     "decisions": {
+      "NA": 195,
+      "I": 5
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 3.87,
+      "S0": 3.225,
+      "S1": 2.135,
+      "S1D": 2.12,
+      "S2": 2.145,
+      "S1H": 2.18
+     },
+     "mean_bytes_S1": 23542.3,
+     "mean_rounds_S2": 2.13,
+     "S1H": {
+      "bit_S1D": false,
+      "S1": 2.18,
+      "S1D": 2.14,
+      "S1H": 2.18,
+      "best": 2.14,
+      "S1H_is_best": false,
+      "regret_pages": 0.04
+     }
+    },
+    "W2": {
+     "requests": 200,
+     "decisions": {
+      "NA": 196,
+      "I": 4
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 3.36,
+      "S0": 3.145,
+      "S1": 2.135,
+      "S1D": 2.085,
+      "S2": 2.145,
+      "S1H": 2.11
+     },
+     "mean_bytes_S1": 23641.1,
+     "mean_rounds_S2": 2.125,
+     "S1H": {
+      "bit_S1D": true,
+      "S1": 2.16,
+      "S1D": 2.11,
+      "S1H": 2.11,
+      "best": 2.11,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "W3": {
+     "requests": 200,
+     "decisions": {
+      "P": 200
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 11.91,
+      "S0": 6.44,
+      "S1": 5.055,
+      "S1D": 5.055,
+      "S2": 5.15,
+      "S1H": 5.04
+     },
+     "mean_bytes_S1": 29367.2,
+     "mean_rounds_S2": 5.0,
+     "S1H": {
+      "bit_S1D": false,
+      "S1": 5.04,
+      "S1D": 5.04,
+      "S1H": 5.04,
+      "best": 5.04,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    }
+   },
+   "engines": {
+    "balana": {
+     "requests": 100,
+     "engine_equals_profile": 100,
+     "engine_class_equals_certificate": 100,
+     "decisions": {
+      "NA": 49,
+      "I": 1,
+      "P": 50
+     },
+     "seconds_load_and_evaluate": 0.9
+    },
+    "authzforce": {
+     "requests": 100,
+     "engine_equals_profile": 100,
+     "engine_class_equals_certificate": 100,
+     "decisions": {
+      "NA": 49,
+      "I": 1,
+      "P": 50
+     },
+     "seconds_load_and_evaluate": 5.5
+    }
+   }
+  },
+  "itrust3-40": {
+   "rules": 2560,
+   "policies": 1,
+   "policy_sets": 0,
+   "file_bytes": 3981949,
+   "compile_seconds": 0.13,
+   "rule_ids": {
+    "distinct": 2475,
+    "used_more_than_once": 84
+   },
+   "2": {
+    "index_pages": 5119,
+    "pages_with_support": 5122,
+    "index_bytes": 2179680,
+    "depth": 13,
+    "build_seconds": 0.38,
+    "W1": {
+     "requests": 200,
+     "decisions": {
+      "NA": 200
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 2.095,
+      "S0": 2.095,
+      "S1": 2.37,
+      "S1D": 1.905,
+      "S2": 2.37,
+      "RB2": 2.095,
+      "S1H": 1.92
+     },
+     "mean_bytes_S1": 46128.7,
+     "mean_rounds_S2": 2.37,
+     "S1H": {
+      "bit_S1D": true,
+      "S1": 2.42,
+      "S1D": 1.92,
+      "S1H": 1.92,
+      "best": 1.92,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "W2": {
+     "requests": 200,
+     "decisions": {
+      "NA": 199,
+      "I": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 2.245,
+      "S0": 2.095,
+      "S1": 2.475,
+      "S1D": 1.93,
+      "S2": 2.53,
+      "RB2": 2.18,
+      "S1H": 1.95
+     },
+     "mean_bytes_S1": 46712.9,
+     "mean_rounds_S2": 2.475,
+     "S1H": {
+      "bit_S1D": true,
+      "S1": 2.5,
+      "S1D": 1.95,
+      "S1H": 1.95,
+      "best": 1.95,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "W3": {
+     "requests": 200,
+     "decisions": {
+      "P": 200
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 27.595,
+      "S0": 17.095,
+      "S1": 13.875,
+      "S1D": 13.875,
+      "S2": 14.815,
+      "RB2": 20.63,
+      "S1H": 13.85
+     },
+     "mean_bytes_S1": 86100.1,
+     "mean_rounds_S2": 13.36,
+     "S1H": {
+      "bit_S1D": false,
+      "S1": 13.85,
+      "S1D": 13.85,
+      "S1H": 13.85,
+      "best": 13.85,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    }
+   },
+   "16": {
+    "index_pages": 2833,
+    "pages_with_support": 2836,
+    "index_bytes": 1240976,
+    "depth": 4,
+    "build_seconds": 0.18,
+    "W1": {
+     "requests": 200,
+     "decisions": {
+      "NA": 200
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 1.085,
+      "S0": 1.085,
+      "S1": 2.005,
+      "S1D": 1.09,
+      "S2": 2.005,
+      "S1H": 1.09
+     },
+     "mean_bytes_S1": 45188.5,
+     "mean_rounds_S2": 2.005,
+     "S1H": {
+      "bit_S1D": true,
+      "S1": 2.02,
+      "S1D": 1.09,
+      "S1H": 1.09,
+      "best": 1.09,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "W2": {
+     "requests": 200,
+     "decisions": {
+      "NA": 199,
+      "I": 1
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 1.225,
+      "S0": 1.14,
+      "S1": 2.03,
+      "S1D": 1.105,
+      "S2": 2.07,
+      "S1H": 1.11
+     },
+     "mean_bytes_S1": 45488.3,
+     "mean_rounds_S2": 2.03,
+     "S1H": {
+      "bit_S1D": true,
+      "S1": 2.03,
+      "S1D": 1.11,
+      "S1H": 1.11,
+      "best": 1.11,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    },
+    "W3": {
+     "requests": 200,
+     "decisions": {
+      "P": 200
+     },
+     "wrong_decisions": 0,
+     "mean_pages": {
+      "B0": 11.74,
+      "S0": 6.34,
+      "S1": 5.13,
+      "S1D": 5.13,
+      "S2": 5.4,
+      "S1H": 5.12
+     },
+     "mean_bytes_S1": 54023.3,
+     "mean_rounds_S2": 5.0,
+     "S1H": {
+      "bit_S1D": false,
+      "S1": 5.12,
+      "S1D": 5.12,
+      "S1H": 5.12,
+      "best": 5.12,
+      "S1H_is_best": true,
+      "regret_pages": 0.0
+     }
+    }
+   },
+   "engines": {
+    "balana": {
+     "requests": 100,
+     "engine_equals_profile": 100,
+     "engine_class_equals_certificate": 100,
+     "decisions": {
+      "NA": 50,
+      "P": 50
+     },
+     "seconds_load_and_evaluate": 1.2
+    },
+    "authzforce": {
+     "refused": "Caused by: java.lang.IllegalArgumentException: Policy[itrust#v1.0]: Duplicate Rule with RuleId = rule_310 at org.ow2.authzforce.core.pdp.impl.policy.PolicyEvaluators.getInstance(PolicyEvaluators.java:1601) at org.ow2.authzforce.core.pdp.impl.policy.CoreStaticPolicyProvider.getInstance(CoreStaticPoli"
+    }
+   }
+  }
+ }
+}

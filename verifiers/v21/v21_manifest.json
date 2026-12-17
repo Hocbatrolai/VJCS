@@ -1,0 +1,30 @@
+{
+ "generated_by": "src/u5b_make_v21.py",
+ "files": {
+  "StandaloneVerifier.java": {
+   "source": "03_u3_systems/src/java/StandaloneVerifier.java",
+   "source_sha256": "6ab853ef092b55eaa6cda6fbfebc4d72cddcbcea38ebdbf4219f60c7c46af752",
+   "sha256": "e73b77a29562d4321f470cd593bbef0494a296abba9215a834992b50aa9bb259",
+   "lines_added": 5,
+   "lines_removed": 1
+  },
+  "verifier.rs": {
+   "source": "03_u3_systems/src/rust/verifier.rs",
+   "source_sha256": "8f2e9e3fdd2a6b24dc90b43690d736034b6a29faaa4551a98331cb4647e4ee6f",
+   "sha256": "69bead8bc5735ab4f0e04ad477b3f31deeee7fcc602cfce8feacb268ee71fd9c",
+   "lines_added": 7,
+   "lines_removed": 1
+  },
+  "u3_ref_v21.py": {
+   "source": "03_u3_systems/src/u3_ref.py",
+   "source_sha256": "2d4f346dca6d25975ea9ab772ff6e495e767eb1a62914eb3bfe08d6139b5e757",
+   "sha256": "26fd4adb4bd682ab8e361e91856cfaa392375e2de90f059172d713b579ce92db",
+   "lines_added": 123,
+   "lines_removed": 3,
+   "also_reads": {
+    "01_u1_theory_compiler/src/u1_algebra.py": "1a3b34982da2a105963e93ad614be8e940c66df92f0174795fe74442aeee095e",
+    "03_u3_systems/src/u3_obl.py": "5088587eb0828d408c218c5cf44e12512cbcbfb29b4699e31b0e6df2e939d389"
+   }
+  }
+ }
+}

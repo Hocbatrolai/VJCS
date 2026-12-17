@@ -1,0 +1,247 @@
+{
+ "tool": "src/u7_lean_rebuild.py",
+ "source": "05_u5_lean_core/lean (read-only), copied to work/lean_copy",
+ "files_copied": 29,
+ "copied_sha256": {
+  "lakefile.toml": "1a747bd070b7ca8d2a0639c1640e57b51e8fc3e6948cf1ed178f516d01c70617",
+  "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+  "lake-manifest.json": "cee72e2a12f29ff40a66f92e7c190b24c09e7cc56032ace794663868248cc1c6",
+  "CertHier.lean": "fef67dc2aae3ae0100f5d87bcbb9d73a58198f080fa2d641918627e6dffca758",
+  "U5Check.lean": "b891d0a6f7d44d8e4481b4985426848d31d7f35dbaa6cd8fa450f7e70049cde0",
+  "Main.lean": "cb068eafe6a9a9751d0b3ffd8213c8a6fa41153d3069e1f16396f30f2b561bf8",
+  "CertHier/Algebra.lean": "98290b5aea1af23b0381b321b692678f4abaaf02a13badd00096400e4df5b55b",
+  "CertHier/AxiomAudit.lean": "b4a1d4e66a6530c8daf866ba6511710cd502368f6c747a74bd4b1d1ad771652a",
+  "CertHier/Basic.lean": "f6840b4834a32be1ee9ef87eeb2d60a01c4ee738aefbfbdbd33c788ddb7c4324",
+  "CertHier/Closure.lean": "986234a8ddf16ecfea7b10ca04cac22dc409de760bcd98c6ec7ff824c8b8b858",
+  "CertHier/Collapse.lean": "7e0d82349e1a097156020a5e6797dd7716f1619536d0e7ac15d7bf26700c32f9",
+  "CertHier/Complexity.lean": "fd03a33ca0098877b867209be771ff54004539b8d9e7107d20513e60c6667728",
+  "CertHier/EpochCrypto.lean": "d763e63d49cdcba34db8b5d54d555c940f82fde5568e6b93c20e63790ba00400",
+  "CertHier/Exactness.lean": "1c5da59732dcff0a2aea4f55c309c4f59f5ac54a755f35c182512a7bab024f4b",
+  "CertHier/Header.lean": "b9c82bf091ffd13e50f751a8224715359f20195aab1b858ed1b197b4a013c9fc",
+  "CertHier/Index.lean": "9a8c8186735221f13454c55200856591313bcac8da02ce0da1d40749860203c2",
+  "CertHier/Layout.lean": "068aebb118834c17e44276eaa8c621ca32e63b4276d2ff65c55096b7a74df0cb",
+  "CertHier/Model.lean": "7156d8829a87870969de4d8a564fcfaf80751dad0a473738119eda239451383d",
+  "CertHier/Obligations.lean": "d627128986ae288f2f7cfe7d49ed867909955ca73d049ddcd3c0d5a3b3889c36",
+  "CertHier/ObligationsProof.lean": "88a269652114d7b6593bee37cf59555dc24220b43cbcb65b628703f2dcb58b6f",
+  "CertHier/Padding.lean": "dffa3ccd1117af8bf1ef7dc2b351c7ea8db0419f6615b72ebd2da308ba2edef5",
+  "CertHier/Refine.lean": "cb078bbb4fd50f6513a0619914a7fc51b11ca742e0b7cdbe5398b1eecae95319",
+  "CertHier/Soundness.lean": "42104c6ecbc95a23351089912da4eabd3e1ef66bb3d6b8b908f1b4f6fbcd989d",
+  "CertHier/Tiers.lean": "8f6b6a73d4ff947873f497b18c185d304a27e68a6ecbf16cf803ebbc86e8cecc",
+  "CertHier/WireV21.lean": "ecb072aeef038e85b3cb0670c757113b60e7a6438574b67bd13a6b52b243bcbf",
+  "U5Check/Json.lean": "814f691cce58e971d11e7bacb62de5fc5abc7ba246e45816293813ce2bee3049",
+  "U5Check/Load.lean": "3890d1374f58fb68a428f1b26520abead37ad471c72453b425d33f47f16fa08b",
+  "U5Check/Sha256.lean": "e7f3cc161a7899242925afd95cd40f765845c054e493d501a3d9f08962ae6b3a",
+  "U5Check/Verify.lean": "d8c862c54ffc5896cb14a7c32201cc9e32c3069d9c42af43034ad9e74a5e951c"
+ },
+ "lake_build_exit": 0,
+ "lake_build_seconds": 39.1,
+ "build_warnings": 0,
+ "build_errors": 0,
+ "build_log_tail": "[26/78] Built CertHier.Soundness (741ms)\n✔ [28/78] Built CertHier.Tiers (952ms)\n✔ [30/78] Built CertHier.Soundness:c.o (951ms)\n✔ [31/78] Built CertHier.Header (993ms)\n✔ [33/78] Built CertHier.Tiers:c.o (192ms)\n✔ [34/78] Built CertHier.Refine (1.2s)\n✔ [36/78] Built CertHier.Obligations (1.1s)\n✔ [38/78] Built CertHier.Header:c.o (1.1s)\n✔ [39/78] Built CertHier.Obligations:c.o (533ms)\n✔ [40/78] Built CertHier.Collapse (850ms)\n✔ [42/78] Built CertHier.Collapse:c.o (279ms)\n✔ [43/78] Built CertHier.Exactness (2.8s)\n✔ [45/78] Built CertHier.Refine:c.o (2.8s)\n✔ [46/78] Built CertHier.ObligationsProof (2.9s)\n✔ [48/78] Built CertHier.WireV21 (968ms)\n✔ [50/78] Built CertHier.Layout (942ms)\n✔ [52/78] Built CertHier.ObligationsProof:c.o (941ms)\n✔ [53/78] Built CertHier.WireV21:c.o (104ms)\n✔ [54/78] Built CertHier.Layout:c.o (147ms)\n✔ [55/78] Built CertHier.Complexity (7.1s)\n✔ [57/78] Built CertHier.Exactness:c.o (7.1s)\n✔ [58/78] Built CertHier.EpochCrypto (1.9s)\n✔ [60/78] Built CertHier.Complexity:c.o (1.8s)\n✔ [61/78] Built CertHier.EpochCrypto:c.o (464ms)\n✔ [62/78] Built CertHier (501ms)\n✔ [65/78] Built CertHier:c.o (721ms)\n✔ [66/78] Built U5Check.Load (760ms)\n✔ [68/78] Built U5Check.Verify (921ms)\n✔ [70/78] Built U5Check.Load:c.o (883ms)\n✔ [71/78] Built U5Check (507ms)\n✔ [73/78] Built U5Check.Verify:c.o (1.1s)\n✔ [74/78] Built Main (1.6s)\n✔ [76/78] Built U5Check:c.o (1.5s)\n✔ [77/78] Built Main:c.o (2.4s)\n✔ [78/78] Built u5_golden_check:exe (248ms)\nBuild completed successfully (78 jobs).\n",
+ "axiom_audit_exit": 0,
+ "axiom_audit_seconds": 1.4,
+ "axiom_audit_u5_file_theorems": 872,
+ "axiom_audit_u5_file_distinct_names": 872,
+ "axiom_sets_u5_file": {
+  "{Classical.choice, Quot.sound, propext}": 479,
+  "{propext}": 184,
+  "{Quot.sound, propext}": 167,
+  "{}": 39,
+  "{Quot.sound}": 3
+ },
+ "theorems_outside_standard_axioms_u5_file": [],
+ "inventory_theorems_complete": 875,
+ "inventory_theorems_u5_regex": 872,
+ "theorems_missing_from_u5_audit": [
+  {
+   "name": "CertHier.mem_dedup",
+   "module": "CertHier.Basic",
+   "line": 40
+  },
+  {
+   "name": "CertHier.mem_prod2",
+   "module": "CertHier.Basic",
+   "line": 56
+  },
+  {
+   "name": "CertHier.mem_img",
+   "module": "CertHier.Basic",
+   "line": 63
+  }
+ ],
+ "complete_audit_exit": 0,
+ "complete_audit_theorems": 875,
+ "complete_audit_distinct_names": 875,
+ "axiom_sets_complete": {
+  "{Classical.choice, Quot.sound, propext}": 479,
+  "{propext}": 185,
+  "{Quot.sound, propext}": 169,
+  "{}": 39,
+  "{Quot.sound}": 3
+ },
+ "theorems_outside_standard_axioms_complete": [],
+ "sorry_ax_mentions": 0,
+ "modules": [
+  {
+   "module": "CertHier.Basic",
+   "lines": 138,
+   "theorems": 17,
+   "theorems_u5_regex": 14,
+   "definitions": 9,
+   "definitions_u5_regex": 9
+  },
+  {
+   "module": "CertHier.Algebra",
+   "lines": 1049,
+   "theorems": 93,
+   "theorems_u5_regex": 93,
+   "definitions": 86,
+   "definitions_u5_regex": 86
+  },
+  {
+   "module": "CertHier.Model",
+   "lines": 647,
+   "theorems": 40,
+   "theorems_u5_regex": 40,
+   "definitions": 43,
+   "definitions_u5_regex": 43
+  },
+  {
+   "module": "CertHier.Index",
+   "lines": 273,
+   "theorems": 4,
+   "theorems_u5_regex": 4,
+   "definitions": 41,
+   "definitions_u5_regex": 41
+  },
+  {
+   "module": "CertHier.Soundness",
+   "lines": 481,
+   "theorems": 35,
+   "theorems_u5_regex": 35,
+   "definitions": 9,
+   "definitions_u5_regex": 9
+  },
+  {
+   "module": "CertHier.Header",
+   "lines": 965,
+   "theorems": 47,
+   "theorems_u5_regex": 47,
+   "definitions": 33,
+   "definitions_u5_regex": 33
+  },
+  {
+   "module": "CertHier.Refine",
+   "lines": 536,
+   "theorems": 43,
+   "theorems_u5_regex": 43,
+   "definitions": 18,
+   "definitions_u5_regex": 18
+  },
+  {
+   "module": "CertHier.Collapse",
+   "lines": 335,
+   "theorems": 28,
+   "theorems_u5_regex": 28,
+   "definitions": 8,
+   "definitions_u5_regex": 8
+  },
+  {
+   "module": "CertHier.Closure",
+   "lines": 249,
+   "theorems": 17,
+   "theorems_u5_regex": 17,
+   "definitions": 11,
+   "definitions_u5_regex": 11
+  },
+  {
+   "module": "CertHier.Tiers",
+   "lines": 349,
+   "theorems": 18,
+   "theorems_u5_regex": 18,
+   "definitions": 12,
+   "definitions_u5_regex": 12
+  },
+  {
+   "module": "CertHier.Obligations",
+   "lines": 371,
+   "theorems": 0,
+   "theorems_u5_regex": 0,
+   "definitions": 48,
+   "definitions_u5_regex": 48
+  },
+  {
+   "module": "CertHier.ObligationsProof",
+   "lines": 1637,
+   "theorems": 94,
+   "theorems_u5_regex": 94,
+   "definitions": 11,
+   "definitions_u5_regex": 11
+  },
+  {
+   "module": "CertHier.WireV21",
+   "lines": 366,
+   "theorems": 29,
+   "theorems_u5_regex": 29,
+   "definitions": 3,
+   "definitions_u5_regex": 3
+  },
+  {
+   "module": "CertHier.Exactness",
+   "lines": 1740,
+   "theorems": 96,
+   "theorems_u5_regex": 96,
+   "definitions": 38,
+   "definitions_u5_regex": 38
+  },
+  {
+   "module": "CertHier.Layout",
+   "lines": 261,
+   "theorems": 20,
+   "theorems_u5_regex": 20,
+   "definitions": 9,
+   "definitions_u5_regex": 9
+  },
+  {
+   "module": "CertHier.Padding",
+   "lines": 364,
+   "theorems": 33,
+   "theorems_u5_regex": 33,
+   "definitions": 13,
+   "definitions_u5_regex": 13
+  },
+  {
+   "module": "CertHier.Complexity",
+   "lines": 2949,
+   "theorems": 210,
+   "theorems_u5_regex": 210,
+   "definitions": 96,
+   "definitions_u5_regex": 96
+  },
+  {
+   "module": "CertHier.EpochCrypto",
+   "lines": 1161,
+   "theorems": 51,
+   "theorems_u5_regex": 51,
+   "definitions": 37,
+   "definitions_u5_regex": 37
+  }
+ ],
+ "theorem_declarations": 875,
+ "theorem_declarations_u5_regex": 872,
+ "definition_declarations": 525,
+ "definition_declarations_u5_regex": 525,
+ "module_lines": 13871,
+ "forbidden_tokens": {
+  "sorry": 0,
+  "admit": 0,
+  "native_decide": 0,
+  "unsafe": 0,
+  "partial": 0,
+  "axiom": 0
+ },
+ "executable": "work/lean_copy/.lake/build/bin/u5_golden_check.exe",
+ "executable_sha256": "541d5aefa753a5d3b50ef65c59ad1bbb2266fb9f53754a6f07fffb91c8c8f0b1",
+ "seconds_total": 41.0,
+ "pass": true
+}

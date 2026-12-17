@@ -1,0 +1,595 @@
+{
+ "when": "2026-12-13 23:32:01",
+ "clean_build": false,
+ "tests": [
+  {
+   "code": "T01",
+   "name": "seal and read-only trees",
+   "pass": true,
+   "checks": 5,
+   "seconds": 5.3,
+   "failures": [],
+   "info": {
+    "seal": "SEAL_CHECK PASS",
+    "sealed_files": 6505,
+    "readonly_files": 14533,
+    "readonly": [
+     "read-only trees: files now=14533 base=14533 added=0 removed=0 changed=0",
+     "__pycache__ folders: now=183 base=183 new or modified=0 under 05_u5_lean_core=0"
+    ]
+   }
+  },
+  {
+   "code": "T02",
+   "name": "hygiene and text discipline",
+   "pass": true,
+   "checks": 169,
+   "seconds": 0.4,
+   "failures": [],
+   "info": {
+    "python_scripts": 13,
+    "lean_files": 26,
+    "lean_lines": {
+     "Algebra.lean": 1049,
+     "AxiomAudit.lean": 881,
+     "Basic.lean": 138,
+     "Closure.lean": 249,
+     "Collapse.lean": 335,
+     "Complexity.lean": 2949,
+     "EpochCrypto.lean": 1161,
+     "Exactness.lean": 1740,
+     "Header.lean": 965,
+     "Index.lean": 273,
+     "Layout.lean": 261,
+     "Model.lean": 647,
+     "Obligations.lean": 371,
+     "ObligationsProof.lean": 1637,
+     "Padding.lean": 364,
+     "Refine.lean": 536,
+     "Soundness.lean": 481,
+     "Tiers.lean": 349,
+     "WireV21.lean": 366,
+     "CertHier.lean": 18,
+     "Main.lean": 991,
+     "Json.lean": 255,
+     "Load.lean": 283,
+     "Sha256.lean": 92,
+     "Verify.lean": 461,
+     "U5Check.lean": 4
+    },
+    "theorem_module_lines": 13871,
+    "checker_lines": 2086,
+    "forbidden_words_in_theorem_modules": {
+     "sorry": 0,
+     "admit": 0,
+     "native_decide": 0,
+     "axiom": 0,
+     "unsafe": 0,
+     "partial": 0,
+     "implemented_by": 0,
+     "extern": 0,
+     "opaque": 0,
+     "import outside the package": 0
+    },
+    "partial_defs_in_checker": 16
+   }
+  },
+  {
+   "code": "T03",
+   "name": "lake build",
+   "pass": true,
+   "checks": 7,
+   "seconds": 0.3,
+   "failures": [],
+   "info": {
+    "clean": false,
+    "seconds": 0.2,
+    "jobs": 78,
+    "lake": "Lake version 5.0.0-src+611c117 (Lean version 4.36.0)",
+    "exe_bytes": 5855744,
+    "warnings": 0
+   }
+  },
+  {
+   "code": "T04",
+   "name": "kernel axiom audit",
+   "pass": true,
+   "checks": 1821,
+   "seconds": 1.2,
+   "failures": [],
+   "info": {
+    "theorems": 872,
+    "definitions": 525,
+    "axiom_sets": {
+     "{propext}": 184,
+     "{Quot.sound, propext}": 167,
+     "{}": 39,
+     "{Quot.sound}": 3,
+     "{Classical.choice, Quot.sound, propext}": 479
+    },
+    "axiom_free": 39,
+    "allowed": [
+     "Classical.choice",
+     "Quot.sound",
+     "propext"
+    ]
+   }
+  },
+  {
+   "code": "T05",
+   "name": "golden vectors (parity)",
+   "pass": true,
+   "checks": 50,
+   "seconds": 1.1,
+   "failures": [],
+   "info": {
+    "seconds": 1.11,
+    "total_checks": 42570,
+    "total_mismatches": 0,
+    "sections": {
+     "values": {
+      "checks": 82,
+      "mismatches": 0
+     },
+     "folds": {
+      "checks": 5418,
+      "mismatches": 0
+     },
+     "lemma5": {
+      "checks": 1583,
+      "mismatches": 0
+     },
+     "proposition6": {
+      "checks": 100,
+      "mismatches": 0
+     },
+     "theorem1": {
+      "checks": 731,
+      "mismatches": 0
+     },
+     "theorem7": {
+      "checks": 3779,
+      "mismatches": 0
+     },
+     "certificates": {
+      "checks": 286,
+      "mismatches": 0
+     },
+     "theorem4_bag_free": {
+      "checks": 3664,
+      "mismatches": 0
+     },
+     "header_compiler": {
+      "checks": 1850,
+      "mismatches": 0
+     },
+     "rule_L": {
+      "checks": 22684,
+      "mismatches": 0
+     },
+     "closure_bag": {
+      "checks": 480,
+      "mismatches": 0
+     },
+     "tier_law": {
+      "checks": 1913,
+      "mismatches": 0
+     }
+    },
+    "golden_sha256": "d2b5801ad3a4bc35c0242da17079c2caf31c5728220929f33add0776026f6d3a",
+    "lean": "4.36.0",
+    "golden": {
+     "combined_sequences": 2464,
+     "lifted_masks": 1540,
+     "theorem1_cuts": 72,
+     "theorem7_cases": 118,
+     "theorem7_rows": 187,
+     "certificates": 18,
+     "forged": 125
+    },
+    "aux": {
+     "theorem4_stores": 24,
+     "theorem4_cuts": 360,
+     "theorem4_bag_free": 214,
+     "theorem4_E_ne_V": 17,
+     "rule_l_records": 3057,
+     "rule_l_only": 63,
+     "closure_px": 60,
+     "closure_ancestors": 90,
+     "tier_traces": 60
+    },
+    "occurrence_notes": [
+     "cuts whose Lean occurrence list equals that of the reference: 57",
+     "cuts whose Lean occurrence list equals that of the reference: 293"
+    ]
+   }
+  },
+  {
+   "code": "T06",
+   "name": "stand-alone executable",
+   "pass": true,
+   "checks": 5,
+   "seconds": 1.1,
+   "failures": [],
+   "info": {
+    "exe_bytes": 5855744,
+    "path_used": "C:\\WINDOWS\\System32"
+   }
+  },
+  {
+   "code": "T07",
+   "name": "aux vectors reproducible",
+   "pass": true,
+   "checks": 5,
+   "seconds": 3.9,
+   "failures": [],
+   "info": {
+    "bytes": 4468290,
+    "sha256": "cb4f456d6341f770142d9dd19285ef1f1b4b35f9c14f3edfc619e488f1fa7ec5"
+   }
+  },
+  {
+   "code": "T08",
+   "name": "two hidden preconditions",
+   "pass": true,
+   "checks": 8,
+   "seconds": 0.2,
+   "failures": [],
+   "info": {
+    "A": {
+     "missing_without_flag": [
+      "ob-R5"
+     ],
+     "accepted": true,
+     "procedure": [
+      "ob-R1",
+      "ob-R3"
+     ],
+     "reference": [
+      "ob-R1",
+      "ob-R3",
+      "ob-R5"
+     ]
+    },
+    "B": {
+     "V": [
+      "D",
+      "IP",
+      "P"
+     ],
+     "E": [
+      "D",
+      "IP"
+     ],
+     "bag_free": true,
+     "key_read_once": true
+    }
+   }
+  },
+  {
+   "code": "T09",
+   "name": "catalogue",
+   "pass": true,
+   "checks": 726,
+   "seconds": 0.0,
+   "failures": [],
+   "info": {
+    "entries": 40,
+    "theorems_listed": 307,
+    "not_mechanised": 10,
+    "groups": 26
+   }
+  },
+  {
+   "code": "T10",
+   "name": "statements and calls",
+   "pass": true,
+   "checks": 29,
+   "seconds": 0.1,
+   "failures": [],
+   "info": {
+    "kernel_decide_uses": 205
+   }
+  },
+  {
+   "code": "T14",
+   "name": "(B1) Pair, catalogue complete",
+   "pass": true,
+   "checks": 45,
+   "seconds": 0.0,
+   "failures": [],
+   "info": {
+    "groups": 26,
+    "complete_groups": 26,
+    "entries": 40,
+    "main_results": 24,
+    "main_complete": 24
+   }
+  },
+  {
+   "code": "T15",
+   "name": "WIRE v2.1 patch",
+   "pass": true,
+   "checks": 42,
+   "seconds": 0.0,
+   "failures": [],
+   "info": {
+    "files": {
+     "StandaloneVerifier.java": {
+      "lines_added": 5,
+      "lines_removed": 1
+     },
+     "verifier.rs": {
+      "lines_added": 7,
+      "lines_removed": 1
+     },
+     "u3_ref_v21.py": {
+      "lines_added": 123,
+      "lines_removed": 3
+     }
+    }
+   }
+  },
+  {
+   "code": "T16",
+   "name": "four-way check (direct)",
+   "pass": true,
+   "checks": 34,
+   "seconds": 29.8,
+   "failures": [],
+   "info": {
+    "seconds": 29.8,
+    "certificates": 2422,
+    "disagreements_v21": 0,
+    "disagreements_v20": 0,
+    "implementations_v20": [
+     "lean_v20",
+     "python_v20",
+     "java_v20",
+     "rust_v20",
+     "java_v20_as_shipped_by_U3",
+     "rust_v20_as_shipped_by_U3"
+    ],
+    "pair_vectors_sha256": "9c6989d3375cc1691cd8d229f5f2d658b47b478a750f323714d7327cda8b69b6",
+    "pair_stats": {
+     "cuts": 324,
+     "cuts with an unread two-key atom": 234,
+     "bag-free cuts with an unread two-key atom": 93,
+     "bag-free cuts with an unread two-key atom and E = V": 93,
+     "cuts with an unread two-key atom, not bag-free": 141,
+     "cuts with an unread two-key atom, not bag-free, E != V": 38,
+     "bag-free cuts, E != V": 0,
+     "key-read-once cuts": 273,
+     "key-read-once cuts that are not bag-free": 90,
+     "key-read-once, not bag-free: a two-key atom has one key read": 90,
+     "key-read-once, not bag-free, E != V": 36,
+     "key-read-once without a half-read pair, not bag-free": 0
+    }
+   }
+  },
+  {
+   "code": "T17",
+   "name": "U5c vectors (Lean exe)",
+   "pass": true,
+   "checks": 26,
+   "seconds": 0.8,
+   "failures": [],
+   "info": {
+    "seconds": 0.78,
+    "total_checks": 11342,
+    "total_mismatches": 0,
+    "sections": {
+     "theorem3a_cnf": {
+      "checks": 280,
+      "mismatches": 0
+     },
+     "theorem3b_vc": {
+      "checks": 120,
+      "mismatches": 0
+     },
+     "theorem3bstar_qsat": {
+      "checks": 126,
+      "mismatches": 0
+     },
+     "theorem3c_dp": {
+      "checks": 1062,
+      "mismatches": 0
+     },
+     "merkle_rfc9162": {
+      "checks": 5408,
+      "mismatches": 0
+     },
+     "theorem2_padding": {
+      "checks": 2918,
+      "mismatches": 0
+     },
+     "epoch_trie": {
+      "checks": 1428,
+      "mismatches": 0
+     }
+    },
+    "vectors_sha256": "8204d630abae6901f6cef8ac2f18c58608b1026fed127dbbc89544f903bd0763",
+    "vectors": {
+     "cnf": 40,
+     "cnf_empty_clause": 3,
+     "vc": 30,
+     "qsat": 30,
+     "qsat_true": 18,
+     "dp_stores": 16,
+     "dp_cases": 354,
+     "merkle_trees": 36,
+     "merkle_inclusion": 597,
+     "merkle_consistency": 597,
+     "merkle_mutants": 2351,
+     "merkle_mutants_rejected": 2351,
+     "padding_rows": 600,
+     "trie_streams": 6,
+     "trie_epochs": 351
+    }
+   }
+  },
+  {
+   "code": "T18",
+   "name": "U5c vectors and probes reproducible",
+   "pass": true,
+   "checks": 14,
+   "seconds": 3.0,
+   "failures": [],
+   "info": {
+    "A": [
+     {
+      "case": "one empty clause",
+      "satisfiable": false,
+      "condition_E": [
+       "D"
+      ],
+      "tree_E": [
+       "NA"
+      ]
+     },
+     {
+      "case": "x1 and an empty clause",
+      "satisfiable": false,
+      "condition_E": [
+       "D"
+      ],
+      "tree_E": [
+       "D",
+       "P"
+      ]
+     },
+     {
+      "case": "x1 or x2, not x1, empty clause",
+      "satisfiable": false,
+      "condition_E": [
+       "D"
+      ],
+      "tree_E": [
+       "D",
+       "P"
+      ]
+     },
+     {
+      "case": "control: x1 and not x1",
+      "satisfiable": false,
+      "condition_E": [
+       "D"
+      ],
+      "tree_E": [
+       "D"
+      ]
+     }
+    ],
+    "B": {
+     "verdicts": {
+      "java_v20, no pin": [
+       0,
+       0
+      ],
+      "java_v20_as_shipped_by_U3, no pin": [
+       0,
+       0
+      ],
+      "java_v21, no pin": [
+       0,
+       0
+      ],
+      "python_v20, no pin": [
+       0,
+       0
+      ],
+      "python_v20, pinned at the older checkpoint": [
+       0,
+       0
+      ],
+      "python_v21, no pin": [
+       0,
+       0
+      ],
+      "python_v21, pinned at the older checkpoint": [
+       0,
+       0
+      ],
+      "rust_v20, no pin": [
+       0,
+       0
+      ],
+      "rust_v20_as_shipped_by_U3, no pin": [
+       0,
+       0
+      ],
+      "rust_v21, no pin": [
+       0,
+       0
+      ]
+     },
+     "epoch": 7,
+     "leaf_indices": [
+      7,
+      8
+     ],
+     "log_size": 9,
+     "witnesses": 3,
+     "threshold": 2,
+     "binding_accepts": {
+      "A": true,
+      "B": false
+     }
+    }
+   }
+  },
+  {
+   "code": "T19",
+   "name": "U5c statements, catalogue 24/24",
+   "pass": true,
+   "checks": 124,
+   "seconds": 0.0,
+   "failures": [],
+   "info": {
+    "u5c_theorems": {
+     "Complexity": 210,
+     "Padding": 33,
+     "EpochCrypto": 51
+    },
+    "main_results": 24,
+    "groups": 26
+   }
+  },
+  {
+   "code": "T11",
+   "name": "result files",
+   "pass": true,
+   "checks": 3,
+   "seconds": 0.1,
+   "failures": [],
+   "info": {
+    "stored_total_checks": 42570
+   }
+  },
+  {
+   "code": "T12",
+   "name": "deliverables",
+   "pass": true,
+   "checks": 12,
+   "seconds": 0.0,
+   "failures": [],
+   "info": {
+    "U5_LEAN_CATALOG_EN.md": true,
+    "U5_SUMMARY_REPORT_VI.md": true
+   }
+  },
+  {
+   "code": "T13",
+   "name": "brief facts",
+   "pass": true,
+   "checks": 29,
+   "seconds": 0.0,
+   "failures": [],
+   "info": {}
+  }
+ ],
+ "checks": 3154,
+ "all_pass": true,
+ "seconds": 47.5,
+ "full_run": true
+}

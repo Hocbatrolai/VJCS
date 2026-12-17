@@ -1,0 +1,181 @@
+//go:build !cgo
+
+package pir
+
+// Pure-Go port of pir.c for machines without a C compiler (U3 work copy only; the
+// original cgo files are used unchanged whenever cgo is enabled).
+//
+// The port is literal: same loop nests, same 8-row / 8-column unrolling, same hard-coded
+// packing (three 10-bit digits per 32-bit word), 32-bit wrap-around arithmetic.  Two places
+// differ from the C text, both where the C code reads or writes past the rows it was given
+// and its caller discards the result:
+//   * matMulVecPacked: C always processes 8 rows at a time and over-reads up to 7 rows
+//     after the last one (MatrixMulVecPacked allocates 8 spare outputs and drops them);
+//     here the rows that do not exist are not computed.
+//   * matMulTransposedPacked (DoublePIR only), short-row branch: C processes 8 columns of
+//     b at a time; here the columns j+r >= bRows are skipped.
+// For every output the caller keeps, both kernels compute the same value as the C code.
+
+type Elem = uint32
+
+const (
+	kCompression = 3
+	kBasis       = 10
+	kBasis2      = kBasis * 2
+	kMask        = (1 << kBasis) - 1
+)
+
+func matMul(out, a, b []Elem, aRows, aCols, bCols uint64) {
+	for i := uint64(0); i < aRows; i++ {
+		orow := out[bCols*i : bCols*i+bCols]
+		arow := a[aCols*i : aCols*i+aCols]
+		for k, av := range arow {
+			brow := b[bCols*uint64(k) : bCols*uint64(k)+bCols]
+			brow = brow[:len(orow)]
+			for j := range orow {
+				orow[j] += av * brow[j]
+			}
+		}
+	}
+}
+
+func matMulTransposedPacked(out, a, b []Elem, aRows, aCols, bRows, bCols uint64) {
+	if aRows > aCols { // when the database rows are long
+		ind1 := uint64(0)
+		for i := uint64(0); i < aRows; i++ {
+			for k := uint64(0); k < aCols; k++ {
+				db := a[ind1]
+				ind1++
+				val := db & kMask
+				val2 := (db >> kBasis) & kMask
+				val3 := (db >> kBasis2) & kMask
+				for j := uint64(0); j < bRows; j++ {
+					out[bRows*i+j] += val * b[k*kCompression+j*bCols]
+					out[bRows*i+j] += val2 * b[k*kCompression+j*bCols+1]
+					out[bRows*i+j] += val3 * b[k*kCompression+j*bCols+2]
+				}
+			}
+		}
+		return
+	}
+	// when the database rows are short
+	for j := uint64(0); j < bRows; j += 8 {
+		w := uint64(8)
+		if j+w > bRows {
+			w = bRows - j
+		}
+		ind1 := uint64(0)
+		for i := uint64(0); i < aRows; i++ {
+			var tmp [8]Elem
+			ind2 := uint64(0)
+			for k := uint64(0); k < aCols; k++ {
+				db := a[ind1]
+				ind1++
+				for m := uint64(0); m < kCompression; m++ {
+					val := (db >> (m * kBasis)) & kMask
+					for r := uint64(0); r < w; r++ {
+						tmp[r] += val * b[ind2+(j+r)*bCols]
+					}
+					ind2++
+				}
+			}
+			for r := uint64(0); r < w; r++ {
+				out[bRows*i+j+r] = tmp[r]
+			}
+		}
+	}
+}
+
+func matMulVec(out, a, b []Elem, aRows, aCols uint64) {
+	bb := b[:aCols]
+	for i := uint64(0); i < aRows; i++ {
+		row := a[aCols*i : aCols*i+aCols]
+		row = row[:len(bb)]
+		var tmp Elem
+		for j, v := range bb {
+			tmp += row[j] * v
+		}
+		out[i] = tmp
+	}
+}
+
+func matMulVecPacked(out, a, b []Elem, aRows, aCols uint64) {
+	n := int(aCols)
+	bb := b[:3*n]
+	i := uint64(0)
+	for ; i+8 <= aRows; i += 8 {
+		base := i * aCols
+		r0 := a[base : base+aCols]
+		r1 := a[base+aCols : base+2*aCols]
+		r2 := a[base+2*aCols : base+3*aCols]
+		r3 := a[base+3*aCols : base+4*aCols]
+		r4 := a[base+4*aCols : base+5*aCols]
+		r5 := a[base+5*aCols : base+6*aCols]
+		r6 := a[base+6*aCols : base+7*aCols]
+		r7 := a[base+7*aCols : base+8*aCols]
+		r0, r1, r2, r3 = r0[:n], r1[:n], r2[:n], r3[:n]
+		r4, r5, r6, r7 = r4[:n], r5[:n], r6[:n], r7[:n]
+		var tmp, tmp2, tmp3, tmp4, tmp5, tmp6, tmp7, tmp8 Elem
+		for j := 0; j < n; j++ {
+			q := bb[3*j : 3*j+3 : 3*j+3]
+			b0, b1, b2 := q[0], q[1], q[2]
+			db, db2, db3, db4 := r0[j], r1[j], r2[j], r3[j]
+			db5, db6, db7, db8 := r4[j], r5[j], r6[j], r7[j]
+
+			tmp += (db & kMask) * b0
+			tmp2 += (db2 & kMask) * b0
+			tmp3 += (db3 & kMask) * b0
+			tmp4 += (db4 & kMask) * b0
+			tmp5 += (db5 & kMask) * b0
+			tmp6 += (db6 & kMask) * b0
+			tmp7 += (db7 & kMask) * b0
+			tmp8 += (db8 & kMask) * b0
+
+			tmp += ((db >> kBasis) & kMask) * b1
+			tmp2 += ((db2 >> kBasis) & kMask) * b1
+			tmp3 += ((db3 >> kBasis) & kMask) * b1
+			tmp4 += ((db4 >> kBasis) & kMask) * b1
+			tmp5 += ((db5 >> kBasis) & kMask) * b1
+			tmp6 += ((db6 >> kBasis) & kMask) * b1
+			tmp7 += ((db7 >> kBasis) & kMask) * b1
+			tmp8 += ((db8 >> kBasis) & kMask) * b1
+
+			tmp += ((db >> kBasis2) & kMask) * b2
+			tmp2 += ((db2 >> kBasis2) & kMask) * b2
+			tmp3 += ((db3 >> kBasis2) & kMask) * b2
+			tmp4 += ((db4 >> kBasis2) & kMask) * b2
+			tmp5 += ((db5 >> kBasis2) & kMask) * b2
+			tmp6 += ((db6 >> kBasis2) & kMask) * b2
+			tmp7 += ((db7 >> kBasis2) & kMask) * b2
+			tmp8 += ((db8 >> kBasis2) & kMask) * b2
+		}
+		out[i] += tmp
+		out[i+1] += tmp2
+		out[i+2] += tmp3
+		out[i+3] += tmp4
+		out[i+4] += tmp5
+		out[i+5] += tmp6
+		out[i+6] += tmp7
+		out[i+7] += tmp8
+	}
+	for ; i < aRows; i++ { // the rows C would have read past the end of its input
+		row := a[i*aCols : i*aCols+aCols]
+		row = row[:n]
+		var tmp Elem
+		for j := 0; j < n; j++ {
+			db := row[j]
+			tmp += (db & kMask) * bb[3*j]
+			tmp += ((db >> kBasis) & kMask) * bb[3*j+1]
+			tmp += ((db >> kBasis2) & kMask) * bb[3*j+2]
+		}
+		out[i] += tmp
+	}
+}
+
+func transpose(out, in []Elem, rows, cols uint64) {
+	for i := uint64(0); i < rows; i++ {
+		for j := uint64(0); j < cols; j++ {
+			out[j*rows+i] = in[i*cols+j]
+		}
+	}
+}

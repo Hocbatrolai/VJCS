@@ -1,0 +1,206 @@
+{
+ "reviewer": "U7 red-team audit (a4)",
+ "method": "each citing sentence of the manuscript read next to the bibliography entry; entries checked against the publisher record from memory of the literature, U6 verification records (Crossref, DataCite, USENIX, RFC text) and, in U7, Crossref for the two LNCS chapters",
+ "entries": {
+  "oasis13": {
+   "verdict": "ok",
+   "note": "XACML 3.0 OASIS Standard (Jan 2013); cited for the six values and the combining algorithms; fits."
+  },
+  "cutler24": {
+   "verdict": "ok",
+   "note": "Cedar language paper (PACMPL 8, OOPSLA1); cited for Cedar and its Lean model; fits."
+  },
+  "pang19": {
+   "verdict": "ok",
+   "note": "Zanzibar (USENIX ATC 19); cited for snapshot reads; fits."
+  },
+  "jensen94": {
+   "verdict": "ok",
+   "note": "Bitemporal conceptual model; cited for valid/recorded time; fits."
+  },
+  "crampton15": {
+   "verdict": "ok",
+   "note": "Missing attributes in ABAC (SACMAT 15); cited for evaluation over completions; fits."
+  },
+  "morisset19": {
+   "verdict": "ok",
+   "note": "Extended evaluation of ABAC policies (Cybersecurity 2, article 6); fits."
+  },
+  "appel99": {
+   "verdict": "ok",
+   "note": "Proof-carrying authentication (CCS 99); cited for credential-entailment proofs; fits."
+  },
+  "jim01": {
+   "verdict": "ok",
+   "note": "SD3 certified evaluation (S&P 2001); fits."
+  },
+  "oasis05": {
+   "verdict": "ok",
+   "note": "XACML 2.0 (one Indeterminate); fits."
+  },
+  "ramli14": {
+   "verdict": "ok",
+   "note": "The logic of XACML (SCP 83); fits."
+  },
+  "bruns11": {
+   "verdict": "ok",
+   "note": "PBel / Belnap logic (TISSEC 14); fits."
+  },
+  "crampton12": {
+   "verdict": "ok",
+   "note": "PTaCL (POST 2012, LNCS 7215); fits."
+  },
+  "margheri19": {
+   "verdict": "ok",
+   "note": "FACPL (IEEE TSE 45); fits."
+  },
+  "tschantz06": {
+   "verdict": "ok",
+   "note": "Reasonability properties (SACMAT 06): withholding attributes should not grant more; fits."
+  },
+  "wei11": {
+   "verdict": "ok",
+   "note": "Authorization recycling (TISSEC 14); fits."
+  },
+  "fisler05": {
+   "verdict": "ok",
+   "note": "Margrave (ICSE 05); fits."
+  },
+  "backes18": {
+   "verdict": "ok",
+   "note": "Zelkova (FMCAD 2018); fits."
+  },
+  "xu18": {
+   "verdict": "ok",
+   "note": "Coverage-based testing of XACML policies (SACMAT 18), the work behind the XPA tool; fits."
+  },
+  "liu08": {
+   "verdict": "ok",
+   "note": "XEngine (SIGMETRICS 08); fits."
+  },
+  "disselkoen24": {
+   "verdict": "ok",
+   "note": "How we built Cedar (FSE Companion 24): Lean proofs of validator and authorizer; fits."
+  },
+  "madkaikar25": {
+   "verdict": "ok",
+   "note": "Queueing analysis of dynamic ABAC (Comput. Secur. 154); verified in U6; fits."
+  },
+  "brunello25": {
+   "verdict": "ok",
+   "note": "Trust-based cryptographic access control (SACMAT 25); verified in U6; fits."
+  },
+  "merkle88": {
+   "verdict": "ok",
+   "note": "Merkle trees (CRYPTO 87, LNCS 293); fits."
+  },
+  "devanbu03": {
+   "verdict": "ok",
+   "note": "Authentic data publication (J. Comput. Secur. 11); fits."
+  },
+  "tamassia03": {
+   "verdict": "ok",
+   "note": "Authenticated data structures (ESA 2003, LNCS 2832); fits."
+  },
+  "xu19": {
+   "verdict": "ok",
+   "note": "vChain (SIGMOD 19): accumulator proofs exclude non-matching subtrees; fits."
+  },
+  "nosrati26": {
+   "verdict": "ok",
+   "note": "V-ADS (VLDB J. 35); verified in U6; fits."
+  },
+  "zhang26": {
+   "verdict": "ok",
+   "note": "ChamVerDB (IEEE TDSC 23); verified in U6; fits."
+  },
+  "rfc6962": {
+   "verdict": "ok",
+   "note": "Certificate Transparency (RFC 6962); fits."
+  },
+  "rfc9162": {
+   "verdict": "ok",
+   "note": "Certificate Transparency 2.0 (RFC 9162); inclusion/consistency algorithms; fits."
+  },
+  "hu21": {
+   "verdict": "ok",
+   "note": "Merkle^2 transparency log (S&P 2021); fits."
+  },
+  "syta16": {
+   "verdict": "ok",
+   "note": "Witness cosigning, CoSi (S&P 2016); fits."
+  },
+  "rfc8032": {
+   "verdict": "ok",
+   "note": "EdDSA (RFC 8032); fits."
+  },
+  "chalkias20": {
+   "verdict": "ok",
+   "note": "Taming the many EdDSAs (SSR 2020, LNCS; pp. 67-90; Crossref DOI 10.1007/978-3-030-64357-7_4 confirmed in U7, volume not confirmed); fits."
+  },
+  "bertino01": {
+   "verdict": "ok",
+   "note": "TRBAC (TISSEC 4); fits."
+  },
+  "cai23": {
+   "verdict": "ok",
+   "note": "Temporal KG completion survey (IJCAI-23); fits."
+  },
+  "chekol18": {
+   "verdict": "ok",
+   "note": "Probabilistic bitemporal KGs (WWW 18 Companion); fits."
+  },
+  "tansel25": {
+   "verdict": "ok",
+   "note": "BiTemporal RDF (Mathematics 13, art. 2109); verified in U6; fits."
+  },
+  "ignatiev19": {
+   "verdict": "ok",
+   "note": "Abduction-based explanations (AAAI 33); fits."
+  },
+  "umans01": {
+   "verdict": "ok",
+   "note": "Shortest implicants of DNF, Sigma2P-complete (JCSS 63); fits."
+  },
+  "tovey84": {
+   "verdict": "ok",
+   "note": "SAT with at most three occurrences per variable (DAM 8); fits."
+  },
+  "alimonti00": {
+   "verdict": "ok",
+   "note": "APX-hardness on cubic graphs (TCS 237); fits."
+  },
+  "stockmeyer76": {
+   "verdict": "ok",
+   "note": "Polynomial-time hierarchy (TCS 3); fits."
+  },
+  "wrathall76": {
+   "verdict": "ok",
+   "note": "Complete sets of the polynomial hierarchy (TCS 3); fits."
+  },
+  "kopf07": {
+   "verdict": "ok",
+   "note": "Information-theoretic model of adaptive side channels (CCS 07): log of the number of outcomes; fits."
+  },
+  "askarov10": {
+   "verdict": "ok",
+   "note": "Predictive mitigation of timing channels (CCS 10); fits."
+  },
+  "henzinger23": {
+   "verdict": "ok",
+   "note": "SimplePIR (USENIX Security 23); fits."
+  },
+  "demoura21": {
+   "verdict": "ok",
+   "note": "Lean 4 (CADE 28, LNCS; pp. 625-635; Crossref DOI 10.1007/978-3-030-79876-5_37 confirmed in U7, volume not confirmed); fits."
+  },
+  "iamtrail": {
+   "verdict": "ok",
+   "note": "IAMTrail archive, commit 4476be5; fits."
+  },
+  "montanez11": {
+   "verdict": "ok",
+   "note": "UCI Amazon access samples (dataset 216, doi:10.24432/C5JW2K); fits."
+  }
+ }
+}

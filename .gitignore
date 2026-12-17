@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Lean 4 / Lake
+.lake/
+build/
+*.olean
+*.ilean
+
+# Java / Rust
+*.class
+*.jar
+target/
+
+# LaTeX intermediates
+*.aux
+*.log
+*.out
+*.toc
+*.bbl.tmp
+*.synctex.gz
+
+# OS / Office lock files
+~$*
+.DS_Store
+Thumbs.db
+work/

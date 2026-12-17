@@ -1,0 +1,3013 @@
+{
+ "meta": {
+  "quick": false,
+  "seed": 20261213,
+  "fanout": 16,
+  "header_mode": "ii",
+  "header_cap": 64,
+  "oracle": "u2_iam_oracle / u2_cedar_oracle (documented semantics; no AWS or Cedar binary was called)",
+  "seconds": 1514.0
+ },
+ "iam": {
+  "corpus": {
+   "snapshot": {
+    "counts": {
+     "policies": 1729,
+     "statements": 10145,
+     "statements_Allow": 10054,
+     "with_NotAction": 15,
+     "with_NotResource": 16,
+     "with_NotPrincipal": 0,
+     "with_Principal": 0,
+     "actions": 77741,
+     "resources": 13460,
+     "resource_star": 4731,
+     "resources_with_variable": 175,
+     "statements_with_condition": 4612,
+     "ops_IfExists": 99,
+     "statements_Deny": 91
+    },
+    "action_patterns": {
+     "exact": 73796,
+     "prefix*": 3211,
+     "service:*": 638,
+     "*": 4,
+     "infix*": 92
+    },
+    "condition_operators": {
+     "StringEquals": 3111,
+     "StringLike": 806,
+     "Null": 582,
+     "ForAnyValue:StringEquals": 445,
+     "ForAllValues:StringEquals": 251,
+     "ArnLike": 153,
+     "Bool": 129,
+     "ForAllValues:StringLike": 92,
+     "StringNotEquals": 78,
+     "StringEqualsIfExists": 69,
+     "ArnEquals": 46,
+     "ForAnyValue:StringLike": 46,
+     "StringEqualsIgnoreCase": 28,
+     "StringLikeIfExists": 20,
+     "ForAllValues:StringNotEquals": 8,
+     "ForAllValues:ArnEquals": 5,
+     "ArnNotLike": 4,
+     "ArnLikeIfExists": 3,
+     "StringNotLike": 3,
+     "ForAllValues:StringNotLike": 3,
+     "BoolIfExists": 2,
+     "StringNotLikeIfExists": 2,
+     "NumericGreaterThanEquals": 1,
+     "ForAnyValue:StringNotEquals": 1,
+     "ForAnyValue:StringLikeIfExists": 1,
+     "StringNotEqualsIfExists": 1,
+     "ForAllValues:StringLikeIfExists": 1
+    },
+    "condition_operator_bases": {
+     "StringEquals": 3876,
+     "StringLike": 966,
+     "Null": 582,
+     "ArnLike": 156,
+     "Bool": 131,
+     "StringNotEquals": 88,
+     "ArnEquals": 51,
+     "StringEqualsIgnoreCase": 28,
+     "StringNotLike": 8,
+     "ArnNotLike": 4,
+     "NumericGreaterThanEquals": 1
+    },
+    "set_operator_prefixes": {
+     "ForAnyValue": 493,
+     "ForAllValues": 360
+    },
+    "statements_per_policy": {
+     "p50": 3,
+     "p90": 13,
+     "p99": 50,
+     "max": 162,
+     "mean": 5.8676,
+     "n": 1729
+    },
+    "unparsable": [
+     "AWSCodePipelineFullAccess",
+     "AWSECRPullThroughCacheServiceRolePolicy"
+    ]
+   },
+   "head_checkout": {
+    "counts": {
+     "policies": 1729,
+     "statements": 10148,
+     "statements_Allow": 10057,
+     "with_NotAction": 15,
+     "with_NotResource": 16,
+     "with_NotPrincipal": 0,
+     "with_Principal": 0,
+     "actions": 78001,
+     "resources": 13463,
+     "resource_star": 4731,
+     "resources_with_variable": 175,
+     "statements_with_condition": 4614,
+     "ops_IfExists": 99,
+     "statements_Deny": 91
+    },
+    "action_patterns": {
+     "exact": 74056,
+     "prefix*": 3211,
+     "service:*": 638,
+     "*": 4,
+     "infix*": 92
+    },
+    "condition_operators": {
+     "StringEquals": 3113,
+     "StringLike": 807,
+     "Null": 582,
+     "ForAnyValue:StringEquals": 442,
+     "ForAllValues:StringEquals": 251,
+     "ArnLike": 153,
+     "Bool": 129,
+     "ForAllValues:StringLike": 92,
+     "StringNotEquals": 78,
+     "StringEqualsIfExists": 69,
+     "ArnEquals": 46,
+     "ForAnyValue:StringLike": 46,
+     "StringEqualsIgnoreCase": 28,
+     "StringLikeIfExists": 20,
+     "ForAllValues:StringNotEquals": 8,
+     "ForAllValues:ArnEquals": 5,
+     "ArnNotLike": 4,
+     "ArnLikeIfExists": 3,
+     "StringNotLike": 3,
+     "ForAllValues:StringNotLike": 3,
+     "BoolIfExists": 2,
+     "StringNotLikeIfExists": 2,
+     "NumericGreaterThanEquals": 1,
+     "ForAnyValue:StringNotEquals": 1,
+     "ForAnyValue:StringLikeIfExists": 1,
+     "StringNotEqualsIfExists": 1,
+     "ForAllValues:StringLikeIfExists": 1
+    },
+    "condition_operator_bases": {
+     "StringEquals": 3875,
+     "StringLike": 967,
+     "Null": 582,
+     "ArnLike": 156,
+     "Bool": 131,
+     "StringNotEquals": 88,
+     "ArnEquals": 51,
+     "StringEqualsIgnoreCase": 28,
+     "StringNotLike": 8,
+     "ArnNotLike": 4,
+     "NumericGreaterThanEquals": 1
+    },
+    "set_operator_prefixes": {
+     "ForAnyValue": 490,
+     "ForAllValues": 360
+    },
+    "statements_per_policy": {
+     "p50": 3,
+     "p90": 13,
+     "p99": 50,
+     "max": 162,
+     "mean": 5.8693,
+     "n": 1729
+    },
+    "unparsable": [
+     "AWSCodePipelineFullAccess",
+     "AWSECRPullThroughCacheServiceRolePolicy"
+    ]
+   },
+   "registry_actions": 11803,
+   "registry_services": 427
+  },
+  "traps": {
+   "counts": {
+    "Allow_NotAction": 3,
+    "Allow_NotResource": 8,
+    "Allow_forallvalues_positive_clauses": 360,
+    "Allow_forallvalues_positive_unguarded": 259,
+    "Allow_ifexists_clauses": 100,
+    "Allow_ifexists_unguarded": 100,
+    "Allow_negated_operator_clauses": 122,
+    "Allow_negated_operator_unguarded": 103,
+    "Deny_NotAction": 12,
+    "Deny_NotResource": 8,
+    "Deny_ifexists_clauses": 3,
+    "Deny_ifexists_unguarded": 1,
+    "Deny_negated_operator_clauses": 32,
+    "Deny_negated_operator_unguarded": 28,
+    "policies_with_Allow_forallvalues_positive_unguarded": 137,
+    "policies_with_Allow_ifexists_unguarded": 57,
+    "policies_with_Allow_negated_operator_unguarded": 21,
+    "policies_with_Deny_ifexists_unguarded": 1,
+    "policies_with_Deny_negated_operator_unguarded": 19
+   },
+   "examples": {
+    "Allow_forallvalues_positive_unguarded": [
+     {
+      "policy": "AIOpsConsoleAdminPolicy",
+      "sid": "SSOApplicationTagManagement",
+      "operator": "ForAllValues:StringEquals",
+      "key": "aws:TagKeys"
+     },
+     {
+      "policy": "AIOpsConsoleAdminPolicy",
+      "sid": "SSOTagManagement",
+      "operator": "ForAllValues:StringEquals",
+      "key": "aws:TagKeys"
+     },
+     {
+      "policy": "AIOpsConsoleAdminPolicy",
+      "sid": "SSMOpsItemAccess",
+      "operator": "ForAllValues:StringEquals",
+      "key": "aws:TagKeys"
+     }
+    ],
+    "Allow_ifexists_unguarded": [
+     {
+      "policy": "AWSAuditManagerAdministratorAccess",
+      "sid": "AllowOnlyAuditManagerIntegration",
+      "operator": "StringLikeIfExists",
+      "key": "organizations:ServicePrincipal"
+     },
+     {
+      "policy": "AWSB9InternalServicePolicy",
+      "sid": null,
+      "operator": "StringEqualsIfExists",
+      "key": "iam:PassedToService"
+     },
+     {
+      "policy": "AWSBackupOrganizationAdminAccess",
+      "sid": null,
+      "operator": "StringLikeIfExists",
+      "key": "organizations:PolicyType"
+     }
+    ],
+    "Deny_negated_operator_unguarded": [
+     {
+      "policy": "AWSCertificateManagerPrivateCAPrivilegedUser",
+      "sid": null,
+      "operator": "ArnNotLike",
+      "key": "acm-pca:TemplateArn"
+     },
+     {
+      "policy": "AWSCertificateManagerPrivateCAUser",
+      "sid": null,
+      "operator": "ArnNotLike",
+      "key": "acm-pca:TemplateArn"
+     },
+     {
+      "policy": "AWSEC2SpotServiceRolePolicy",
+      "sid": null,
+      "operator": "StringNotEquals",
+      "key": "ec2:InstanceMarketType"
+     }
+    ],
+    "Allow_negated_operator_unguarded": [
+     {
+      "policy": "AWSCodeStarNotificationsServiceRolePolicy",
+      "sid": null,
+      "operator": "StringNotEquals",
+      "key": "aws:ResourceTag/ExcludeFileContentFromNotifications"
+     },
+     {
+      "policy": "AWSSSOServiceRolePolicy",
+      "sid": "IAMRoleProvisioningActions",
+      "operator": "StringNotEquals",
+      "key": "aws:PrincipalOrgMasterAccountId"
+     },
+     {
+      "policy": "AWSSSOServiceRolePolicy",
+      "sid": "IAMSAMLProviderCreationAction",
+      "operator": "StringNotEquals",
+      "key": "aws:PrincipalOrgMasterAccountId"
+     }
+    ],
+    "Deny_ifexists_unguarded": [
+     {
+      "policy": "SQSUnlockQueuePolicy",
+      "sid": "DenyGettingQueueAttributesOnNonOwnQueue",
+      "operator": "StringNotEqualsIfExists",
+      "key": "aws:ResourceAccount"
+     }
+    ]
+   }
+  },
+  "per_policy": {
+   "doc": {
+    "requests": 13832,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 8271,
+      "S1": 4.283,
+      "index": 4.059,
+      "support": 0.224,
+      "bytes": 3620.113,
+      "zero_page_certificates": 8
+     },
+     "ExplicitDeny": {
+      "requests": 125,
+      "S1": 1.736,
+      "index": 1.528,
+      "support": 0.208,
+      "bytes": 1764.56,
+      "zero_page_certificates": 76
+     },
+     "ImplicitDeny": {
+      "requests": 5436,
+      "S1": 1.765,
+      "index": 1.388,
+      "support": 0.378,
+      "bytes": 1855.001,
+      "zero_page_certificates": 3534
+     }
+    },
+    "mean_pages": {
+     "S1": 3.27
+    },
+    "mean_bytes_S1": 2909.652,
+    "S1_split": {
+     "index": 2.986,
+     "support": 0.284
+    },
+    "naive_wrong": 3523,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 3523
+    }
+   },
+   "trie": {
+    "requests": 13832,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 8271,
+      "S1": 3.311,
+      "index": 3.087,
+      "support": 0.224,
+      "bytes": 2897.734,
+      "zero_page_certificates": 8
+     },
+     "ExplicitDeny": {
+      "requests": 125,
+      "S1": 1.28,
+      "index": 1.128,
+      "support": 0.152,
+      "bytes": 1903.496,
+      "zero_page_certificates": 76
+     },
+     "ImplicitDeny": {
+      "requests": 5436,
+      "S1": 1.423,
+      "index": 1.046,
+      "support": 0.378,
+      "bytes": 1515.313,
+      "zero_page_certificates": 3534
+     }
+    },
+    "mean_pages": {
+     "S1": 2.551
+    },
+    "mean_bytes_S1": 2345.455,
+    "S1_split": {
+     "index": 2.267,
+     "support": 0.284
+    },
+    "naive_wrong": 3523,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 3523
+    }
+   },
+   "policies": 1729,
+   "statements": 10145,
+   "requests_per_policy": 8,
+   "counterfactual": {
+    "requests": 13832,
+    "allow": 8271,
+    "allow_needs_vacuous_forall": 26,
+    "allow_needs_ifexists_absent": 12
+   },
+   "seconds": 18.8
+  },
+  "per_policy_head": {
+   "doc": {
+    "requests": 6916,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 4171,
+      "S1": 4.292,
+      "index": 4.066,
+      "support": 0.226,
+      "bytes": 3664.396,
+      "zero_page_certificates": 4
+     },
+     "ExplicitDeny": {
+      "requests": 60,
+      "S1": 1.85,
+      "index": 1.55,
+      "support": 0.3,
+      "bytes": 1717.15,
+      "zero_page_certificates": 36
+     },
+     "ImplicitDeny": {
+      "requests": 2685,
+      "S1": 1.716,
+      "index": 1.344,
+      "support": 0.372,
+      "bytes": 1925.646,
+      "zero_page_certificates": 1762
+     }
+    },
+    "mean_pages": {
+     "S1": 3.271
+    },
+    "mean_bytes_S1": 2972.467,
+    "S1_split": {
+     "index": 2.987,
+     "support": 0.283
+    },
+    "naive_wrong": 1756,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 1756
+    }
+   },
+   "trie": {
+    "requests": 6916,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 4171,
+      "S1": 3.316,
+      "index": 3.091,
+      "support": 0.226,
+      "bytes": 2896.055,
+      "zero_page_certificates": 4
+     },
+     "ExplicitDeny": {
+      "requests": 60,
+      "S1": 1.483,
+      "index": 1.183,
+      "support": 0.3,
+      "bytes": 1642.8,
+      "zero_page_certificates": 36
+     },
+     "ImplicitDeny": {
+      "requests": 2685,
+      "S1": 1.376,
+      "index": 1.004,
+      "support": 0.372,
+      "bytes": 1525.576,
+      "zero_page_certificates": 1762
+     }
+    },
+    "mean_pages": {
+     "S1": 2.547
+    },
+    "mean_bytes_S1": 2353.121,
+    "S1_split": {
+     "index": 2.264,
+     "support": 0.283
+    },
+    "naive_wrong": 1756,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 1756
+    }
+   },
+   "policies": 1729,
+   "statements": 10148,
+   "requests_per_policy": 4,
+   "counterfactual": {
+    "requests": 6916,
+    "allow": 4171,
+    "allow_needs_vacuous_forall": 21,
+    "allow_needs_ifexists_absent": 11
+   },
+   "seconds": 12.9
+  },
+  "identities": {
+   "groups": 400,
+   "requests_per_group": 30,
+   "stats": {
+    "policies": 2092,
+    "statements": 12570,
+    "pages_doc": 17013,
+    "bytes_doc": 11468605,
+    "max_page_doc": 54813,
+    "policy_json_bytes": 151539120,
+    "pages_trie": 24929,
+    "bytes_trie": 14919858,
+    "max_page_trie": 22925
+   },
+   "doc_k16": {
+    "requests": 12000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 6574,
+      "B0": 5.033,
+      "S0": 4.628,
+      "S1": 4.592,
+      "S1D": 4.592,
+      "S2": 4.865,
+      "CERT*": 4.447,
+      "index": 4.273,
+      "support": 0.319,
+      "bytes": 8538.588,
+      "zero_page_certificates": 0
+     },
+     "ExplicitDeny": {
+      "requests": 269,
+      "B0": 7.346,
+      "S0": 3.141,
+      "S1": 3.141,
+      "S1D": 3.141,
+      "S2": 4.532,
+      "CERT*": 3.019,
+      "index": 2.933,
+      "support": 0.208,
+      "bytes": 6306.517,
+      "zero_page_certificates": 60
+     },
+     "ImplicitDeny": {
+      "requests": 5157,
+      "B0": 2.915,
+      "S0": 2.742,
+      "S1": 2.629,
+      "S1D": 2.629,
+      "S2": 2.63,
+      "CERT*": 2.558,
+      "index": 2.146,
+      "support": 0.483,
+      "bytes": 5838.297,
+      "zero_page_certificates": 2591
+     }
+    },
+    "mean_pages": {
+     "B0": 4.175,
+     "S0": 3.784,
+     "S1": 3.716,
+     "S1D": 3.716,
+     "S2": 3.897,
+     "CERT*": 3.603
+    },
+    "mean_bytes_S1": 7328.102,
+    "S1_split": {
+     "index": 3.329,
+     "support": 0.387
+    },
+    "naive_wrong": 2591,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 2591
+    },
+    "deny_certificates": {
+     "ExplicitDeny/explicit-witness": {
+      "certificates": 150,
+      "mean_pages_S1": 4.66,
+      "mean_pages_CERT*": 4.493,
+      "mean_bytes": 9731.467,
+      "zero_page": 0
+     },
+     "ExplicitDeny/default-refutation": {
+      "certificates": 119,
+      "mean_pages_S1": 1.227,
+      "mean_pages_CERT*": 1.16,
+      "mean_bytes": 1989.353,
+      "zero_page": 60
+     },
+     "ImplicitDeny/default-refutation": {
+      "certificates": 5157,
+      "mean_pages_S1": 2.629,
+      "mean_pages_CERT*": 2.558,
+      "mean_bytes": 5838.297,
+      "zero_page": 2591
+     }
+    },
+    "S1H": {
+     "bit_S1D": false,
+     "second_half": {
+      "S1": 3.728,
+      "S1D": 3.728,
+      "S1H": 3.728,
+      "best": 3.728
+     }
+    }
+   },
+   "trie_k16": {
+    "requests": 12000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 6574,
+      "B0": 4.367,
+      "S0": 4.065,
+      "S1": 4.028,
+      "S1D": 4.028,
+      "S2": 4.21,
+      "CERT*": 3.918,
+      "index": 3.705,
+      "support": 0.324,
+      "bytes": 8277.26,
+      "zero_page_certificates": 0
+     },
+     "ExplicitDeny": {
+      "requests": 269,
+      "B0": 6.178,
+      "S0": 2.825,
+      "S1": 2.822,
+      "S1D": 2.822,
+      "S2": 3.796,
+      "CERT*": 2.729,
+      "index": 2.669,
+      "support": 0.152,
+      "bytes": 8227.914,
+      "zero_page_certificates": 60
+     },
+     "ImplicitDeny": {
+      "requests": 5157,
+      "B0": 2.574,
+      "S0": 2.404,
+      "S1": 2.292,
+      "S1D": 2.292,
+      "S2": 2.293,
+      "CERT*": 2.221,
+      "index": 1.809,
+      "support": 0.483,
+      "bytes": 4983.74,
+      "zero_page_certificates": 2590
+     }
+    },
+    "mean_pages": {
+     "B0": 3.637,
+     "S0": 3.323,
+     "S1": 3.255,
+     "S1D": 3.255,
+     "S2": 3.377,
+     "CERT*": 3.162
+    },
+    "mean_bytes_S1": 6860.764,
+    "S1_split": {
+     "index": 2.867,
+     "support": 0.388
+    },
+    "naive_wrong": 2590,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 2590
+    },
+    "deny_certificates": {
+     "ExplicitDeny/explicit-witness": {
+      "certificates": 142,
+      "mean_pages_S1": 4.141,
+      "mean_pages_CERT*": 3.972,
+      "mean_bytes": 12279.239,
+      "zero_page": 0
+     },
+     "ExplicitDeny/default-refutation": {
+      "certificates": 127,
+      "mean_pages_S1": 1.346,
+      "mean_pages_CERT*": 1.339,
+      "mean_bytes": 3698.087,
+      "zero_page": 60
+     },
+     "ImplicitDeny/default-refutation": {
+      "certificates": 5157,
+      "mean_pages_S1": 2.292,
+      "mean_pages_CERT*": 2.221,
+      "mean_bytes": 4983.74,
+      "zero_page": 2590
+     }
+    },
+    "S1H": {
+     "bit_S1D": false,
+     "second_half": {
+      "S1": 3.26,
+      "S1D": 3.26,
+      "S1H": 3.26,
+      "best": 3.26
+     }
+    }
+   },
+   "ablation_groups": 100,
+   "ablation_doc_k2": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "B0": 6.73,
+     "S0": 5.895,
+     "S1": 5.828,
+     "S1D": 5.828,
+     "S2": 6.265
+    },
+    "mean_bytes_S1": 7223.063,
+    "S1_split": {
+     "index": 5.518,
+     "support": 0.31
+    }
+   },
+   "ablation_doc_k16": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "B0": 4.11,
+     "S0": 3.619,
+     "S1": 3.553,
+     "S1D": 3.553,
+     "S2": 3.782,
+     "CERT*": 3.462
+    },
+    "mean_bytes_S1": 6380.026,
+    "S1_split": {
+     "index": 3.243,
+     "support": 0.31
+    },
+    "naive_wrong": 643,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 643
+    }
+   },
+   "ablation_doc_cap_8": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "S1": 4.342
+    },
+    "mean_bytes_S1": 5497.432,
+    "S1_split": {
+     "index": 4.032,
+     "support": 0.311
+    },
+    "index_bytes": 2033743,
+    "max_page_bytes": 51653
+   },
+   "ablation_doc_cap_16": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "S1": 3.861
+    },
+    "mean_bytes_S1": 5526.318,
+    "S1_split": {
+     "index": 3.551,
+     "support": 0.311
+    },
+    "index_bytes": 2160958,
+    "max_page_bytes": 51653
+   },
+   "ablation_doc_cap_64": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "B0": 4.11,
+     "S0": 3.619,
+     "S1": 3.553,
+     "S1D": 3.553,
+     "S2": 3.782,
+     "CERT*": 3.462
+    },
+    "mean_bytes_S1": 6380.026,
+    "S1_split": {
+     "index": 3.243,
+     "support": 0.31
+    },
+    "naive_wrong": 643,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 643
+    },
+    "index_bytes": 2456206,
+    "max_page_bytes": 51653
+   },
+   "ablation_doc_cap_none": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "S1": 3.429
+    },
+    "mean_bytes_S1": 11752.712,
+    "S1_split": {
+     "index": 3.119,
+     "support": 0.31
+    },
+    "index_bytes": 3454062,
+    "max_page_bytes": 55460
+   },
+   "ablation_trie_k2": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "B0": 6.29,
+     "S0": 5.693,
+     "S1": 5.626,
+     "S1D": 5.626,
+     "S2": 5.956
+    },
+    "mean_bytes_S1": 5954.866,
+    "S1_split": {
+     "index": 5.315,
+     "support": 0.31
+    }
+   },
+   "ablation_trie_k16": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "B0": 3.533,
+     "S0": 3.16,
+     "S1": 3.095,
+     "S1D": 3.095,
+     "S2": 3.242,
+     "CERT*": 3.03
+    },
+    "mean_bytes_S1": 6568.967,
+    "S1_split": {
+     "index": 2.785,
+     "support": 0.31
+    },
+    "naive_wrong": 642,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 642
+    }
+   },
+   "ablation_trie_cap_8": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "S1": 3.41
+    },
+    "mean_bytes_S1": 4205.661,
+    "S1_split": {
+     "index": 3.099,
+     "support": 0.31
+    },
+    "index_bytes": 2723506,
+    "max_page_bytes": 9607
+   },
+   "ablation_trie_cap_16": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "S1": 3.241
+    },
+    "mean_bytes_S1": 4775.002,
+    "S1_split": {
+     "index": 2.931,
+     "support": 0.31
+    },
+    "index_bytes": 2894831,
+    "max_page_bytes": 9607
+   },
+   "ablation_trie_cap_64": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "B0": 3.533,
+     "S0": 3.16,
+     "S1": 3.095,
+     "S1D": 3.095,
+     "S2": 3.242,
+     "CERT*": 3.03
+    },
+    "mean_bytes_S1": 6568.967,
+    "S1_split": {
+     "index": 2.785,
+     "support": 0.31
+    },
+    "naive_wrong": 642,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 642
+    },
+    "index_bytes": 3237614,
+    "max_page_bytes": 21978
+   },
+   "ablation_trie_cap_none": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 1636,
+     "ExplicitDeny": 151,
+     "ImplicitDeny": 1213
+    },
+    "mean_pages": {
+     "S1": 3.055
+    },
+    "mean_bytes_S1": 10654.609,
+    "S1_split": {
+     "index": 2.744,
+     "support": 0.31
+    },
+    "index_bytes": 3861456,
+    "max_page_bytes": 55908
+   },
+   "shipping_baseline": {
+    "mean_json_bytes_of_the_attached_policies": 12628.3
+   },
+   "seconds": 58.1
+  },
+  "bundles": {
+   "groups": 60,
+   "requests_per_group": 40,
+   "stats": {
+    "policies": 3321,
+    "statements": 17644,
+    "pages_doc": 23672,
+    "bytes_doc": 17046228,
+    "max_page_doc": 54814,
+    "policy_json_bytes": 305004400,
+    "pages_trie": 39171,
+    "bytes_trie": 23947443,
+    "max_page_trie": 21974
+   },
+   "doc_k16": {
+    "requests": 2400,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 1104,
+      "B0": 14.111,
+      "S0": 7.938,
+      "S1": 7.842,
+      "S1D": 7.842,
+      "S2": 12.27,
+      "CERT*": 6.057,
+      "index": 7.38,
+      "support": 0.462,
+      "bytes": 40373.774,
+      "zero_page_certificates": 40
+     },
+     "ExplicitDeny": {
+      "requests": 734,
+      "B0": 15.876,
+      "S0": 5.052,
+      "S1": 5.05,
+      "S1D": 5.05,
+      "S2": 12.437,
+      "CERT*": 4.657,
+      "index": 4.944,
+      "support": 0.106,
+      "bytes": 21281.872,
+      "zero_page_certificates": 40
+     },
+     "ImplicitDeny": {
+      "requests": 562,
+      "B0": 8.523,
+      "S0": 8.285,
+      "S1": 7.936,
+      "S1D": 7.936,
+      "S2": 7.931,
+      "CERT*": 7.753,
+      "index": 7.189,
+      "support": 0.747,
+      "bytes": 44485.208,
+      "zero_page_certificates": 91
+     }
+    },
+    "mean_pages": {
+     "B0": 13.342,
+     "S0": 7.136,
+     "S1": 7.01,
+     "S1D": 7.01,
+     "S2": 11.305,
+     "CERT*": 6.026
+    },
+    "mean_bytes_S1": 35497.595,
+    "S1_split": {
+     "index": 6.59,
+     "support": 0.42
+    },
+    "naive_wrong": 91,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 91
+    },
+    "deny_certificates": {
+     "ExplicitDeny/explicit-witness": {
+      "certificates": 608,
+      "mean_pages_S1": 5.622,
+      "mean_pages_CERT*": 5.146,
+      "mean_bytes": 23517.913,
+      "zero_page": 0
+     },
+     "ExplicitDeny/default-refutation": {
+      "certificates": 126,
+      "mean_pages_S1": 2.294,
+      "mean_pages_CERT*": 2.294,
+      "mean_bytes": 10492.087,
+      "zero_page": 40
+     },
+     "ImplicitDeny/default-refutation": {
+      "certificates": 562,
+      "mean_pages_S1": 7.936,
+      "mean_pages_CERT*": 7.753,
+      "mean_bytes": 44485.208,
+      "zero_page": 91
+     }
+    },
+    "S1H": {
+     "bit_S1D": false,
+     "second_half": {
+      "S1": 6.876,
+      "S1D": 6.876,
+      "S1H": 6.876,
+      "best": 6.876
+     }
+    }
+   },
+   "trie_k16": {
+    "requests": 2400,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 1104,
+      "B0": 9.672,
+      "S0": 5.843,
+      "S1": 5.763,
+      "S1D": 5.763,
+      "S2": 8.031,
+      "CERT*": 4.978,
+      "index": 5.309,
+      "support": 0.454,
+      "bytes": 25226.418,
+      "zero_page_certificates": 40
+     },
+     "ExplicitDeny": {
+      "requests": 734,
+      "B0": 11.244,
+      "S0": 4.219,
+      "S1": 4.219,
+      "S1D": 4.219,
+      "S2": 8.001,
+      "CERT*": 4.06,
+      "index": 4.109,
+      "support": 0.11,
+      "bytes": 22917.439,
+      "zero_page_certificates": 40
+     },
+     "ImplicitDeny": {
+      "requests": 562,
+      "B0": 5.754,
+      "S0": 5.521,
+      "S1": 5.18,
+      "S1D": 5.18,
+      "S2": 5.181,
+      "CERT*": 5.068,
+      "index": 4.432,
+      "support": 0.747,
+      "bytes": 20257.171,
+      "zero_page_certificates": 91
+     }
+    },
+    "mean_pages": {
+     "B0": 9.235,
+     "S0": 5.271,
+     "S1": 5.154,
+     "S1D": 5.154,
+     "S2": 7.355,
+     "CERT*": 4.718
+    },
+    "mean_bytes_S1": 23356.623,
+    "S1_split": {
+     "index": 4.737,
+     "support": 0.417
+    },
+    "naive_wrong": 91,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 91
+    },
+    "deny_certificates": {
+     "ExplicitDeny/explicit-witness": {
+      "certificates": 585,
+      "mean_pages_S1": 4.699,
+      "mean_pages_CERT*": 4.503,
+      "mean_bytes": 25010.807,
+      "zero_page": 0
+     },
+     "ExplicitDeny/default-refutation": {
+      "certificates": 149,
+      "mean_pages_S1": 2.336,
+      "mean_pages_CERT*": 2.322,
+      "mean_bytes": 14698.51,
+      "zero_page": 40
+     },
+     "ImplicitDeny/default-refutation": {
+      "certificates": 562,
+      "mean_pages_S1": 5.18,
+      "mean_pages_CERT*": 5.068,
+      "mean_bytes": 20257.171,
+      "zero_page": 91
+     }
+    },
+    "S1H": {
+     "bit_S1D": false,
+     "second_half": {
+      "S1": 5.073,
+      "S1D": 5.073,
+      "S1H": 5.073,
+      "best": 5.073
+     }
+    }
+   },
+   "ablation_groups": 20,
+   "ablation_doc_k2": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "B0": 31.372,
+     "S0": 17.329,
+     "S1": 17.16,
+     "S1D": 17.16,
+     "S2": 26.35
+    },
+    "mean_bytes_S1": 38160.54,
+    "S1_split": {
+     "index": 16.767,
+     "support": 0.393
+    }
+   },
+   "ablation_doc_k16": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "B0": 13.828,
+     "S0": 7.516,
+     "S1": 7.355,
+     "S1D": 7.355,
+     "S2": 11.818,
+     "CERT*": 6.13
+    },
+    "mean_bytes_S1": 43170.33,
+    "S1_split": {
+     "index": 6.963,
+     "support": 0.393
+    },
+    "naive_wrong": 27,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 27
+    }
+   },
+   "ablation_doc_cap_8": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "S1": 14.826
+    },
+    "mean_bytes_S1": 45913.96,
+    "S1_split": {
+     "index": 14.434,
+     "support": 0.393
+    },
+    "index_bytes": 5578045,
+    "max_page_bytes": 54814
+   },
+   "ablation_doc_cap_16": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "S1": 10.126
+    },
+    "mean_bytes_S1": 36210.277,
+    "S1_split": {
+     "index": 9.734,
+     "support": 0.393
+    },
+    "index_bytes": 5880069,
+    "max_page_bytes": 54814
+   },
+   "ablation_doc_cap_64": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "B0": 13.828,
+     "S0": 7.516,
+     "S1": 7.355,
+     "S1D": 7.355,
+     "S2": 11.818,
+     "CERT*": 6.13
+    },
+    "mean_bytes_S1": 43170.33,
+    "S1_split": {
+     "index": 6.963,
+     "support": 0.393
+    },
+    "naive_wrong": 27,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 27
+    },
+    "index_bytes": 6642433,
+    "max_page_bytes": 54814
+   },
+   "ablation_doc_cap_none": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "S1": 5.812
+    },
+    "mean_bytes_S1": 154850.52,
+    "S1_split": {
+     "index": 5.42,
+     "support": 0.393
+    },
+    "index_bytes": 11587222,
+    "max_page_bytes": 275875
+   },
+   "ablation_trie_k2": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "B0": 20.586,
+     "S0": 12.588,
+     "S1": 12.432,
+     "S1D": 12.432,
+     "S2": 17.971
+    },
+    "mean_bytes_S1": 14040.594,
+    "S1_split": {
+     "index": 12.019,
+     "support": 0.414
+    }
+   },
+   "ablation_trie_k16": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "B0": 9.445,
+     "S0": 5.513,
+     "S1": 5.366,
+     "S1D": 5.366,
+     "S2": 7.656,
+     "CERT*": 4.83
+    },
+    "mean_bytes_S1": 23155.303,
+    "S1_split": {
+     "index": 4.952,
+     "support": 0.414
+    },
+    "naive_wrong": 27,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 27
+    }
+   },
+   "ablation_trie_cap_8": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "S1": 6.059
+    },
+    "mean_bytes_S1": 10028.688,
+    "S1_split": {
+     "index": 5.645,
+     "support": 0.414
+    },
+    "index_bytes": 8068106,
+    "max_page_bytes": 13508
+   },
+   "ablation_trie_cap_16": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "S1": 5.69
+    },
+    "mean_bytes_S1": 12081.03,
+    "S1_split": {
+     "index": 5.276,
+     "support": 0.414
+    },
+    "index_bytes": 8811882,
+    "max_page_bytes": 13508
+   },
+   "ablation_trie_cap_64": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "B0": 9.445,
+     "S0": 5.513,
+     "S1": 5.366,
+     "S1D": 5.366,
+     "S2": 7.656,
+     "CERT*": 4.83
+    },
+    "mean_bytes_S1": 23155.303,
+    "S1_split": {
+     "index": 4.952,
+     "support": 0.414
+    },
+    "naive_wrong": 27,
+    "naive_wrong_kinds": {
+     "ImplicitDeny->NA": 27
+    },
+    "index_bytes": 10017300,
+    "max_page_bytes": 20718
+   },
+   "ablation_trie_cap_none": {
+    "requests": 800,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": 433,
+     "ExplicitDeny": 172,
+     "ImplicitDeny": 195
+    },
+    "mean_pages": {
+     "S1": 5.122
+    },
+    "mean_bytes_S1": 115162.833,
+    "S1_split": {
+     "index": 4.709,
+     "support": 0.414
+    },
+    "index_bytes": 12555112,
+    "max_page_bytes": 190766
+   },
+   "shipping_baseline": {
+    "mean_json_bytes_of_the_attached_policies": 127085.2
+   },
+   "seconds": 71.2
+  },
+  "typed": {
+   "groups": 200,
+   "collapsed_DUP": {
+    "requests": 6000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 3322,
+      "S1": 4.047,
+      "CERT*": 3.924,
+      "index": 3.73,
+      "support": 0.317,
+      "bytes": 8589.079,
+      "zero_page_certificates": 0
+     },
+     "ExplicitDeny": {
+      "requests": 155,
+      "S1": 2.961,
+      "CERT*": 2.819,
+      "index": 2.852,
+      "support": 0.11,
+      "bytes": 6773.103,
+      "zero_page_certificates": 30
+     },
+     "ImplicitDeny": {
+      "requests": 2523,
+      "S1": 2.258,
+      "CERT*": 2.199,
+      "index": 1.799,
+      "support": 0.459,
+      "bytes": 5133.981,
+      "zero_page_certificates": 1253
+     }
+    },
+    "mean_pages": {
+     "S1": 3.267,
+     "CERT*": 3.17
+    },
+    "mean_bytes_S1": 7089.297,
+    "S1_split": {
+     "index": 2.895,
+     "support": 0.371
+    }
+   },
+   "typed_DO": {
+    "requests": 6000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 3322,
+      "S1": 3.047,
+      "CERT*": 2.924,
+      "index": 2.73,
+      "support": 0.317,
+      "bytes": 7596.653,
+      "zero_page_certificates": 0
+     },
+     "ExplicitDeny": {
+      "requests": 155,
+      "S1": 2.432,
+      "CERT*": 2.29,
+      "index": 2.323,
+      "support": 0.11,
+      "bytes": 7000.368,
+      "zero_page_certificates": 30
+     },
+     "ImplicitDeny": {
+      "requests": 2523,
+      "S1": 1.755,
+      "CERT*": 1.7,
+      "index": 1.296,
+      "support": 0.459,
+      "bytes": 4614.592,
+      "zero_page_certificates": 1253
+     }
+    },
+    "mean_pages": {
+     "S1": 2.488,
+     "CERT*": 2.393
+    },
+    "mean_bytes_S1": 6327.292,
+    "S1_split": {
+     "index": 2.116,
+     "support": 0.371
+    }
+   },
+   "seconds": 18.7
+  },
+  "boundary": {
+   "requests": 9000,
+   "mismatches": 0,
+   "certificates_rejected": 0,
+   "by_class": {
+    "Allow": {
+     "requests": 101,
+     "S1": 7.594,
+     "index": 7.446,
+     "support": 0.149,
+     "bytes": 13779.97,
+     "zero_page_certificates": 0
+    },
+    "ExplicitDeny": {
+     "requests": 190,
+     "S1": 1.063,
+     "index": 1.063,
+     "support": 0.0,
+     "bytes": 1861.916,
+     "zero_page_certificates": 85
+    },
+    "ImplicitDeny": {
+     "requests": 8709,
+     "S1": 1.15,
+     "index": 1.132,
+     "support": 0.018,
+     "bytes": 2010.185,
+     "zero_page_certificates": 5
+    }
+   },
+   "mean_pages": {
+    "S1": 1.22
+   },
+   "mean_bytes_S1": 2139.138,
+   "S1_split": {
+    "index": 1.201,
+    "support": 0.019
+   },
+   "naive_wrong": 7012,
+   "naive_wrong_kinds": {
+    "ImplicitDeny->P": 4869,
+    "ImplicitDeny->NA": 2143
+   },
+   "pairs": 300,
+   "naive_false_permits": 4869,
+   "naive_not_applicable": 2143,
+   "seconds": 7.0
+  },
+  "corpus_store": {
+   "doc_k2": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 1605,
+      "S1": 15.06,
+      "index": 14.854,
+      "support": 0.206,
+      "bytes": 11283.088,
+      "zero_page_certificates": 0
+     },
+     "ExplicitDeny": {
+      "requests": 29,
+      "S1": 12.655,
+      "index": 12.483,
+      "support": 0.172,
+      "bytes": 8808.586,
+      "zero_page_certificates": 0
+     },
+     "ImplicitDeny": {
+      "requests": 1366,
+      "S1": 11.16,
+      "index": 10.884,
+      "support": 0.276,
+      "bytes": 8655.136,
+      "zero_page_certificates": 0
+     }
+    },
+    "mean_pages": {
+     "S1": 13.261
+    },
+    "mean_bytes_S1": 10062.574,
+    "S1_split": {
+     "index": 13.023,
+     "support": 0.238
+    },
+    "store": {
+     "identities": 1729,
+     "rules": 10145,
+     "index_pages": 22605,
+     "keys": 4739,
+     "index_bytes": 14282033,
+     "max_page_bytes": 54815,
+     "depth": 21,
+     "build_seconds": 2.0
+    }
+   },
+   "doc_k16": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 1605,
+      "S1": 6.302,
+      "index": 6.095,
+      "support": 0.206,
+      "bytes": 14427.917,
+      "zero_page_certificates": 0
+     },
+     "ExplicitDeny": {
+      "requests": 29,
+      "S1": 4.207,
+      "index": 4.034,
+      "support": 0.172,
+      "bytes": 11758.966,
+      "zero_page_certificates": 0
+     },
+     "ImplicitDeny": {
+      "requests": 1366,
+      "S1": 3.891,
+      "index": 3.615,
+      "support": 0.276,
+      "bytes": 11894.171,
+      "zero_page_certificates": 0
+     }
+    },
+    "mean_pages": {
+     "B0": 5.312,
+     "S0": 5.202,
+     "S1": 5.184,
+     "S2": 5.218
+    },
+    "mean_bytes_S1": 13248.418,
+    "S1_split": {
+     "index": 4.946,
+     "support": 0.238
+    },
+    "store": {
+     "identities": 1729,
+     "rules": 10145,
+     "index_pages": 15027,
+     "keys": 4739,
+     "index_bytes": 10581683,
+     "max_page_bytes": 54815,
+     "depth": 7,
+     "build_seconds": 1.5
+    }
+   },
+   "doc_k16_cap_sweep": {
+    "4": {
+     "mismatches": 0,
+     "mean_pages_S1": 6.73,
+     "mean_bytes_S1": 10449.311,
+     "index_bytes": 8205726,
+     "max_page_bytes": 54815
+    },
+    "8": {
+     "mismatches": 0,
+     "mean_pages_S1": 5.861,
+     "mean_bytes_S1": 11191.979,
+     "index_bytes": 8700663,
+     "max_page_bytes": 54815
+    },
+    "16": {
+     "mismatches": 0,
+     "mean_pages_S1": 5.556,
+     "mean_bytes_S1": 11564.625,
+     "index_bytes": 9291545,
+     "max_page_bytes": 54815
+    },
+    "64": {
+     "mismatches": 0,
+     "mean_pages_S1": 5.184,
+     "mean_bytes_S1": 13248.418,
+     "index_bytes": 10581683,
+     "max_page_bytes": 54815
+    }
+   },
+   "trie_k2": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 1605,
+      "S1": 14.343,
+      "index": 14.136,
+      "support": 0.206,
+      "bytes": 10504.111,
+      "zero_page_certificates": 0
+     },
+     "ExplicitDeny": {
+      "requests": 29,
+      "S1": 12.552,
+      "index": 12.379,
+      "support": 0.172,
+      "bytes": 8803.517,
+      "zero_page_certificates": 0
+     },
+     "ImplicitDeny": {
+      "requests": 1366,
+      "S1": 10.943,
+      "index": 10.667,
+      "support": 0.276,
+      "bytes": 8204.641,
+      "zero_page_certificates": 0
+     }
+    },
+    "mean_pages": {
+     "S1": 12.777
+    },
+    "mean_bytes_S1": 9440.646,
+    "S1_split": {
+     "index": 12.54,
+     "support": 0.238
+    },
+    "store": {
+     "identities": 1729,
+     "rules": 16705,
+     "index_pages": 33852,
+     "keys": 4739,
+     "index_bytes": 20566219,
+     "max_page_bytes": 21225,
+     "depth": 22,
+     "build_seconds": 3.5
+    }
+   },
+   "trie_k16": {
+    "requests": 3000,
+    "mismatches": 0,
+    "certificates_rejected": 0,
+    "by_class": {
+     "Allow": {
+      "requests": 1605,
+      "S1": 5.328,
+      "index": 5.122,
+      "support": 0.206,
+      "bytes": 13706.644,
+      "zero_page_certificates": 0
+     },
+     "ExplicitDeny": {
+      "requests": 29,
+      "S1": 3.862,
+      "index": 3.69,
+      "support": 0.172,
+      "bytes": 11727.483,
+      "zero_page_certificates": 0
+     },
+     "ImplicitDeny": {
+      "requests": 1366,
+      "S1": 3.619,
+      "index": 3.343,
+      "support": 0.276,
+      "bytes": 11550.348,
+      "zero_page_certificates": 0
+     }
+    },
+    "mean_pages": {
+     "B0": 4.654,
+     "S0": 4.554,
+     "S1": 4.536,
+     "S2": 4.57
+    },
+    "mean_bytes_S1": 12705.679,
+    "S1_split": {
+     "index": 4.298,
+     "support": 0.238
+    },
+    "store": {
+     "identities": 1729,
+     "rules": 16705,
+     "index_pages": 21330,
+     "keys": 4739,
+     "index_bytes": 13154922,
+     "max_page_bytes": 26885,
+     "depth": 7,
+     "build_seconds": 2.2
+    }
+   },
+   "trie_k16_cap_sweep": {
+    "4": {
+     "mismatches": 0,
+     "mean_pages_S1": 5.975,
+     "mean_bytes_S1": 9908.115,
+     "index_bytes": 10163335,
+     "max_page_bytes": 21225
+    },
+    "8": {
+     "mismatches": 0,
+     "mean_pages_S1": 5.162,
+     "mean_bytes_S1": 10649.951,
+     "index_bytes": 10886029,
+     "max_page_bytes": 21225
+    },
+    "16": {
+     "mismatches": 0,
+     "mean_pages_S1": 4.888,
+     "mean_bytes_S1": 11037.02,
+     "index_bytes": 11714247,
+     "max_page_bytes": 21225
+    },
+    "64": {
+     "mismatches": 0,
+     "mean_pages_S1": 4.536,
+     "mean_bytes_S1": 12705.679,
+     "index_bytes": 13154922,
+     "max_page_bytes": 26885
+    }
+   }
+  },
+  "total": {
+   "request_evaluations": 110896,
+   "mismatches": 0,
+   "certificates_rejected": 0,
+   "naive_wrong": 22933,
+   "naive_checked": 79296
+  }
+ },
+ "cedar": {
+  "cases": {
+   "document_cloud": {
+    "policies": 15,
+    "permit": 12,
+    "forbid": 3,
+    "template_links": 0,
+    "entities": 22,
+    "leaf_keys": 14,
+    "shipped_requests": 5,
+    "shipped_matching_expected": 5,
+    "errors": {
+     "requests_with_a_policy_error": 114,
+     "requests_with_a_forbid_skipped_by_error": 102,
+     "allow_while_a_forbid_was_skipped": 14
+    },
+    "k2": {
+     "requests": 203,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 31,
+       "S1": 13.032,
+       "CERT*": 12.839,
+       "index": 11.129,
+       "support": 1.903,
+       "bytes": 4833.129,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 172,
+       "S1": 11.227,
+       "CERT*": 7.529,
+       "index": 9.279,
+       "support": 1.948,
+       "bytes": 4038.994,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 14.488,
+      "S0": 11.502,
+      "S1": 11.502,
+      "S1D": 11.502,
+      "S2": 13.315,
+      "CERT*": 8.34
+     },
+     "mean_bytes_S1": 4160.266,
+     "S1_split": {
+      "index": 9.562,
+      "support": 1.941
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 30,
+     "keys": 18
+    },
+    "k16": {
+     "requests": 203,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 31,
+       "S1": 7.452,
+       "CERT*": 7.355,
+       "index": 5.548,
+       "support": 1.903,
+       "bytes": 4913.258,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 172,
+       "S1": 5.43,
+       "CERT*": 3.686,
+       "index": 3.936,
+       "support": 1.494,
+       "bytes": 4067.64,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 7.847,
+      "S0": 5.739,
+      "S1": 5.739,
+      "S1D": 5.739,
+      "S2": 6.409,
+      "CERT*": 4.246
+     },
+     "mean_bytes_S1": 4196.773,
+     "S1_split": {
+      "index": 4.182,
+      "support": 1.557
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 17,
+     "keys": 18
+    },
+    "seconds": 1.1
+   },
+   "github_example": {
+    "policies": 9,
+    "permit": 9,
+    "forbid": 0,
+    "template_links": 0,
+    "entities": 34,
+    "leaf_keys": 8,
+    "shipped_requests": 7,
+    "shipped_matching_expected": 7,
+    "errors": {
+     "requests_with_a_policy_error": 27,
+     "requests_with_a_forbid_skipped_by_error": 0,
+     "allow_while_a_forbid_was_skipped": 0
+    },
+    "k2": {
+     "requests": 115,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 42,
+       "S1": 7.452,
+       "CERT*": 7.452,
+       "index": 5.452,
+       "support": 2.0,
+       "bytes": 2096.738,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 73,
+       "S1": 8.288,
+       "CERT*": 8.288,
+       "index": 6.164,
+       "support": 2.123,
+       "bytes": 2451.548,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 8.383,
+      "S0": 7.983,
+      "S1": 7.983,
+      "S1D": 7.983,
+      "S2": 8.383,
+      "CERT*": 7.983
+     },
+     "mean_bytes_S1": 2321.965,
+     "S1_split": {
+      "index": 5.904,
+      "support": 2.078
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 18,
+     "keys": 10
+    },
+    "k16": {
+     "requests": 115,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 42,
+       "S1": 5.0,
+       "CERT*": 5.0,
+       "index": 3.0,
+       "support": 2.0,
+       "bytes": 2200.286,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 73,
+       "S1": 5.247,
+       "CERT*": 5.247,
+       "index": 3.123,
+       "support": 2.123,
+       "bytes": 2281.534,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 5.157,
+      "S0": 5.157,
+      "S1": 5.157,
+      "S1D": 5.157,
+      "S2": 5.157,
+      "CERT*": 5.157
+     },
+     "mean_bytes_S1": 2251.861,
+     "S1_split": {
+      "index": 3.078,
+      "support": 2.078
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 11,
+     "keys": 10
+    },
+    "seconds": 0.2
+   },
+   "hotel_chains_static": {
+    "policies": 6,
+    "permit": 6,
+    "forbid": 0,
+    "template_links": 0,
+    "entities": 22,
+    "leaf_keys": 7,
+    "shipped_requests": 6,
+    "shipped_matching_expected": 6,
+    "errors": {
+     "requests_with_a_policy_error": 0,
+     "requests_with_a_forbid_skipped_by_error": 0,
+     "allow_while_a_forbid_was_skipped": 0
+    },
+    "k2": {
+     "requests": 162,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 64,
+       "S1": 8.531,
+       "CERT*": 6.688,
+       "index": 5.516,
+       "support": 3.016,
+       "bytes": 3740.109,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 98,
+       "S1": 7.388,
+       "CERT*": 7.388,
+       "index": 4.878,
+       "support": 2.51,
+       "bytes": 3483.184,
+       "zero_page_certificates": 12
+      }
+     },
+     "mean_pages": {
+      "B0": 8.136,
+      "S0": 7.84,
+      "S1": 7.84,
+      "S1D": 7.84,
+      "S2": 7.981,
+      "CERT*": 7.111
+     },
+     "mean_bytes_S1": 3584.685,
+     "S1_split": {
+      "index": 5.13,
+      "support": 2.71
+     },
+     "naive_wrong": 12,
+     "naive_wrong_kinds": {
+      "Deny->NA": 12
+     },
+     "index_pages": 12,
+     "keys": 8
+    },
+    "k16": {
+     "requests": 162,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 64,
+       "S1": 6.688,
+       "CERT*": 5.344,
+       "index": 3.672,
+       "support": 3.016,
+       "bytes": 3509.734,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 98,
+       "S1": 5.898,
+       "CERT*": 5.898,
+       "index": 3.388,
+       "support": 2.51,
+       "bytes": 3317.694,
+       "zero_page_certificates": 12
+      }
+     },
+     "mean_pages": {
+      "B0": 6.506,
+      "S0": 6.21,
+      "S1": 6.21,
+      "S1D": 6.21,
+      "S2": 6.506,
+      "CERT*": 5.679
+     },
+     "mean_bytes_S1": 3393.562,
+     "S1_split": {
+      "index": 3.5,
+      "support": 2.71
+     },
+     "naive_wrong": 12,
+     "naive_wrong_kinds": {
+      "Deny->NA": 12
+     },
+     "index_pages": 8,
+     "keys": 8
+    },
+    "seconds": 0.6
+   },
+   "hotel_chains_templated": {
+    "policies": 6,
+    "permit": 6,
+    "forbid": 0,
+    "template_links": 6,
+    "entities": 22,
+    "leaf_keys": 0,
+    "shipped_requests": 6,
+    "shipped_matching_expected": 6,
+    "errors": {
+     "requests_with_a_policy_error": 0,
+     "requests_with_a_forbid_skipped_by_error": 0,
+     "allow_while_a_forbid_was_skipped": 0
+    },
+    "k2": {
+     "requests": 162,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 60,
+       "S1": 6.017,
+       "CERT*": 5.6,
+       "index": 5.017,
+       "support": 1.0,
+       "bytes": 3915.15,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 102,
+       "S1": 2.941,
+       "CERT*": 2.412,
+       "index": 2.059,
+       "support": 0.882,
+       "bytes": 1878.706,
+       "zero_page_certificates": 12
+      }
+     },
+     "mean_pages": {
+      "B0": 4.92,
+      "S0": 4.37,
+      "S1": 4.08,
+      "S1D": 4.08,
+      "S2": 4.191,
+      "CERT*": 3.593
+     },
+     "mean_bytes_S1": 2632.944,
+     "S1_split": {
+      "index": 3.154,
+      "support": 0.926
+     },
+     "naive_wrong": 12,
+     "naive_wrong_kinds": {
+      "Deny->NA": 12
+     },
+     "index_pages": 12,
+     "keys": 3
+    },
+    "k16": {
+     "requests": 162,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 60,
+       "S1": 4.0,
+       "CERT*": 4.0,
+       "index": 3.0,
+       "support": 1.0,
+       "bytes": 3238.683,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 102,
+       "S1": 2.647,
+       "CERT*": 2.118,
+       "index": 1.765,
+       "support": 0.882,
+       "bytes": 2534.294,
+       "zero_page_certificates": 12
+      }
+     },
+     "mean_pages": {
+      "B0": 3.543,
+      "S0": 3.191,
+      "S1": 3.148,
+      "S1D": 3.148,
+      "S2": 3.16,
+      "CERT*": 2.815
+     },
+     "mean_bytes_S1": 2795.179,
+     "S1_split": {
+      "index": 2.222,
+      "support": 0.926
+     },
+     "naive_wrong": 12,
+     "naive_wrong_kinds": {
+      "Deny->NA": 12
+     },
+     "index_pages": 8,
+     "keys": 3
+    },
+    "seconds": 0.2
+   },
+   "sales_orgs_static": {
+    "policies": 10,
+    "permit": 6,
+    "forbid": 4,
+    "template_links": 0,
+    "entities": 24,
+    "leaf_keys": 15,
+    "shipped_requests": 3,
+    "shipped_matching_expected": 3,
+    "errors": {
+     "requests_with_a_policy_error": 27,
+     "requests_with_a_forbid_skipped_by_error": 6,
+     "allow_while_a_forbid_was_skipped": 2
+    },
+    "k2": {
+     "requests": 63,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 20,
+       "S1": 9.1,
+       "CERT*": 7.8,
+       "index": 7.55,
+       "support": 1.55,
+       "bytes": 3338.05,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 43,
+       "S1": 8.93,
+       "CERT*": 8.558,
+       "index": 7.163,
+       "support": 1.767,
+       "bytes": 3403.07,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 9.286,
+      "S0": 8.984,
+      "S1": 8.984,
+      "S1D": 8.984,
+      "S2": 8.968,
+      "CERT*": 8.317
+     },
+     "mean_bytes_S1": 3382.429,
+     "S1_split": {
+      "index": 7.286,
+      "support": 1.698
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 20,
+     "keys": 17
+    },
+    "k16": {
+     "requests": 63,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 20,
+       "S1": 5.35,
+       "CERT*": 4.4,
+       "index": 3.8,
+       "support": 1.55,
+       "bytes": 2967.8,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 43,
+       "S1": 5.302,
+       "CERT*": 5.116,
+       "index": 3.535,
+       "support": 1.767,
+       "bytes": 3081.116,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 5.619,
+      "S0": 5.317,
+      "S1": 5.317,
+      "S1D": 5.317,
+      "S2": 5.413,
+      "CERT*": 4.889
+     },
+     "mean_bytes_S1": 3045.143,
+     "S1_split": {
+      "index": 3.619,
+      "support": 1.698
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 12,
+     "keys": 17
+    },
+    "seconds": 0.2
+   },
+   "sales_orgs_templated": {
+    "policies": 8,
+    "permit": 4,
+    "forbid": 4,
+    "template_links": 2,
+    "entities": 24,
+    "leaf_keys": 13,
+    "shipped_requests": 3,
+    "shipped_matching_expected": 3,
+    "errors": {
+     "requests_with_a_policy_error": 6,
+     "requests_with_a_forbid_skipped_by_error": 6,
+     "allow_while_a_forbid_was_skipped": 2
+    },
+    "k2": {
+     "requests": 63,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 20,
+       "S1": 8.5,
+       "CERT*": 8.5,
+       "index": 7.5,
+       "support": 1.0,
+       "bytes": 2917.0,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 43,
+       "S1": 7.767,
+       "CERT*": 7.488,
+       "index": 7.047,
+       "support": 0.721,
+       "bytes": 2686.837,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 8.238,
+      "S0": 8.0,
+      "S1": 8.0,
+      "S1D": 8.0,
+      "S2": 8.143,
+      "CERT*": 7.81
+     },
+     "mean_bytes_S1": 2759.905,
+     "S1_split": {
+      "index": 7.19,
+      "support": 0.81
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 16,
+     "keys": 17
+    },
+    "k16": {
+     "requests": 63,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 20,
+       "S1": 4.2,
+       "CERT*": 4.2,
+       "index": 3.2,
+       "support": 1.0,
+       "bytes": 2330.9,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 43,
+       "S1": 3.628,
+       "CERT*": 3.442,
+       "index": 2.907,
+       "support": 0.721,
+       "bytes": 2181.326,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 4.048,
+      "S0": 3.81,
+      "S1": 3.81,
+      "S1D": 3.81,
+      "S2": 3.952,
+      "CERT*": 3.683
+     },
+     "mean_bytes_S1": 2228.81,
+     "S1_split": {
+      "index": 3.0,
+      "support": 0.81
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 10,
+     "keys": 17
+    },
+    "seconds": 0.1
+   },
+   "streaming_service": {
+    "policies": 6,
+    "permit": 5,
+    "forbid": 1,
+    "template_links": 0,
+    "entities": 12,
+    "leaf_keys": 12,
+    "shipped_requests": 8,
+    "shipped_matching_expected": 8,
+    "errors": {
+     "requests_with_a_policy_error": 24,
+     "requests_with_a_forbid_skipped_by_error": 10,
+     "allow_while_a_forbid_was_skipped": 6
+    },
+    "k2": {
+     "requests": 408,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 107,
+       "S1": 7.972,
+       "CERT*": 7.626,
+       "index": 5.972,
+       "support": 2.0,
+       "bytes": 2952.196,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 301,
+       "S1": 4.455,
+       "CERT*": 4.216,
+       "index": 3.96,
+       "support": 0.495,
+       "bytes": 1648.449,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 5.689,
+      "S0": 5.377,
+      "S1": 5.377,
+      "S1D": 5.377,
+      "S2": 5.647,
+      "CERT*": 5.11
+     },
+     "mean_bytes_S1": 1990.363,
+     "S1_split": {
+      "index": 4.488,
+      "support": 0.89
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 12,
+     "keys": 16
+    },
+    "k16": {
+     "requests": 408,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 107,
+       "S1": 5.514,
+       "CERT*": 5.224,
+       "index": 3.514,
+       "support": 2.0,
+       "bytes": 2659.794,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 301,
+       "S1": 2.897,
+       "CERT*": 2.658,
+       "index": 2.402,
+       "support": 0.495,
+       "bytes": 1724.917,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 3.73,
+      "S0": 3.583,
+      "S1": 3.583,
+      "S1D": 3.583,
+      "S2": 3.689,
+      "CERT*": 3.331
+     },
+     "mean_bytes_S1": 1970.093,
+     "S1_split": {
+      "index": 2.694,
+      "support": 0.89
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 8,
+     "keys": 16
+    },
+    "seconds": 0.8
+   },
+   "tags_n_roles": {
+    "policies": 2,
+    "permit": 2,
+    "forbid": 0,
+    "template_links": 0,
+    "entities": 10,
+    "leaf_keys": 26,
+    "shipped_requests": 3,
+    "shipped_matching_expected": 3,
+    "errors": {
+     "requests_with_a_policy_error": 0,
+     "requests_with_a_forbid_skipped_by_error": 0,
+     "allow_while_a_forbid_was_skipped": 0
+    },
+    "k2": {
+     "requests": 15,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 8,
+       "S1": 8.0,
+       "CERT*": 8.0,
+       "index": 3.0,
+       "support": 5.0,
+       "bytes": 6572.125,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 7,
+       "S1": 2.857,
+       "CERT*": 2.857,
+       "index": 1.571,
+       "support": 1.286,
+       "bytes": 1341.286,
+       "zero_page_certificates": 2
+      }
+     },
+     "mean_pages": {
+      "B0": 6.267,
+      "S0": 6.0,
+      "S1": 5.6,
+      "S1D": 5.6,
+      "S2": 5.867,
+      "CERT*": 5.6
+     },
+     "mean_bytes_S1": 4131.067,
+     "S1_split": {
+      "index": 2.333,
+      "support": 3.267
+     },
+     "naive_wrong": 2,
+     "naive_wrong_kinds": {
+      "Deny->NA": 2
+     },
+     "index_pages": 4,
+     "keys": 28
+    },
+    "k16": {
+     "requests": 15,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 8,
+       "S1": 8.0,
+       "CERT*": 8.0,
+       "index": 3.0,
+       "support": 5.0,
+       "bytes": 6572.125,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 7,
+       "S1": 2.857,
+       "CERT*": 2.857,
+       "index": 1.571,
+       "support": 1.286,
+       "bytes": 1341.286,
+       "zero_page_certificates": 2
+      }
+     },
+     "mean_pages": {
+      "B0": 6.267,
+      "S0": 6.0,
+      "S1": 5.6,
+      "S1D": 5.6,
+      "S2": 5.867,
+      "CERT*": 5.6
+     },
+     "mean_bytes_S1": 4131.067,
+     "S1_split": {
+      "index": 2.333,
+      "support": 3.267
+     },
+     "naive_wrong": 2,
+     "naive_wrong_kinds": {
+      "Deny->NA": 2
+     },
+     "index_pages": 4,
+     "keys": 28
+    },
+    "seconds": 0.2
+   },
+   "tax_preparer": {
+    "policies": 3,
+    "permit": 2,
+    "forbid": 1,
+    "template_links": 1,
+    "entities": 6,
+    "leaf_keys": 3,
+    "shipped_requests": 5,
+    "shipped_matching_expected": 5,
+    "errors": {
+     "requests_with_a_policy_error": 4,
+     "requests_with_a_forbid_skipped_by_error": 4,
+     "allow_while_a_forbid_was_skipped": 3
+    },
+    "k2": {
+     "requests": 29,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 10,
+       "S1": 8.3,
+       "CERT*": 7.6,
+       "index": 5.3,
+       "support": 3.0,
+       "bytes": 2553.7,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 19,
+       "S1": 2.474,
+       "CERT*": 2.263,
+       "index": 1.526,
+       "support": 0.947,
+       "bytes": 820.474,
+       "zero_page_certificates": 12
+      }
+     },
+     "mean_pages": {
+      "B0": 4.828,
+      "S0": 4.483,
+      "S1": 4.483,
+      "S1D": 4.483,
+      "S2": 4.655,
+      "CERT*": 4.103
+     },
+     "mean_bytes_S1": 1418.138,
+     "S1_split": {
+      "index": 2.828,
+      "support": 1.655
+     },
+     "naive_wrong": 12,
+     "naive_wrong_kinds": {
+      "Deny->NA": 12
+     },
+     "index_pages": 6,
+     "keys": 6
+    },
+    "k16": {
+     "requests": 29,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 10,
+       "S1": 7.3,
+       "CERT*": 6.6,
+       "index": 4.3,
+       "support": 3.0,
+       "bytes": 2317.7,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 19,
+       "S1": 2.263,
+       "CERT*": 2.053,
+       "index": 1.316,
+       "support": 0.947,
+       "bytes": 809.474,
+       "zero_page_certificates": 12
+      }
+     },
+     "mean_pages": {
+      "B0": 4.241,
+      "S0": 4.0,
+      "S1": 4.0,
+      "S1D": 4.0,
+      "S2": 4.241,
+      "CERT*": 3.621
+     },
+     "mean_bytes_S1": 1329.552,
+     "S1_split": {
+      "index": 2.345,
+      "support": 1.655
+     },
+     "naive_wrong": 12,
+     "naive_wrong_kinds": {
+      "Deny->NA": 12
+     },
+     "index_pages": 5,
+     "keys": 6
+    },
+    "seconds": 0.1
+   },
+   "gitapp": {
+    "policies": 5,
+    "permit": 5,
+    "forbid": 0,
+    "template_links": 0,
+    "entities": 18,
+    "leaf_keys": 5,
+    "shipped_requests": 10,
+    "shipped_matching_expected": 10,
+    "errors": {
+     "requests_with_a_policy_error": 0,
+     "requests_with_a_forbid_skipped_by_error": 0,
+     "allow_while_a_forbid_was_skipped": 0
+    },
+    "k2": {
+     "requests": 106,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 51,
+       "S1": 7.451,
+       "CERT*": 6.765,
+       "index": 5.451,
+       "support": 2.0,
+       "bytes": 4467.627,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 55,
+       "S1": 7.091,
+       "CERT*": 7.091,
+       "index": 5.382,
+       "support": 1.709,
+       "bytes": 4285.6,
+       "zero_page_certificates": 8
+      }
+     },
+     "mean_pages": {
+      "B0": 7.887,
+      "S0": 7.264,
+      "S1": 7.264,
+      "S1D": 7.264,
+      "S2": 7.887,
+      "CERT*": 6.934
+     },
+     "mean_bytes_S1": 4373.179,
+     "S1_split": {
+      "index": 5.415,
+      "support": 1.849
+     },
+     "naive_wrong": 8,
+     "naive_wrong_kinds": {
+      "Deny->NA": 8
+     },
+     "index_pages": 10,
+     "keys": 7
+    },
+    "k16": {
+     "requests": 106,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 51,
+       "S1": 5.294,
+       "CERT*": 5.0,
+       "index": 3.294,
+       "support": 2.0,
+       "bytes": 3317.373,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 55,
+       "S1": 4.909,
+       "CERT*": 4.909,
+       "index": 3.2,
+       "support": 1.709,
+       "bytes": 3092.673,
+       "zero_page_certificates": 8
+      }
+     },
+     "mean_pages": {
+      "B0": 5.453,
+      "S0": 5.094,
+      "S1": 5.094,
+      "S1D": 5.094,
+      "S2": 5.453,
+      "CERT*": 4.953
+     },
+     "mean_bytes_S1": 3200.783,
+     "S1_split": {
+      "index": 3.245,
+      "support": 1.849
+     },
+     "naive_wrong": 8,
+     "naive_wrong_kinds": {
+      "Deny->NA": 8
+     },
+     "index_pages": 7,
+     "keys": 7
+    },
+    "seconds": 0.3
+   },
+   "photoapp": {
+    "policies": 6,
+    "permit": 5,
+    "forbid": 1,
+    "template_links": 0,
+    "entities": 16,
+    "leaf_keys": 7,
+    "shipped_requests": 16,
+    "shipped_matching_expected": 16,
+    "errors": {
+     "requests_with_a_policy_error": 0,
+     "requests_with_a_forbid_skipped_by_error": 0,
+     "allow_while_a_forbid_was_skipped": 0
+    },
+    "k2": {
+     "requests": 196,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 69,
+       "S1": 8.072,
+       "CERT*": 7.493,
+       "index": 6.87,
+       "support": 1.203,
+       "bytes": 3701.58,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 127,
+       "S1": 6.63,
+       "CERT*": 5.756,
+       "index": 5.528,
+       "support": 1.102,
+       "bytes": 3033.717,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 8.612,
+      "S0": 6.985,
+      "S1": 7.138,
+      "S1D": 7.138,
+      "S2": 7.883,
+      "CERT*": 6.367
+     },
+     "mean_bytes_S1": 3268.832,
+     "S1_split": {
+      "index": 6.0,
+      "support": 1.138
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 12,
+     "keys": 12
+    },
+    "k16": {
+     "requests": 196,
+     "mismatches": 0,
+     "certificates_rejected": 0,
+     "by_class": {
+      "Allow": {
+       "requests": 69,
+       "S1": 5.667,
+       "CERT*": 5.145,
+       "index": 4.464,
+       "support": 1.203,
+       "bytes": 3429.0,
+       "zero_page_certificates": 0
+      },
+      "Deny": {
+       "requests": 127,
+       "S1": 4.425,
+       "CERT*": 3.551,
+       "index": 3.323,
+       "support": 1.102,
+       "bytes": 2878.362,
+       "zero_page_certificates": 0
+      }
+     },
+     "mean_pages": {
+      "B0": 6.031,
+      "S0": 4.709,
+      "S1": 4.862,
+      "S1D": 4.862,
+      "S2": 5.342,
+      "CERT*": 4.112
+     },
+     "mean_bytes_S1": 3072.209,
+     "S1_split": {
+      "index": 3.724,
+      "support": 1.138
+     },
+     "naive_wrong": 0,
+     "naive_wrong_kinds": {},
+     "index_pages": 8,
+     "keys": 12
+    },
+    "seconds": 0.6
+   }
+  },
+  "total": {
+   "shipped_requests": 72,
+   "shipped_matching_expected": 72,
+   "policies": 76,
+   "requests": 1522,
+   "requests_k2": 1522,
+   "mismatches": 0,
+   "mismatches_k2": 0,
+   "certificates_rejected": 0,
+   "certificates_rejected_k2": 0,
+   "naive_wrong": 46,
+   "naive_wrong_k2": 46,
+   "requests_with_a_policy_error": 202,
+   "requests_with_a_forbid_skipped_by_error": 128,
+   "allow_while_a_forbid_was_skipped": 27
+  }
+ }
+}

@@ -1,0 +1,60 @@
+%% esm.tex: electronic supplementary material of the VJCS manuscript. build_latex.py writes this file from
+%% source_esm/*.tex and fills every number from the result files of U1 to U5c; edit the sources instead.
+\documentclass{ws-vjcs}
+\setlength{\paperwidth}{8.5in}
+\setlength{\paperheight}{11in}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{float}
+\usepackage[super,sort,compress]{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Electronic Supplementary Material: Certifying Access Decisions from Partial Evidence in Hierarchical and Bitemporal Policy Stores},
+  pdfauthor={Duc-Hieu Nguyen}, pdfcreator={Duc-Hieu Nguyen}, pdfproducer={Duc-Hieu Nguyen},
+  pdfsubject={Vietnam Journal of Computer Science, electronic supplementary material},
+  pdfkeywords={access control, XACML, authorization certificates, bitemporal policy stores, computational complexity, mechanized proofs}}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\hfuzz=0.5pt
+
+\newcommand{\NA}{\mathsf{NA}}
+\newcommand{\Pm}{\mathsf{P}}
+\newcommand{\Dn}{\mathsf{D}}
+\newcommand{\IP}{\mathsf{IP}}
+\newcommand{\ID}{\mathsf{ID}}
+\newcommand{\IDP}{\mathsf{IDP}}
+\newcommand{\Tv}{\mathsf{T}}
+\newcommand{\Fv}{\mathsf{F}}
+\newcommand{\Uv}{\mathsf{U}}
+\newcommand{\VC}{V(C)}
+\newcommand{\EC}{E(C)}
+\newcommand{\Leanus}{\textunderscore\allowbreak}
+\newcommand{\Lean}[1]{{\let\_\Leanus\texttt{#1}}}
+\newcommand{\res}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+
+\begin{document}
+
+\markboth{D.-H. Nguyen {\it et al.}}{ESM: Certified Access Decisions from Partial Evidence}
+
+\catchline{0}{0}{0000}{}{}
+
+\title{Electronic Supplementary Material for\\Certifying Access Decisions from Partial Evidence\\in Hierarchical and Bitemporal Policy Stores}
+
+\author{Duc-Hieu Nguyen$^{*}$, Ba-Sang Nguyen, Quoc-Trung Bui,\\Van-Thanh Do, Anh-Vu Nguyen, and Nhu-Dat Do}
+
+\address{Academy of Cryptography Techniques, Hanoi 12510, Vietnam\\
+ndhieu@actvn.edu.vn\\
+$^{*}$Corresponding author}
+
+\maketitle
+
+\begin{abstract}
+This supplement accompanies the manuscript. Section S1 gives the full proof of its complexity theorem and of the lemma on small worlds, with the step that re-chooses the values of a witness, and the proof of the suffix look-ahead. Section S2 documents the Lean~4 mechanization: modules, axiom audit, the correspondence with the results of the manuscript, the conformance checks, the counterexamples that the proof checker forced, and what is not mechanized. Section S3 lists the deviations of the two XACML engines with minimal reproductions and the observations on Cedar and AWS IAM. Section S4 summarizes the Cert-Hier Wire Format v2.2 and the tests of its position and quorum rules. Section S5 holds the complete result tables. Results of the manuscript are cited with its numbering.
+\end{abstract}
+

@@ -1,0 +1,237 @@
+{
+ "reviewer": "U7 red-team audit (a5), visual inspection of every PNG render (110 dpi, contact sheets of four pages) of the U7 package",
+ "pages": {
+  "main_01": {
+   "verdict": "ok",
+   "note": "Title page: abstract (146 words by the Word count), six keywords, AMS line; no overflow."
+  },
+  "main_02": {
+   "verdict": "ok",
+   "note": "Introduction and contributions (i)-(iv); list indents regular."
+  },
+  "main_03": {
+   "verdict": "ok",
+   "note": "Contributions (v)-(vi) mention WIRE v2.2 and 875 theorems; related work starts."
+  },
+  "main_04": {
+   "verdict": "ok",
+   "note": "Related work and Section 3.1; citations superscript after punctuation."
+  },
+  "main_05": {
+   "verdict": "ok",
+   "note": "Table 1 at the top, caption above, rules toprule/colrule/botrule; equation (1) fits."
+  },
+  "main_06": {
+   "verdict": "ok",
+   "note": "Lemma 1 and Definition 2; no overlap."
+  },
+  "main_07": {
+   "verdict": "ok",
+   "note": "Lemmas 2-4 and the existential Corollary 1 with the mirror PUD case; proof box aligned."
+  },
+  "main_08": {
+   "verdict": "ok",
+   "note": "Propositions 1-2 and Corollary 2."
+  },
+  "main_09": {
+   "verdict": "ok",
+   "note": "Lemma 5 with finite down-sets; prefix-order paragraph split; Definition 3."
+  },
+  "main_10": {
+   "verdict": "ok",
+   "note": "Definition 4 with the one-line reason for the two descriptions; Theorem 1 names the four invariants."
+  },
+  "main_11": {
+   "verdict": "ok",
+   "note": "Definition 5: two-key atoms need (B1), (B2) one-key, non-empty constraint sets; Theorem 2."
+  },
+  "main_12": {
+   "verdict": "ok",
+   "note": "Richness paragraph rewritten, string-less-than(\"\") printed with both quotes; Section 5 and Lemma 6."
+  },
+  "main_13": {
+   "verdict": "ok",
+   "note": "Theorem 3 and the shortened proof sketch; no overflow."
+  },
+  "main_14": {
+   "verdict": "ok",
+   "note": "Table 2, Proposition 4, Section 6 start."
+  },
+  "main_15": {
+   "verdict": "ok",
+   "note": "Algorithm 1 with the first/fc line; line numbers 1-14 consistent; Definition 6."
+  },
+  "main_16": {
+   "verdict": "ok",
+   "note": "Theorem 4 with the rule-combining condition; proof sketch; v2.0 patch paragraph."
+  },
+  "main_17": {
+   "verdict": "ok",
+   "note": "Figure 1 (WIRE v2.2 label, no subscript): legible boxes and arrows; Proposition 5."
+  },
+  "main_18": {
+   "verdict": "ok",
+   "note": "Table 3 and Sections 7.1-7.2."
+  },
+  "main_19": {
+   "verdict": "ok",
+   "note": "Algorithm 2 with the anchor line (rule 2.2-a) and the position check (rule 2.2-b); Theorem 5 with the capped count."
+  },
+  "main_20": {
+   "verdict": "ok",
+   "note": "Corollaries 3 and 4 numbered; Proposition 6 with the boundary condition; Proposition 7."
+  },
+  "main_21": {
+   "verdict": "ok",
+   "note": "Proposition 8, Theorem 6 (distinct witnesses, same anchors) and the WIRE v2.2 paragraph."
+  },
+  "main_22": {
+   "verdict": "ok",
+   "note": "Section 8: v2.2 line counts, the v2.0 attribution of the agreement campaign, Lean counts 875."
+  },
+  "main_23": {
+   "verdict": "ok",
+   "note": "Table 4 with Corollaries 3-4; what is not mechanized lists the E(C) equivalence."
+  },
+  "main_24": {
+   "verdict": "ok",
+   "note": "Section 9.1 with the VPN tunnel in the setup; Section 9.2."
+  },
+  "main_25": {
+   "verdict": "ok",
+   "note": "Table 5 at the top; Cedar and IAM paragraphs; Section 9.3."
+  },
+  "main_26": {
+   "verdict": "ok",
+   "note": "Figure 2 legible; Section 9.4 split sentences."
+  },
+  "main_27": {
+   "verdict": "ok",
+   "note": "Figure 3 titled \"(b) exact cuts (Theorem 2)\"; Sections 9.5-9.6."
+  },
+  "main_28": {
+   "verdict": "ok",
+   "note": "Figures 4 and 5 legible; dashed line label does not collide with points."
+  },
+  "main_29": {
+   "verdict": "ok",
+   "note": "Section 9.7 with the least-squares statement; Section 9.8 with 39,084 and 7.8-10.0."
+  },
+  "main_30": {
+   "verdict": "ok",
+   "note": "Figures 6 and 7 legible, Figure 7(b) axis \"largest page of the store (bytes)\"; Section 9.9."
+  },
+  "main_31": {
+   "verdict": "ok",
+   "note": "Sections 9.9 end, 10 (validity paragraph names the VPN tunnel, the one-core machine and the synthetic requests of UCI and W4; engines paragraph points to the ESM) and the start of 11; no overflow."
+  },
+  "main_32": {
+   "verdict": "ok",
+   "note": "Conclusion end, Acknowledgments, references 1-16; the back-matter section Supplementary Material is gone (its sentence is the last paragraph of the introduction); OASIS URL on its own line."
+  },
+  "main_33": {
+   "verdict": "ok",
+   "note": "References 17-35; LNCS entries with volume, CADE and SSR entries without a dangling series."
+  },
+  "main_34": {
+   "verdict": "ok",
+   "note": "References 35-50; the page ends near mid-height, room for the Declaration of AI Use (results/u7_ai_declaration_fit.json)."
+  },
+  "esm_01": {
+   "verdict": "ok",
+   "note": "ESM title page; abstract names WIRE v2.2."
+  },
+  "esm_02": {
+   "verdict": "ok",
+   "note": "Lemma 6 proof with the corrected bit-size bound for strings."
+  },
+  "esm_03": {
+   "verdict": "ok",
+   "note": "Section S1.2 with the split sentences."
+  },
+  "esm_04": {
+   "verdict": "ok",
+   "note": "Sections S1.3-S1.4."
+  },
+  "esm_05": {
+   "verdict": "ok",
+   "note": "Sections S1.4-S1.6."
+  },
+  "esm_06": {
+   "verdict": "ok",
+   "note": "Figure S1 with plain decimal ticks (no 4 pt exponents); Section S2.1 with 875 theorems."
+  },
+  "esm_07": {
+   "verdict": "ok",
+   "note": "Tables S1 (Basic 17, total 875) and S2 (complete axiom audit, 875)."
+  },
+  "esm_08": {
+   "verdict": "ok",
+   "note": "Table S3 maps Corollaries 3-4 to cor:paced and cor:overhead; columns fit."
+  },
+  "esm_09": {
+   "verdict": "ok",
+   "note": "Section S2.2 (v2.1 and again v2.2) and Table S4."
+  },
+  "esm_10": {
+   "verdict": "ok",
+   "note": "Table S5 with the corrected group labels and the v2.2 caption; Section S2.3."
+  },
+  "esm_11": {
+   "verdict": "ok",
+   "note": "Items 3-5 of S2.3, item 5 points to Section S4; precisions paragraph split."
+  },
+  "esm_12": {
+   "verdict": "ok",
+   "note": "Table S6 and Section S3.1."
+  },
+  "esm_13": {
+   "verdict": "ok",
+   "note": "Sections S3.2-S3.3 and the start of S4."
+  },
+  "esm_14": {
+   "verdict": "ok",
+   "note": "Table S7; S4 primitives paragraph."
+  },
+  "esm_15": {
+   "verdict": "ok",
+   "note": "Table S8 and S4 pages, slots and request view."
+  },
+  "esm_16": {
+   "verdict": "ok",
+   "note": "S4 trust anchors, rules 2.2-a and 2.2-b, and the tests of the two rules."
+  },
+  "esm_17": {
+   "verdict": "ok",
+   "note": "Table S9 with codes 30 R_POSITION and 31 R_QUORUM; Section S5."
+  },
+  "esm_18": {
+   "verdict": "ok",
+   "note": "Tables S10 and S11."
+  },
+  "esm_19": {
+   "verdict": "ok",
+   "note": "Tables S12 and S13; CI brackets on their own lines."
+  },
+  "esm_20": {
+   "verdict": "ok",
+   "note": "Tables S14 (1 s period), S15 and S16."
+  },
+  "esm_21": {
+   "verdict": "ok",
+   "note": "Tables S17 and S18."
+  },
+  "esm_22": {
+   "verdict": "ok",
+   "note": "Table S19."
+  },
+  "esm_23": {
+   "verdict": "ok",
+   "note": "ESM references 1-4."
+  },
+  "letter_01": {
+   "verdict": "ok",
+   "note": "Cover letter: one A4 page, black text, 875 theorems with the scope clause and the v2.2 closure."
+  }
+ }
+}
